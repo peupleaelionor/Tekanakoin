@@ -2,181 +2,88 @@
 <html lang="ln">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="soZando - Esika ya malamu ya kotéka na kosómba na RDC - Tóbéta mbongo, tósomba na kimya! Marketplace #1 ya Congo">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="soZando - Esika ya malamu ya kotéka na kosómba na RDC. Tóbéta mbongo, tósomba na kimya!">
     <meta name="theme-color" content="#FF5A5F">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>soZando - Marketplace ya RDC </title>
+    <title>soZando - Marketplace ya RDC</title>
     
-    <!-- Favicon -->
     <link rel="icon" type="image/png" href="logo2.png">
-    
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
     
-    <!-- GSAP for animations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     
     <style>
-        /* ==================== CSS VARIABLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         :root {
             --primary: #FF5A5F;
             --primary-dark: #E04E53;
-            --primary-light: #FF8A8E;
             --secondary: #00A699;
-            --secondary-dark: #008C81;
-            --accent: #FFD93D;
-            --success: #10B981;
-            --warning: #F59E0B;
-            --danger: #EF4444;
-            --info: #3B82F6;
-            --gold: #D4AF37;
-            
-            --bg-primary: #FFFFFF;
-            --bg-secondary: #F9FAFB;
-            --bg-tertiary: #F3F4F6;
-            --text-primary: #111827;
-            --text-secondary: #6B7280;
-            --text-tertiary: #9CA3AF;
+            --bg: #FFFFFF;
+            --bg-alt: #F8F9FA;
+            --text: #1A1A1A;
+            --text-muted: #6B7280;
             --border: #E5E7EB;
-            --border-light: #F3F4F6;
-            
-            --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
-            --shadow-sm: 0 2px 4px rgba(0,0,0,0.06);
-            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
-            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
-            --shadow-xl: 0 16px 48px rgba(0,0,0,0.16);
-            --shadow-glow: 0 0 32px rgba(255,90,95,0.4);
-            
-            --gradient-primary: linear-gradient(135deg, #FF5A5F 0%, #FF8A8E 100%);
-            --gradient-hero: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
-            --gradient-secondary: linear-gradient(135deg, #00A699 0%, #00D4C5 100%);
-            
-            --font-primary: 'Sora', -apple-system, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-            
-            --radius-sm: 6px;
-            --radius-md: 10px;
-            --radius-lg: 14px;
-            --radius-xl: 20px;
-            --radius-2xl: 28px;
-            --radius-full: 9999px;
-            
-            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        [data-theme="dark"] {
-            --bg-primary: #0F0F0F;
-            --bg-secondary: #1A1A1A;
-            --bg-tertiary: #2A2A2A;
-            --text-primary: #FFFFFF;
-            --text-secondary: #B0B0B0;
-            --text-tertiary: #808080;
-            --border: #2A2A2A;
-            --border-light: #3A3A3A;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.8; transform: scale(1.05); }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        @keyframes slideIn {
-            from { transform: translateX(-100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        @keyframes shimmer {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
-        }
-
-        @keyframes glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(255,90,95,0.3); }
-            50% { box-shadow: 0 0 40px rgba(255,90,95,0.6); }
-        }
-
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        html { font-size: 16px; scroll-behavior: smooth; }
-        
         body {
-            font-family: var(--font-primary);
-            background: var(--bg-primary);
-            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
             overflow-x: hidden;
-            min-height: 100vh;
         }
 
-        /* ==================== HEADER ==================== */
-        .header {
+        /* HEADER */
+        header {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            z-index: 1000;
-            background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(20px);
+            background: var(--bg);
             border-bottom: 1px solid var(--border);
-            transition: var(--transition-base);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
         }
 
-        [data-theme="dark"] .header {
-            background: rgba(15,15,15,0.95);
-        }
-
-        .header-inner {
+        .header-container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 12px 24px;
+            padding: 16px 24px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 24px;
+            gap: 32px;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             text-decoration: none;
-            font-weight: 800;
-            font-size: 1.5rem;
-            color: var(--primary);
+            color: var(--text);
         }
 
         .logo img {
-            height: 45px;
+            height: 40px;
             width: auto;
-            border-radius: 10px;
-            transition: transform 0.3s ease;
         }
 
-        .logo:hover img {
-            transform: scale(1.05);
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
 
         .search-bar {
@@ -187,132 +94,87 @@
 
         .search-bar input {
             width: 100%;
-            padding: 12px 16px 12px 48px;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-full);
-            font-size: 0.95rem;
-            font-family: var(--font-primary);
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            transition: var(--transition-fast);
+            padding: 12px 48px 12px 48px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 15px;
+            transition: var(--transition);
         }
 
         .search-bar input:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(255,90,95,0.1);
+            box-shadow: 0 0 0 3px rgba(255,90,95,0.1);
         }
 
-        .search-bar .search-icon {
+        .search-icon {
             position: absolute;
             left: 16px;
             top: 50%;
             transform: translateY(-50%);
-            color: var(--text-tertiary);
+            color: var(--text-muted);
         }
 
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 16px;
         }
 
-        .header-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 44px;
-            height: 44px;
-            border: none;
-            border-radius: var(--radius-lg);
-            background: var(--bg-secondary);
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: var(--transition-fast);
+        .icon-btn {
             position: relative;
+            padding: 10px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: var(--text);
+            border-radius: 8px;
+            transition: var(--transition);
         }
 
-        .header-btn:hover {
-            background: var(--bg-tertiary);
-            color: var(--primary);
-            transform: translateY(-2px);
+        .icon-btn:hover {
+            background: var(--bg-alt);
         }
 
-        .header-btn .badge {
+        .badge {
             position: absolute;
-            top: -4px;
-            right: -4px;
-            min-width: 18px;
-            height: 18px;
-            padding: 0 5px;
+            top: 6px;
+            right: 6px;
             background: var(--primary);
             color: white;
-            font-size: 0.7rem;
-            font-weight: 700;
-            border-radius: var(--radius-full);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .btn-login {
-            padding: 10px 20px;
-            border: none;
-            border-radius: var(--radius-full);
-            background: var(--bg-secondary);
-            color: var(--text-primary);
+            font-size: 11px;
             font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: var(--transition-fast);
+            padding: 2px 6px;
+            border-radius: 10px;
         }
 
-        .btn-login:hover {
-            background: var(--bg-tertiary);
-        }
-
-        .btn-sell {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 10px 20px;
-            border: none;
-            border-radius: var(--radius-full);
-            background: var(--gradient-primary);
+        .btn-primary {
+            padding: 12px 24px;
+            background: var(--primary);
             color: white;
+            border: none;
+            border-radius: var(--radius);
             font-weight: 600;
-            font-size: 0.9rem;
             cursor: pointer;
-            transition: var(--transition-fast);
-            box-shadow: var(--shadow-md);
-        }
-
-        .btn-sell:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        /* Language Selector */
-        .lang-selector {
+            transition: var(--transition);
             display: flex;
             align-items: center;
-            gap: 4px;
-            padding: 6px 12px;
-            background: var(--bg-secondary);
-            border-radius: var(--radius-full);
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: var(--transition-fast);
+            gap: 8px;
         }
 
-        .lang-selector:hover {
-            background: var(--bg-tertiary);
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
         }
 
-        /* ==================== HERO SECTION ==================== */
+        /* HERO */
         .hero {
-            padding: 120px 24px 60px;
-            background: var(--gradient-hero);
+            margin-top: 80px;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            color: white;
+            padding: 80px 24px;
+            text-align: center;
             position: relative;
             overflow: hidden;
         }
@@ -324,52 +186,29 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10 10L20 0L30 10L20 20Z" fill="rgba(255,255,255,0.1)"/><path d="M50 30L60 20L70 30L60 40Z" fill="rgba(255,255,255,0.08)"/><path d="M80 60L90 50L100 60L90 70Z" fill="rgba(255,255,255,0.06)"/></svg>');
-            background-size: 100px 100px;
-            opacity: 0.5;
-            animation: float 6s ease-in-out infinite;
+            background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="60" fill="none"/><circle cx="30" cy="30" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
         }
 
         .hero-content {
-            max-width: 1200px;
+            max-width: 800px;
             margin: 0 auto;
-            text-align: center;
             position: relative;
             z-index: 1;
         }
 
-        .hero-flag {
-            font-size: 4rem;
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: 700;
             margin-bottom: 16px;
-            animation: pulse 2s ease-in-out infinite;
+            letter-spacing: -1px;
         }
 
-        .hero-title {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 800;
-            color: white;
-            margin-bottom: 16px;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
-            line-height: 1.2;
-        }
-
-        .hero-title .highlight {
-            background: linear-gradient(90deg, #FFD93D, #FFF);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: rgba(255,255,255,0.95);
+        .hero p {
+            font-size: clamp(16px, 3vw, 20px);
+            opacity: 0.95;
             margin-bottom: 32px;
-            font-weight: 500;
-        }
-
-        .hero-subtitle .lingala {
-            font-style: italic;
-            color: #FFD93D;
         }
 
         .hero-stats {
@@ -377,245 +216,194 @@
             justify-content: center;
             gap: 48px;
             flex-wrap: wrap;
+            margin-top: 48px;
         }
 
-        .stat-item {
+        .stat {
             text-align: center;
-            color: white;
         }
 
-        .stat-value {
-            font-size: 2.5rem;
-            font-weight: 800;
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
             display: block;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
 
         .stat-label {
-            font-size: 0.9rem;
+            font-size: 14px;
             opacity: 0.9;
-            font-weight: 500;
         }
 
-        /* ==================== MAIN CONTENT ==================== */
-        .main-content {
+        .download-app {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            color: var(--primary);
+            padding: 16px 32px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 32px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .download-app:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 48px rgba(0,0,0,0.2);
+        }
+
+        /* CATEGORIES */
+        .categories {
+            padding: 48px 24px;
             max-width: 1400px;
             margin: 0 auto;
-            padding: 40px 24px 100px;
         }
 
-        /* ==================== CATEGORIES ==================== */
         .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
+            margin-bottom: 32px;
         }
 
         .section-title {
-            font-size: 1.5rem;
+            font-size: 28px;
             font-weight: 700;
-            color: var(--text-primary);
         }
 
-        .section-link {
-            display: flex;
-            align-items: center;
-            gap: 4px;
+        .view-all {
             color: var(--primary);
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.95rem;
-            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
 
-        .section-link:hover {
-            gap: 8px;
-        }
-
-        .categories-grid {
+        .category-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             gap: 16px;
-            margin-bottom: 48px;
         }
 
         .category-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            padding: 20px 16px;
-            background: var(--bg-secondary);
-            border-radius: var(--radius-xl);
+            background: var(--bg-alt);
+            padding: 24px;
+            border-radius: var(--radius);
+            text-align: center;
             cursor: pointer;
-            transition: var(--transition-base);
-            border: 2px solid transparent;
+            transition: var(--transition);
+            border: 1px solid transparent;
         }
 
-        .category-card:hover, .category-card.active {
-            background: var(--primary);
-            color: white;
+        .category-card:hover {
+            background: white;
+            border-color: var(--primary);
             transform: translateY(-4px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .category-card.active {
-            border-color: var(--primary-dark);
+            box-shadow: var(--shadow);
         }
 
         .category-icon {
-            font-size: 2.5rem;
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: var(--primary);
         }
 
         .category-name {
             font-weight: 600;
-            font-size: 0.9rem;
-            text-align: center;
+            margin-bottom: 4px;
         }
 
         .category-count {
-            font-size: 0.75rem;
-            opacity: 0.8;
+            font-size: 13px;
+            color: var(--text-muted);
         }
 
-        /* ==================== LISTINGS GRID ==================== */
-        .listings-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            gap: 16px;
+        /* LISTINGS */
+        .listings {
+            padding: 48px 24px;
+            background: var(--bg-alt);
         }
 
-        .listings-count {
-            font-size: 1.25rem;
-            font-weight: 700;
+        .listings-container {
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
-        .listings-grid {
+        .listing-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 24px;
         }
 
         .listing-card {
-            background: var(--bg-primary);
-            border-radius: var(--radius-xl);
+            background: white;
+            border-radius: var(--radius);
             overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition-base);
-            border: 1px solid var(--border);
             cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border);
         }
 
         .listing-card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-xl);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
         }
 
         .listing-image {
-            position: relative;
-            height: 200px;
-            background: var(--bg-tertiary);
-            overflow: hidden;
-        }
-
-        .listing-image img {
             width: 100%;
-            height: 100%;
+            height: 200px;
             object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-
-        .listing-card:hover .listing-image img {
-            transform: scale(1.08);
-        }
-
-        .listing-badges {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .badge {
-            padding: 4px 10px;
-            border-radius: var(--radius-full);
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .badge-nego {
-            background: var(--secondary);
-            color: white;
-        }
-
-        .badge-momo {
-            background: var(--warning);
-            color: white;
-        }
-
-        .badge-hot {
-            background: var(--danger);
-            color: white;
-            animation: pulse 1.5s ease-in-out infinite;
-        }
-
-        .badge-verified {
-            background: var(--info);
-            color: white;
-        }
-
-        .listing-favorite {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.95);
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition-fast);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .listing-favorite:hover {
-            transform: scale(1.1);
-            background: var(--primary);
-            color: white;
-        }
-
-        .listing-favorite.active {
-            background: var(--primary);
-            color: white;
+            background: var(--bg-alt);
         }
 
         .listing-content {
             padding: 16px;
         }
 
+        .listing-badges {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .listing-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .badge-nego {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .badge-momo {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .badge-hot {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
         .listing-price {
-            font-size: 1.35rem;
-            font-weight: 800;
+            font-size: 24px;
+            font-weight: 700;
             color: var(--primary);
             margin-bottom: 8px;
         }
 
         .listing-title {
-            font-size: 1rem;
+            font-size: 16px;
             font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 12px;
+            margin-bottom: 8px;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -625,10 +413,9 @@
         .listing-meta {
             display: flex;
             align-items: center;
-            gap: 16px;
-            font-size: 0.8rem;
-            color: var(--text-tertiary);
-            margin-bottom: 12px;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
         }
 
         .listing-meta span {
@@ -637,1015 +424,109 @@
             gap: 4px;
         }
 
-        .listing-seller {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-        }
-
-        .seller-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: var(--gradient-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        /* FOOTER */
+        footer {
+            background: var(--text);
             color: white;
-            font-weight: 700;
-            font-size: 0.85rem;
-        }
-
-        .seller-info {
-            flex: 1;
-        }
-
-        .seller-name {
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--text-primary);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .seller-name .verified-icon {
-            color: var(--info);
-            font-size: 1rem;
-        }
-
-        .seller-rating {
-            font-size: 0.8rem;
-            color: var(--text-tertiary);
-        }
-
-        /* ==================== FILTER PANEL ==================== */
-        .filter-panel {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 2000;
-            display: none;
-            align-items: flex-end;
-            justify-content: center;
-        }
-
-        .filter-panel.active {
-            display: flex;
-        }
-
-        .filter-content {
-            background: var(--bg-primary);
-            border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
-            padding: 24px;
-            width: 100%;
-            max-width: 500px;
-            max-height: 80vh;
-            overflow-y: auto;
-            animation: slideUp 0.3s ease;
-        }
-
-        @keyframes slideUp {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
-        }
-
-        .filter-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-        }
-
-        .filter-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-        }
-
-        .filter-close {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: none;
-            background: var(--bg-secondary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .filter-section {
-            margin-bottom: 24px;
-        }
-
-        .filter-section-title {
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: var(--text-secondary);
-        }
-
-        .filter-cities {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .filter-city {
-            padding: 8px 16px;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-full);
-            background: transparent;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: var(--transition-fast);
-        }
-
-        .filter-city:hover, .filter-city.active {
-            border-color: var(--primary);
-            background: var(--primary);
-            color: white;
-        }
-
-        .filter-price-range {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .filter-price-range input {
-            flex: 1;
-            padding: 12px;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-lg);
-            font-size: 0.95rem;
-            background: var(--bg-secondary);
-        }
-
-        .filter-sort {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .filter-sort-btn {
-            padding: 8px 16px;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-full);
-            background: transparent;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: var(--transition-fast);
-        }
-
-        .filter-sort-btn:hover, .filter-sort-btn.active {
-            border-color: var(--primary);
-            background: var(--primary);
-            color: white;
-        }
-
-        .filter-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border);
-            cursor: pointer;
-        }
-
-        .filter-toggle-switch {
-            width: 48px;
-            height: 28px;
-            background: var(--border);
-            border-radius: var(--radius-full);
-            position: relative;
-            transition: var(--transition-fast);
-        }
-
-        .filter-toggle-switch::after {
-            content: '';
-            position: absolute;
-            width: 22px;
-            height: 22px;
-            background: white;
-            border-radius: 50%;
-            top: 3px;
-            left: 3px;
-            transition: var(--transition-fast);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .filter-toggle.active .filter-toggle-switch {
-            background: var(--primary);
-        }
-
-        .filter-toggle.active .filter-toggle-switch::after {
-            left: 23px;
-        }
-
-        .filter-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        .filter-btn {
-            flex: 1;
-            padding: 14px;
-            border: none;
-            border-radius: var(--radius-full);
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: var(--transition-fast);
-        }
-
-        .filter-btn-reset {
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-        }
-
-        .filter-btn-apply {
-            background: var(--gradient-primary);
-            color: white;
-        }
-
-        /* ==================== LISTING DETAIL MODAL ==================== */
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.6);
-            z-index: 3000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: var(--bg-primary);
-            border-radius: var(--radius-2xl);
-            width: 100%;
-            max-width: 600px;
-            max-height: 90vh;
-            overflow-y: auto;
-            animation: fadeInUp 0.3s ease;
-        }
-
-        .modal-header {
-            position: relative;
-            height: 300px;
-            background: var(--bg-tertiary);
-        }
-
-        .modal-header img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.95);
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: var(--shadow-md);
-        }
-
-        .modal-body {
-            padding: 24px;
-        }
-
-        .modal-price {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        .modal-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-
-        .modal-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 24px;
-            color: var(--text-secondary);
-        }
-
-        .modal-meta span {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .modal-description {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: 24px;
-        }
-
-        .modal-seller {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 16px;
-            background: var(--bg-secondary);
-            border-radius: var(--radius-xl);
-            margin-bottom: 24px;
-        }
-
-        .modal-seller-avatar {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: var(--gradient-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: 700;
-            font-size: 1.25rem;
-        }
-
-        .modal-seller-info {
-            flex: 1;
-        }
-
-        .modal-seller-name {
-            font-weight: 700;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .modal-seller-stats {
-            display: flex;
-            gap: 16px;
-            margin-top: 4px;
-            font-size: 0.9rem;
-            color: var(--text-tertiary);
-        }
-
-        .modal-actions {
-            display: flex;
-            gap: 12px;
-        }
-
-        .modal-btn {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 14px;
-            border: none;
-            border-radius: var(--radius-full);
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: var(--transition-fast);
-        }
-
-        .modal-btn-chat {
-            background: var(--gradient-primary);
-            color: white;
-        }
-
-        .modal-btn-call {
-            background: var(--gradient-secondary);
-            color: white;
-        }
-
-        /* ==================== LOGIN MODAL ==================== */
-        .login-modal .modal-content {
-            max-width: 420px;
-            padding: 32px;
-        }
-
-        .login-header {
-            text-align: center;
-            margin-bottom: 32px;
-        }
-
-        .login-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .login-subtitle {
-            color: var(--text-secondary);
-        }
-
-        .login-form {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .form-group label {
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .form-group input {
-            padding: 14px 16px;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-lg);
-            font-size: 1rem;
-            background: var(--bg-secondary);
-            transition: var(--transition-fast);
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        .login-btn {
-            padding: 14px;
-            border: none;
-            border-radius: var(--radius-full);
-            background: var(--gradient-primary);
-            color: white;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: var(--transition-fast);
-        }
-
-        .login-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .login-divider {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin: 24px 0;
-            color: var(--text-tertiary);
-            font-size: 0.9rem;
-        }
-
-        .login-divider::before, .login-divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-        .social-login {
-            display: flex;
-            gap: 12px;
-        }
-
-        .social-btn {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-lg);
-            background: transparent;
-            cursor: pointer;
-            font-weight: 600;
-            transition: var(--transition-fast);
-        }
-
-        .social-btn:hover {
-            border-color: var(--primary);
-            background: var(--bg-secondary);
-        }
-
-        .login-footer {
-            text-align: center;
-            margin-top: 24px;
-            color: var(--text-secondary);
-        }
-
-        .login-footer a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        /* ==================== PUBLISH MODAL ==================== */
-        .publish-modal .modal-content {
-            max-width: 500px;
-            padding: 32px;
-        }
-
-        .publish-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-        }
-
-        .publish-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-
-        .image-upload {
-            border: 2px dashed var(--border);
-            border-radius: var(--radius-xl);
-            padding: 32px;
-            text-align: center;
-            cursor: pointer;
-            transition: var(--transition-fast);
-            margin-bottom: 24px;
-        }
-
-        .image-upload:hover {
-            border-color: var(--primary);
-            background: var(--bg-secondary);
-        }
-
-        .image-upload-icon {
-            font-size: 3rem;
-            color: var(--text-tertiary);
-            margin-bottom: 12px;
-        }
-
-        .image-upload-text {
-            color: var(--text-secondary);
-        }
-
-        .image-upload-hint {
-            font-size: 0.85rem;
-            color: var(--text-tertiary);
-            margin-top: 8px;
-        }
-
-        .publish-form {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .publish-form select {
-            padding: 14px 16px;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-lg);
-            font-size: 1rem;
-            background: var(--bg-secondary);
-            cursor: pointer;
-        }
-
-        .publish-form textarea {
-            padding: 14px 16px;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-lg);
-            font-size: 1rem;
-            background: var(--bg-secondary);
-            resize: vertical;
-            min-height: 100px;
-            font-family: var(--font-primary);
-        }
-
-        .publish-options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .publish-option {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-        }
-
-        .publish-option input {
-            width: 20px;
-            height: 20px;
-            accent-color: var(--primary);
-        }
-
-        .publish-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        .publish-btn {
-            flex: 1;
-            padding: 14px;
-            border: none;
-            border-radius: var(--radius-full);
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: var(--transition-fast);
-        }
-
-        .publish-btn-cancel {
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-        }
-
-        .publish-btn-submit {
-            background: var(--gradient-primary);
-            color: white;
-        }
-
-        /* ==================== CHAT PANEL ==================== */
-        .chat-panel {
-            position: fixed;
-            bottom: 80px;
-            right: 24px;
-            width: 360px;
-            height: 500px;
-            background: var(--bg-primary);
-            border-radius: var(--radius-2xl);
-            box-shadow: var(--shadow-xl);
-            display: none;
-            flex-direction: column;
-            z-index: 1500;
-            overflow: hidden;
-        }
-
-        .chat-panel.active {
-            display: flex;
-        }
-
-        .chat-header {
-            padding: 16px;
-            background: var(--gradient-primary);
-            color: white;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .chat-back {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.2);
-            border: none;
-            color: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .chat-user-info {
-            flex: 1;
-        }
-
-        .chat-user-name {
-            font-weight: 600;
-        }
-
-        .chat-user-status {
-            font-size: 0.8rem;
-            opacity: 0.9;
-        }
-
-        .chat-messages {
-            flex: 1;
-            padding: 16px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .chat-message {
-            max-width: 80%;
-            padding: 12px 16px;
-            border-radius: var(--radius-xl);
-            font-size: 0.95rem;
-        }
-
-        .chat-message.received {
-            background: var(--bg-secondary);
-            align-self: flex-start;
-            border-bottom-left-radius: 4px;
-        }
-
-        .chat-message.sent {
-            background: var(--gradient-primary);
-            color: white;
-            align-self: flex-end;
-            border-bottom-right-radius: 4px;
-        }
-
-        .chat-input-container {
-            padding: 16px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            gap: 12px;
-        }
-
-        .chat-input {
-            flex: 1;
-            padding: 12px 16px;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-full);
-            font-size: 0.95rem;
-            background: var(--bg-secondary);
-        }
-
-        .chat-send {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: var(--gradient-primary);
-            border: none;
-            color: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* ==================== FOOTER ==================== */
-        .footer {
-            background: var(--bg-secondary);
             padding: 48px 24px 24px;
-            border-top: 1px solid var(--border);
         }
 
-        .footer-content {
-            max-width: 1200px;
+        .footer-container {
+            max-width: 1400px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 32px;
+            margin-bottom: 32px;
         }
 
-        .footer-section h4 {
-            font-weight: 700;
+        .footer-section h3 {
             margin-bottom: 16px;
-            color: var(--text-primary);
+            font-size: 16px;
         }
 
         .footer-section a {
             display: block;
-            color: var(--text-secondary);
+            color: rgba(255,255,255,0.7);
             text-decoration: none;
-            margin-bottom: 10px;
-            transition: var(--transition-fast);
+            margin-bottom: 8px;
+            transition: var(--transition);
         }
 
         .footer-section a:hover {
-            color: var(--primary);
-        }
-
-        .footer-bottom {
-            max-width: 1200px;
-            margin: 32px auto 0;
-            padding-top: 24px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .footer-copyright {
-            color: var(--text-tertiary);
-            font-size: 0.9rem;
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 12px;
-        }
-
-        .footer-social a {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--bg-tertiary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: var(--transition-fast);
-        }
-
-        .footer-social a:hover {
-            background: var(--primary);
             color: white;
         }
 
-        /* ==================== MOBILE BOTTOM NAV ==================== */
-        .mobile-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: var(--bg-primary);
-            border-top: 1px solid var(--border);
-            padding: 8px 16px;
-            display: none;
-            justify-content: space-around;
-            z-index: 1000;
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.7);
         }
 
-        .mobile-nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            padding: 8px 16px;
-            border: none;
-            background: transparent;
-            color: var(--text-tertiary);
-            cursor: pointer;
-            transition: var(--transition-fast);
-            font-size: 0.75rem;
-        }
-
-        .mobile-nav-item.active, .mobile-nav-item:hover {
-            color: var(--primary);
-        }
-
-        .mobile-nav-item .material-icons-round {
-            font-size: 1.5rem;
-        }
-
-        /* ==================== RESPONSIVE ==================== */
+        /* RESPONSIVE */
         @media (max-width: 768px) {
-            .header-inner {
-                padding: 10px 16px;
+            .header-container {
+                flex-wrap: wrap;
+                gap: 16px;
             }
 
             .search-bar {
-                display: none;
-            }
-
-            .btn-login, .lang-selector {
-                display: none;
+                order: 3;
+                max-width: 100%;
+                flex-basis: 100%;
             }
 
             .hero {
-                padding: 100px 16px 40px;
-            }
-
-            .hero-title {
-                font-size: 1.75rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1rem;
+                padding: 60px 24px;
             }
 
             .hero-stats {
                 gap: 24px;
             }
 
-            .stat-value {
-                font-size: 1.75rem;
-            }
-
-            .main-content {
-                padding: 24px 16px 120px;
-            }
-
-            .categories-grid {
-                grid-template-columns: repeat(3, 1fr);
+            .category-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
                 gap: 12px;
             }
 
-            .category-card {
-                padding: 16px 12px;
+            .listing-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 16px;
             }
 
-            .category-icon {
-                font-size: 2rem;
-            }
-
-            .listings-grid {
+            .footer-container {
                 grid-template-columns: 1fr;
-            }
-
-            .mobile-nav {
-                display: flex;
-            }
-
-            .footer {
-                padding-bottom: 100px;
-            }
-
-            .chat-panel {
-                right: 0;
-                left: 0;
-                bottom: 60px;
-                width: 100%;
-                height: calc(100vh - 120px);
-                border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
-            }
-        }
-
-        /* ==================== DARK MODE TOGGLE ==================== */
-        .theme-toggle {
-            position: fixed;
-            bottom: 100px;
-            right: 24px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: var(--bg-primary);
-            border: 2px solid var(--border);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: var(--shadow-lg);
-            z-index: 999;
-            transition: var(--transition-fast);
-        }
-
-        .theme-toggle:hover {
-            transform: scale(1.1);
-        }
-
-        @media (max-width: 768px) {
-            .theme-toggle {
-                bottom: 80px;
-                right: 16px;
+                gap: 24px;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-inner">
-            <a href="#" class="logo">
-                <img src="logo2.png" alt="soZando Logo">
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">
+                <img src="logo2.png" alt="soZando">
+                <span class="logo-text">soZando</span>
             </a>
-            
+
             <div class="search-bar">
                 <span class="material-icons-round search-icon">search</span>
-                <input type="text" id="searchInput" placeholder="Luká eloko, catégorie to vendeur...">
+                <input type="text" placeholder="Luká biloko, catégorie to motéki...">
             </div>
-            
+
             <div class="header-actions">
-                <div class="lang-selector" onclick="toggleLanguage()">
-                    <span></span>
-                    <span id="currentLang">LN</span>
-                </div>
-                
-                <button class="header-btn" onclick="toggleFilters()" title="Bilóngó">
-                    <span class="material-icons-round">tune</span>
-                </button>
-                
-                <button class="header-btn" onclick="showFavorites()" title="Biloko ya motema">
+                <button class="icon-btn">
                     <span class="material-icons-round">favorite_border</span>
-                    <span class="badge" id="favCount">0</span>
                 </button>
-                
-                <button class="header-btn" onclick="toggleChat()" title="Masolo">
+                <button class="icon-btn">
                     <span class="material-icons-round">chat_bubble_outline</span>
                     <span class="badge">3</span>
                 </button>
-                
-                <button class="btn-login" onclick="showLogin()">Kota</button>
-                
-                <button class="btn-sell" onclick="showPublish()">
+                <button class="btn-primary">
                     <span class="material-icons-round">add</span>
                     Tékisa
                 </button>
@@ -1653,849 +534,248 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- HERO -->
     <section class="hero">
         <div class="hero-content">
-            <div class="hero-flag"></div>
-            <h1 class="hero-title">
-                Esika ya <span class="highlight">Malamu</span> ya Kotéka na Kosómba
-            </h1>
-            <p class="hero-subtitle">
-                Tóbéta mbongo, tósomba na kimya! <span class="lingala">Masolo liboso, mbongo sima.</span>
-            </p>
+            <h1>Esika ya Malamu ya Kotéka na Kosómba</h1>
+            <p>Tóbéta mbongo, tósomba na kimya. Masolo liboso, mbongo sima.</p>
+            
+            <a href="#" class="download-app" id="downloadApp">
+                <span class="material-icons-round">get_app</span>
+                Télécharger l'application
+            </a>
+
             <div class="hero-stats">
-                <div class="stat-item">
-                    <span class="stat-value">50K+</span>
+                <div class="stat">
+                    <span class="stat-number">50K+</span>
                     <span class="stat-label">Biloko</span>
                 </div>
-                <div class="stat-item">
-                    <span class="stat-value">25K+</span>
+                <div class="stat">
+                    <span class="stat-number">25K+</span>
                     <span class="stat-label">Bato</span>
                 </div>
-                <div class="stat-item">
-                    <span class="stat-value">15K+</span>
+                <div class="stat">
+                    <span class="stat-number">15K+</span>
                     <span class="stat-label">Bitéki</span>
                 </div>
-                <div class="stat-item">
-                    <span class="stat-value">4.8★</span>
+                <div class="stat">
+                    <span class="stat-number">4.8</span>
                     <span class="stat-label">Motuya</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Main Content -->
-    <main class="main-content">
-        <!-- Categories -->
-        <section class="categories-section">
+    <!-- CATEGORIES -->
+    <section class="categories">
+        <div class="section-header">
+            <h2 class="section-title">Biteni</h2>
+            <a href="#" class="view-all">
+                Talá nyonso
+                <span class="material-icons-round">chevron_right</span>
+            </a>
+        </div>
+
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-icon">
+                    <span class="material-icons-round">apps</span>
+                </div>
+                <div class="category-name">Nyonso</div>
+                <div class="category-count">50 biloko</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <span class="material-icons-round">phone_iphone</span>
+                </div>
+                <div class="category-name">Telefone</div>
+                <div class="category-count">12 biloko</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <span class="material-icons-round">laptop</span>
+                </div>
+                <div class="category-name">Électronique</div>
+                <div class="category-count">8 biloko</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <span class="material-icons-round">directions_car</span>
+                </div>
+                <div class="category-name">Motuka</div>
+                <div class="category-count">6 biloko</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <span class="material-icons-round">home</span>
+                </div>
+                <div class="category-name">Ndako</div>
+                <div class="category-count">10 biloko</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <span class="material-icons-round">checkroom</span>
+                </div>
+                <div class="category-name">Bilamba</div>
+                <div class="category-count">5 biloko</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <span class="material-icons-round">chair</span>
+                </div>
+                <div class="category-name">Ndako</div>
+                <div class="category-count">4 biloko</div>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <span class="material-icons-round">build</span>
+                </div>
+                <div class="category-name">Misala</div>
+                <div class="category-count">3 biloko</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section class="listings">
+        <div class="listings-container">
             <div class="section-header">
-                <h2 class="section-title">Biteni</h2>
-                <a href="#" class="section-link">
+                <h2 class="section-title">Biloko ya sika</h2>
+                <a href="#" class="view-all">
                     Talá nyonso
                     <span class="material-icons-round">chevron_right</span>
                 </a>
             </div>
-            <div class="categories-grid" id="categoriesGrid">
-                <!-- Categories will be inserted by JS -->
-            </div>
-        </section>
 
-        <!-- Listings -->
-        <section class="listings-section">
-            <div class="listings-header">
-                <h2 class="listings-count"><span id="listingsCount">12</span> biloko</h2>
-                <a href="#" class="section-link">
-                    Talá nyonso
-                    <span class="material-icons-round">chevron_right</span>
-                </a>
-            </div>
-            <div class="listings-grid" id="listingsGrid">
-                <!-- Listings will be inserted by JS -->
-            </div>
-        </section>
-    </main>
+            <div class="listing-grid" id="listingsGrid"></div>
+        </div>
+    </section>
 
-    <!-- Filter Panel -->
-    <div class="filter-panel" id="filterPanel">
-        <div class="filter-content">
-            <div class="filter-header">
-                <h3 class="filter-title">Bilóngó</h3>
-                <button class="filter-close" onclick="toggleFilters()">
-                    <span class="material-icons-round">close</span>
-                </button>
-            </div>
-            
-            <div class="filter-section">
-                <h4 class="filter-section-title">Engumba</h4>
-                <div class="filter-cities">
-                    <button class="filter-city active">Nyonso</button>
-                    <button class="filter-city">Kinshasa</button>
-                    <button class="filter-city">Lubumbashi</button>
-                    <button class="filter-city">Goma</button>
-                    <button class="filter-city">Bukavu</button>
-                    <button class="filter-city">Mbuji-Mayi</button>
-                </div>
-            </div>
-            
-            <div class="filter-section">
-                <h4 class="filter-section-title">Ntalu (FC)</h4>
-                <div class="filter-price-range">
-                    <input type="number" id="priceMin" placeholder="Moke">
-                    <span>—</span>
-                    <input type="number" id="priceMax" placeholder="Mingi">
-                </div>
-            </div>
-            
-            <div class="filter-section">
-                <h4 class="filter-section-title">Bobongisi</h4>
-                <div class="filter-sort">
-                    <button class="filter-sort-btn active">Ya sika</button>
-                    <button class="filter-sort-btn">Ntalu ↑</button>
-                    <button class="filter-sort-btn">Ntalu ↓</button>
-                    <button class="filter-sort-btn">Populaire</button>
-                </div>
-            </div>
-            
-            <div class="filter-section">
-                <div class="filter-toggle" id="toggleMomo">
-                    <span>Mbongo na telefone (MoMo)</span>
-                    <div class="filter-toggle-switch"></div>
-                </div>
-                <div class="filter-toggle" id="toggleVerified">
-                    <span>Motéki ya solo</span>
-                    <div class="filter-toggle-switch"></div>
-                </div>
-                <div class="filter-toggle" id="toggleNego">
-                    <span>Ntalu ekoki kobongwana</span>
-                    <div class="filter-toggle-switch"></div>
-                </div>
-            </div>
-            
-            <div class="filter-actions">
-                <button class="filter-btn filter-btn-reset">Longola nyonso</button>
-                <button class="filter-btn filter-btn-apply" onclick="toggleFilters()">Bongisa</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Listing Detail Modal -->
-    <div class="modal" id="listingModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <img id="modalImage" src="" alt="">
-                <button class="modal-close" onclick="closeModal()">
-                    <span class="material-icons-round">close</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="listing-badges" id="modalBadges"></div>
-                <div class="modal-price" id="modalPrice"></div>
-                <h2 class="modal-title" id="modalTitle"></h2>
-                <div class="modal-meta">
-                    <span><span class="material-icons-round">location_on</span> <span id="modalLocation"></span></span>
-                    <span><span class="material-icons-round">visibility</span> <span id="modalViews"></span> bataláki</span>
-                    <span><span class="material-icons-round">chat_bubble_outline</span> <span id="modalMessages"></span> masolo</span>
-                </div>
-                <p class="modal-description" id="modalDescription"></p>
-                <div class="modal-seller">
-                    <div class="modal-seller-avatar" id="modalSellerAvatar"></div>
-                    <div class="modal-seller-info">
-                        <div class="modal-seller-name">
-                            <span id="modalSellerName"></span>
-                            <span class="material-icons-round verified-icon" id="modalVerified" style="display: none;">verified</span>
-                        </div>
-                        <div class="modal-seller-stats">
-                            <span>star <span id="modalRating"></span></span>
-                            <span>• Membre depuis 2024</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-actions">
-                    <button class="modal-btn modal-btn-chat" onclick="startChat()">
-                        <span class="material-icons-round">chat</span>
-                        Solola
-                    </button>
-                    <button class="modal-btn modal-btn-call">
-                        <span class="material-icons-round">phone</span>
-                        Benga
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Login Modal -->
-    <div class="modal login-modal" id="loginModal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeLogin()" style="position: absolute; top: 16px; right: 16px;">
-                <span class="material-icons-round">close</span>
-            </button>
-            <div class="login-header">
-                <h2 class="login-title">Kota na compte na yo</h2>
-                <p class="login-subtitle">Boyéi malamu na soZando!</p>
-            </div>
-            <form class="login-form" onsubmit="handleLogin(event)">
-                <div class="form-group">
-                    <label>Telefone</label>
-                    <input type="tel" placeholder="+243 XXX XXX XXX" required>
-                </div>
-                <div class="form-group">
-                    <label>Mot de passe</label>
-                    <input type="password" placeholder="••••••••" required>
-                </div>
-                <button type="submit" class="login-btn">Kota</button>
-            </form>
-            <div class="login-divider">to kokoba na</div>
-            <div class="social-login">
-                <button class="social-btn">
-                    <img src="https://www.google.com/favicon.ico" width="20" alt="Google">
-                    Google
-                </button>
-                <button class="social-btn">
-                    <img src="https://www.facebook.com/favicon.ico" width="20" alt="Facebook">
-                    Facebook
-                </button>
-            </div>
-            <p class="login-footer">
-                Ozali na compte te? <a href="#" onclick="showRegister()">Komisa membre</a>
-            </p>
-        </div>
-    </div>
-
-    <!-- Publish Modal -->
-    <div class="modal publish-modal" id="publishModal">
-        <div class="modal-content">
-            <div class="publish-header">
-                <h2 class="publish-title">Tíya annonce na yo</h2>
-                <button class="modal-close" onclick="closePublish()">
-                    <span class="material-icons-round">close</span>
-                </button>
-            </div>
-            <div class="image-upload">
-                <span class="material-icons-round image-upload-icon">add_photo_alternate</span>
-                <p class="image-upload-text">Finá mpo na kobakisa bililingi</p>
-                <p class="image-upload-hint">Maximum bililingi 5</p>
-            </div>
-            <form class="publish-form">
-                <div class="form-group">
-                    <label>Nkombo ya eloko</label>
-                    <input type="text" placeholder="Ex: iPhone 14 Pro Max" required>
-                </div>
-                <div class="form-group">
-                    <label>Eteni</label>
-                    <select required>
-                        <option value="">Poná eteni...</option>
-                        <option value="phones">phone Telefone</option>
-                        <option value="electronics"> Électronique</option>
-                        <option value="vehicles">directions_car Motuka</option>
-                        <option value="realestate">home Ndako</option>
-                        <option value="fashion"> Bilamba</option>
-                        <option value="home"> Biloko ya ndako</option>
-                        <option value="services"> Misala</option>
-                        <option value="jobs">work Mosala</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Engumba</label>
-                    <select required>
-                        <option value="">Poná engumba...</option>
-                        <option value="kinshasa">Kinshasa</option>
-                        <option value="lubumbashi">Lubumbashi</option>
-                        <option value="goma">Goma</option>
-                        <option value="bukavu">Bukavu</option>
-                        <option value="mbuji-mayi">Mbuji-Mayi</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Ntalu (FC)</label>
-                    <input type="number" placeholder="Ex: 500000" required>
-                </div>
-                <div class="form-group">
-                    <label>État</label>
-                    <select required>
-                        <option value="">Poná état...</option>
-                        <option value="new">Ya sika (Neuf)</option>
-                        <option value="like-new">Lokola ya sika</option>
-                        <option value="good">Malamu</option>
-                        <option value="fair">Moyen</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Maloba mosusu</label>
-                    <textarea placeholder="Lakisa eloko na yo malamu..."></textarea>
-                </div>
-                <div class="publish-options">
-                    <label class="publish-option">
-                        <input type="checkbox">
-                        <span>Ntalu ekoki kobongwana</span>
-                    </label>
-                    <label class="publish-option">
-                        <input type="checkbox">
-                        <span>Nandimi mbongo na telefone (MoMo)</span>
-                    </label>
-                </div>
-                <div class="publish-actions">
-                    <button type="button" class="publish-btn publish-btn-cancel" onclick="closePublish()">Tika</button>
-                    <button type="submit" class="publish-btn publish-btn-submit">Tíya</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Chat Panel -->
-    <div class="chat-panel" id="chatPanel">
-        <div class="chat-header">
-            <button class="chat-back" onclick="toggleChat()">
-                <span class="material-icons-round">arrow_back</span>
-            </button>
-            <div class="chat-user-info">
-                <div class="chat-user-name">Jean M.</div>
-                <div class="chat-user-status">🟢 En ligne</div>
-            </div>
-        </div>
-        <div class="chat-messages" id="chatMessages">
-            <div class="chat-message received">Mbote! Eloko ezali naino?</div>
-            <div class="chat-message sent">Ee, ezali! Olingi koya kotala?</div>
-            <div class="chat-message received">Ntalu ya suka ezali boni?</div>
-        </div>
-        <div class="chat-input-container">
-            <input type="text" class="chat-input" id="chatInput" placeholder="Koma message...">
-            <button class="chat-send" onclick="sendMessage()">
-                <span class="material-icons-round">send</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
             <div class="footer-section">
-                <a href="#" class="logo" style="margin-bottom: 16px;">
-                    <img src="logo2.png" alt="soZando" style="height: 40px;">
-                </a>
-                <p style="color: var(--text-secondary); font-size: 0.9rem;">
-                    Esika ya malamu ya kotéka na kosómba na RDC. Tóbéta mbongo, tósomba na kimya!
-                </p>
+                <h3>soZando</h3>
+                <a href="#">À propos</a>
+                <a href="#">Carrières</a>
+                <a href="#">Blog</a>
             </div>
             <div class="footer-section">
-                <h4>Biteni</h4>
-                <a href="#">phone Telefone</a>
-                <a href="#"> Électronique</a>
-                <a href="#">directions_car Motuka</a>
-                <a href="#">home Ndako</a>
-                <a href="#"> Bilamba</a>
-            </div>
-            <div class="footer-section">
-                <h4>Lisungi</h4>
+                <h3>Lisalisi</h3>
                 <a href="#">Centre d'aide</a>
                 <a href="#">Sécurité</a>
                 <a href="#">Mibeko</a>
-                <a href="#">Confidentialité</a>
             </div>
             <div class="footer-section">
-                <h4>Kokutana</h4>
-                <a href="#"> +243 XXX XXX XXX</a>
-                <a href="#"> contact@sozando.cd</a>
-                <a href="#"> Kinshasa, RDC</a>
+                <h3>Kotéka</h3>
+                <a href="#">Tékisa annonce</a>
+                <a href="#">Boost</a>
+                <a href="#">Pro</a>
+            </div>
+            <div class="footer-section">
+                <h3>Télécharger</h3>
+                <a href="#" id="downloadAppFooter">Android</a>
+                <a href="#">iOS (bientôt)</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <p class="footer-copyright">© 2026 soZando. Makoki nyonso ebatelami. </p>
-            <div class="footer-social">
-                <a href="#"><span class="material-icons-round">facebook</span></a>
-                <a href="#"><span class="material-icons-round">camera_alt</span></a>
-                <a href="#"><span class="material-icons-round">smart_display</span></a>
-            </div>
+            © 2026 soZando. Makoki nyonso ebatelami.
         </div>
     </footer>
 
-    <!-- Mobile Bottom Nav -->
-    <nav class="mobile-nav">
-        <button class="mobile-nav-item active">
-            <span class="material-icons-round">home</span>
-            <span>Ndako</span>
-        </button>
-        <button class="mobile-nav-item" onclick="document.getElementById('searchInput').focus()">
-            <span class="material-icons-round">search</span>
-            <span>Luká</span>
-        </button>
-        <button class="mobile-nav-item" onclick="showPublish()">
-            <span class="material-icons-round">add_circle</span>
-            <span>Tékisa</span>
-        </button>
-        <button class="mobile-nav-item" onclick="showFavorites()">
-            <span class="material-icons-round">favorite</span>
-            <span>Motema</span>
-        </button>
-        <button class="mobile-nav-item" onclick="showLogin()">
-            <span class="material-icons-round">person</span>
-            <span>Ngai</span>
-        </button>
-    </nav>
-
-    <!-- Theme Toggle -->
-    <button class="theme-toggle" onclick="toggleTheme()" title="Bobongola molili">
-        <span class="material-icons-round" id="themeIcon">dark_mode</span>
-    </button>
-
     <script>
-        // ==================== DATA ====================
-        const categories = [
-            { id: 'all', icon: '', name: 'Nyonso', count: 50 },
-            { id: 'phones', icon: 'phone', name: 'Telefone', count: 12 },
-            { id: 'electronics', icon: '', name: 'Électronique', count: 8 },
-            { id: 'vehicles', icon: 'directions_car', name: 'Motuka', count: 6 },
-            { id: 'realestate', icon: 'home', name: 'Ndako', count: 10 },
-            { id: 'fashion', icon: '', name: 'Bilamba', count: 5 },
-            { id: 'home', icon: '', name: 'Biloko ya ndako', count: 4 },
-            { id: 'services', icon: '', name: 'Misala', count: 3 },
-            { id: 'jobs', icon: 'work', name: 'Mosala', count: 2 }
-        ];
-
+        // Sample listings data
         const listings = [
-            {
-                id: 1,
-                title: 'iPhone 14 Pro Max 256GB - État ya malamu',
-                price: 1200000,
-                location: 'Kinshasa',
-                image: 'https://images.unsplash.com/photo-iphone/400/300',
-                views: 342,
-                messages: 28,
-                seller: { name: 'Jean M.', initials: 'JM', rating: 4.8, verified: true },
-                badges: ['nego', 'momo', 'hot'],
-                description: 'iPhone 14 Pro Max na état ya malamu mpenza. Batterie 92%. Accessoires nyonso ezali. Garantie moko ya sanza.'
-            },
-            {
-                id: 2,
-                title: 'Villa moderne 4 chambres - Gombe',
-                price: 450000000,
-                location: 'Kinshasa',
-                image: 'https://images.unsplash.com/photo-villa/400/300',
-                views: 523,
-                messages: 45,
-                seller: { name: 'Immobilière Plus', initials: 'IP', rating: 4.9, verified: true },
-                badges: ['nego', 'momo'],
-                description: 'Villa ya kitoko na Gombe. Chambres 4, salons 2, cuisine moderne, jardin monene. Parking ya motuka 3.'
-            },
-            {
-                id: 3,
-                title: 'Toyota Land Cruiser V8 2022',
-                price: 85000000,
-                location: 'Lubumbashi',
-                image: 'https://images.unsplash.com/photo-toyota/400/300',
-                views: 289,
-                messages: 19,
-                seller: { name: 'Auto Lux', initials: 'AL', rating: 4.7, verified: true },
-                badges: ['nego', 'hot'],
-                description: 'Land Cruiser V8 ya 2022. Kilomètres 25,000. Full option. Cuir, climatisation, GPS. Papiers en ordre.'
-            },
-            {
-                id: 4,
-                title: 'MacBook Pro M3 14" - Ya sika',
-                price: 2500000,
-                location: 'Kinshasa',
-                image: 'https://images.unsplash.com/photo-macbook/400/300',
-                views: 156,
-                messages: 12,
-                seller: { name: 'Tech Store', initials: 'TS', rating: 4.6, verified: true },
-                badges: ['momo'],
-                description: 'MacBook Pro M3 ya sika na boîte. RAM 16GB, SSD 512GB. Garantie Apple ya mbula moko.'
-            },
-            {
-                id: 5,
-                title: 'Appartement meublé 2 chambres - Gombe',
-                price: 1500000,
-                location: 'Kinshasa',
-                image: 'https://images.unsplash.com/photo-apartment/400/300',
-                views: 412,
-                messages: 34,
-                seller: { name: 'Marie K.', initials: 'MK', rating: 4.5, verified: false },
-                badges: ['nego', 'momo'],
-                description: 'Appartement meublé na Gombe. Chambres 2, salon, cuisine équipée. Eau chaude, groupe électrogène.'
-            },
-            {
-                id: 6,
-                title: 'Samsung Galaxy S24 Ultra 512GB',
-                price: 1800000,
-                location: 'Goma',
-                image: 'https://images.unsplash.com/photo-samsung/400/300',
-                views: 198,
-                messages: 15,
-                seller: { name: 'Mobile Shop', initials: 'MS', rating: 4.4, verified: true },
-                badges: ['nego', 'momo'],
-                description: 'Samsung S24 Ultra ya sika. Mémoire 512GB. Caméra 200MP. Garantie ya sanza 6.'
-            },
-            {
-                id: 7,
-                title: 'Robe de soirée élégante - Taille M',
-                price: 75000,
-                location: 'Kinshasa',
-                image: 'https://images.unsplash.com/photo-dress/400/300',
-                views: 89,
-                messages: 7,
-                seller: { name: 'Boutique Chic', initials: 'BC', rating: 4.3, verified: false },
-                badges: ['nego', 'momo'],
-                description: 'Robe ya kitoko mpo na fête. Taille M. Couleur noire. Qualité ya likolo.'
-            },
-            {
-                id: 8,
-                title: 'Canapé en cuir 3 places - Ya sika',
-                price: 450000,
-                location: 'Lubumbashi',
-                image: 'https://images.unsplash.com/photo-sofa/400/300',
-                views: 67,
-                messages: 5,
-                seller: { name: 'Déco Maison', initials: 'DM', rating: 4.2, verified: true },
-                badges: ['nego', 'momo'],
-                description: 'Canapé ya cuir véritable. Places 3. Couleur marron. Livraison gratuite na Lubumbashi.'
-            },
-            {
-                id: 9,
-                title: 'PlayStation 5 + Manettes 2',
-                price: 850000,
-                location: 'Kinshasa',
-                image: 'https://images.unsplash.com/photo-ps5/400/300',
-                views: 234,
-                messages: 21,
-                seller: { name: 'Gaming Zone', initials: 'GZ', rating: 4.8, verified: true },
-                badges: ['nego', 'momo', 'hot'],
-                description: 'PS5 na manettes 2. Jeux 5 offerts. État parfait. Garantie ya sanza 3.'
-            },
-            {
-                id: 10,
-                title: 'Mercedes-Benz Classe E 2021',
-                price: 65000000,
-                location: 'Kinshasa',
-                image: 'https://images.unsplash.com/photo-mercedes/400/300',
-                views: 178,
-                messages: 14,
-                seller: { name: 'Premium Cars', initials: 'PC', rating: 4.9, verified: true },
-                badges: ['nego'],
-                description: 'Mercedes Classe E ya 2021. Kilomètres 30,000. Full option. Intérieur cuir beige.'
-            },
-            {
-                id: 11,
-                title: 'Service de plomberie professionnel',
-                price: 50000,
-                location: 'Kinshasa',
-                image: 'https://images.unsplash.com/photo-plumber/400/300',
-                views: 45,
-                messages: 8,
-                seller: { name: 'Pro Services', initials: 'PS', rating: 4.6, verified: true },
-                badges: ['nego', 'momo'],
-                description: 'Mosala ya plomberie. Installation, réparation, débouchage. Intervention rapide 24h/24.'
-            },
-            {
-                id: 12,
-                title: 'Luka développeur web senior',
-                price: 2000000,
-                location: 'Kinshasa',
-                image: 'https://images.unsplash.com/photo-developer/400/300',
-                views: 312,
-                messages: 42,
-                seller: { name: 'Tech Corp', initials: 'TC', rating: 4.7, verified: true },
-                badges: ['nego', 'hot'],
-                description: 'Toluki développeur web senior. React, Node.js, TypeScript. Salaire compétitif. Télétravail possible.'
-            }
+            { id: 1, title: 'iPhone 14 Pro Max 256GB - État ya malamu', price: '1 200 000', location: 'Kinshasa', views: 342, messages: 28, badges: ['MASOLO', 'MOMO', 'MOTO'] },
+            { id: 2, title: 'Villa moderne 4 chambres - Gombe', price: '450 000 000', location: 'Kinshasa', views: 523, messages: 45, badges: ['MASOLO', 'MOMO'] },
+            { id: 3, title: 'Toyota Land Cruiser V8 2022', price: '85 000 000', location: 'Lubumbashi', views: 289, messages: 19, badges: ['MASOLO', 'MOTO'] },
+            { id: 4, title: 'MacBook Pro M3 14" - Ya sika', price: '2 500 000', location: 'Kinshasa', views: 156, messages: 12, badges: ['MOMO'] },
+            { id: 5, title: 'Appartement meublé 2 chambres - Gombe', price: '1 500 000', location: 'Kinshasa', views: 412, messages: 34, badges: ['MASOLO', 'MOMO'] },
+            { id: 6, title: 'Samsung Galaxy S24 Ultra 512GB', price: '1 800 000', location: 'Goma', views: 198, messages: 15, badges: ['MASOLO', 'MOMO'] },
+            { id: 7, title: 'Robe de soirée élégante - Taille M', price: '75 000', location: 'Kinshasa', views: 89, messages: 7, badges: ['MASOLO', 'MOMO'] },
+            { id: 8, title: 'Canapé en cuir 3 places - Ya sika', price: '450 000', location: 'Lubumbashi', views: 67, messages: 5, badges: ['MASOLO', 'MOMO'] }
         ];
 
-        // ==================== STATE ====================
-        let favorites = JSON.parse(localStorage.getItem('sozando_favorites') || '[]');
-        let currentListing = null;
-        let isDarkMode = localStorage.getItem('sozando_theme') === 'dark';
-
-        // ==================== INIT ====================
-        document.addEventListener('DOMContentLoaded', () => {
-            renderCategories();
-            renderListings();
-            updateFavCount();
+        // Render listings
+        const listingsGrid = document.getElementById('listingsGrid');
+        listings.forEach(listing => {
+            const card = document.createElement('div');
+            card.className = 'listing-card';
             
-            if (isDarkMode) {
-                document.body.setAttribute('data-theme', 'dark');
-                document.getElementById('themeIcon').textContent = 'light_mode';
-            }
+            const badgesHTML = listing.badges.map(badge => 
+                `<span class="listing-badge badge-${badge.toLowerCase()}">${badge}</span>`
+            ).join('');
 
-            // GSAP Animations
-            gsap.registerPlugin(ScrollTrigger);
+            card.innerHTML = `
+                <div class="listing-image"></div>
+                <div class="listing-content">
+                    <div class="listing-badges">${badgesHTML}</div>
+                    <div class="listing-price">${listing.price} FC</div>
+                    <div class="listing-title">${listing.title}</div>
+                    <div class="listing-meta">
+                        <span>
+                            <span class="material-icons-round" style="font-size: 16px;">location_on</span>
+                            ${listing.location}
+                        </span>
+                        <span>
+                            <span class="material-icons-round" style="font-size: 16px;">visibility</span>
+                            ${listing.views}
+                        </span>
+                    </div>
+                </div>
+            `;
             
-            gsap.from('.hero-content > *', {
-                y: 50,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.2,
-                ease: 'power3.out'
-            });
-
-            gsap.from('.category-card', {
-                scrollTrigger: {
-                    trigger: '.categories-grid',
-                    start: 'top 80%'
-                },
-                y: 30,
-                opacity: 0,
-                duration: 0.5,
-                stagger: 0.1,
-                ease: 'power2.out'
-            });
-
-            gsap.from('.listing-card', {
-                scrollTrigger: {
-                    trigger: '.listings-grid',
-                    start: 'top 80%'
-                },
-                y: 40,
-                opacity: 0,
-                duration: 0.6,
-                stagger: 0.1,
-                ease: 'power2.out'
-            });
+            listingsGrid.appendChild(card);
         });
 
-        // ==================== RENDER FUNCTIONS ====================
-        function renderCategories() {
-            const grid = document.getElementById('categoriesGrid');
-            grid.innerHTML = categories.map((cat, index) => `
-                <div class="category-card ${index === 0 ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
-                    <span class="category-icon">${cat.icon}</span>
-                    <span class="category-name">${cat.name}</span>
-                    <span class="category-count">${cat.count} biloko</span>
-                </div>
-            `).join('');
-        }
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
 
-        function renderListings() {
-            const grid = document.getElementById('listingsGrid');
-            grid.innerHTML = listings.map(listing => `
-                <div class="listing-card" onclick="showListing(${listing.id})">
-                    <div class="listing-image">
-                        <img src="${listing.image}" alt="${listing.title}" loading="lazy">
-                        <div class="listing-badges">
-                            ${listing.badges.includes('nego') ? '<span class="badge badge-nego">MASOLO</span>' : ''}
-                            ${listing.badges.includes('momo') ? '<span class="badge badge-momo">MOMO</span>' : ''}
-                            ${listing.badges.includes('hot') ? '<span class="badge badge-hot"> MOTO</span>' : ''}
-                        </div>
-                        <button class="listing-favorite ${favorites.includes(listing.id) ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavorite(${listing.id})">
-                            <span class="material-icons-round">${favorites.includes(listing.id) ? 'favorite' : 'favorite_border'}</span>
-                        </button>
-                    </div>
-                    <div class="listing-content">
-                        <div class="listing-price">${formatPrice(listing.price)} FC</div>
-                        <h3 class="listing-title">${listing.title}</h3>
-                        <div class="listing-meta">
-                            <span><span class="material-icons-round">location_on</span> ${listing.location}</span>
-                            <span><span class="material-icons-round">visibility</span> ${listing.views}</span>
-                            <span><span class="material-icons-round">chat_bubble_outline</span> ${listing.messages}</span>
-                        </div>
-                        <div class="listing-seller">
-                            <div class="seller-avatar">${listing.seller.initials}</div>
-                            <div class="seller-info">
-                                <div class="seller-name">
-                                    ${listing.seller.name}
-                                    ${listing.seller.verified ? '<span class="material-icons-round verified-icon">verified</span>' : ''}
-                                </div>
-                                <div class="seller-rating">star ${listing.seller.rating}</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
+        // Hero animation
+        gsap.from('.hero-content', {
+            opacity: 0,
+            y: 30,
+            duration: 0.8,
+            ease: 'power3.out'
+        });
 
-        // ==================== UTILITY FUNCTIONS ====================
-        function formatPrice(price) {
-            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        }
+        // Categories animation
+        gsap.from('.category-card', {
+            scrollTrigger: {
+                trigger: '.categories',
+                start: 'top 80%'
+            },
+            opacity: 0,
+            y: 20,
+            stagger: 0.05,
+            duration: 0.5,
+            ease: 'power2.out'
+        });
 
-        function selectCategory(id) {
-            document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
-            event.currentTarget.classList.add('active');
-        }
+        // Listings animation
+        gsap.from('.listing-card', {
+            scrollTrigger: {
+                trigger: '.listings',
+                start: 'top 80%'
+            },
+            opacity: 0,
+            y: 30,
+            stagger: 0.08,
+            duration: 0.6,
+            ease: 'power2.out'
+        });
 
-        function toggleFavorite(id) {
-            const index = favorites.indexOf(id);
-            if (index > -1) {
-                favorites.splice(index, 1);
-            } else {
-                favorites.push(id);
-            }
-            localStorage.setItem('sozando_favorites', JSON.stringify(favorites));
-            updateFavCount();
-            renderListings();
-        }
-
-        function updateFavCount() {
-            document.getElementById('favCount').textContent = favorites.length;
-        }
-
-        // ==================== MODAL FUNCTIONS ====================
-        function showListing(id) {
-            currentListing = listings.find(l => l.id === id);
-            if (!currentListing) return;
-
-            document.getElementById('modalImage').src = currentListing.image;
-            document.getElementById('modalPrice').textContent = formatPrice(currentListing.price) + ' FC';
-            document.getElementById('modalTitle').textContent = currentListing.title;
-            document.getElementById('modalLocation').textContent = currentListing.location;
-            document.getElementById('modalViews').textContent = currentListing.views;
-            document.getElementById('modalMessages').textContent = currentListing.messages;
-            document.getElementById('modalDescription').textContent = currentListing.description;
-            document.getElementById('modalSellerAvatar').textContent = currentListing.seller.initials;
-            document.getElementById('modalSellerName').textContent = currentListing.seller.name;
-            document.getElementById('modalRating').textContent = currentListing.seller.rating;
-            document.getElementById('modalVerified').style.display = currentListing.seller.verified ? 'inline' : 'none';
-
-            let badgesHtml = '';
-            if (currentListing.badges.includes('nego')) badgesHtml += '<span class="badge badge-nego">MASOLO</span>';
-            if (currentListing.badges.includes('momo')) badgesHtml += '<span class="badge badge-momo">MOMO</span>';
-            if (currentListing.badges.includes('hot')) badgesHtml += '<span class="badge badge-hot"> MOTO</span>';
-            document.getElementById('modalBadges').innerHTML = badgesHtml;
-
-            document.getElementById('listingModal').classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            document.getElementById('listingModal').classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        function showLogin() {
-            document.getElementById('loginModal').classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLogin() {
-            document.getElementById('loginModal').classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        function showPublish() {
-            document.getElementById('publishModal').classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closePublish() {
-            document.getElementById('publishModal').classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        function handleLogin(e) {
+        // Download app button
+        document.getElementById('downloadApp').addEventListener('click', (e) => {
             e.preventDefault();
-            alert('Okoti malamu! Boyéi na soZando! 🎉');
-            closeLogin();
-        }
-
-        // ==================== FILTER FUNCTIONS ====================
-        function toggleFilters() {
-            document.getElementById('filterPanel').classList.toggle('active');
-        }
-
-        document.querySelectorAll('.filter-toggle').forEach(toggle => {
-            toggle.addEventListener('click', () => {
-                toggle.classList.toggle('active');
-            });
+            alert('Téléchargement de l\'APK soZando en cours...');
+            // TODO: Link to actual APK download
         });
 
-        document.querySelectorAll('.filter-city').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-city').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-            });
-        });
-
-        document.querySelectorAll('.filter-sort-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-sort-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-            });
-        });
-
-        // ==================== CHAT FUNCTIONS ====================
-        function toggleChat() {
-            document.getElementById('chatPanel').classList.toggle('active');
-        }
-
-        function startChat() {
-            closeModal();
-            toggleChat();
-        }
-
-        function sendMessage() {
-            const input = document.getElementById('chatInput');
-            const message = input.value.trim();
-            if (!message) return;
-
-            const messagesContainer = document.getElementById('chatMessages');
-            messagesContainer.innerHTML += `<div class="chat-message sent">${message}</div>`;
-            input.value = '';
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
-            // Simulate response
-            setTimeout(() => {
-                messagesContainer.innerHTML += `<div class="chat-message received">Merci ya message! Nakozonga na yo noki. 😊</div>`;
-                messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            }, 1500);
-        }
-
-        document.getElementById('chatInput').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') sendMessage();
-        });
-
-        // ==================== THEME FUNCTIONS ====================
-        function toggleTheme() {
-            isDarkMode = !isDarkMode;
-            if (isDarkMode) {
-                document.body.setAttribute('data-theme', 'dark');
-                document.getElementById('themeIcon').textContent = 'light_mode';
-            } else {
-                document.body.removeAttribute('data-theme');
-                document.getElementById('themeIcon').textContent = 'dark_mode';
-            }
-            localStorage.setItem('sozando_theme', isDarkMode ? 'dark' : 'light');
-        }
-
-        // ==================== LANGUAGE FUNCTIONS ====================
-        function toggleLanguage() {
-            const currentLang = document.getElementById('currentLang');
-            const langs = ['LN', 'FR', 'EN', 'SW'];
-            const currentIndex = langs.indexOf(currentLang.textContent);
-            const nextIndex = (currentIndex + 1) % langs.length;
-            currentLang.textContent = langs[nextIndex];
-        }
-
-        // ==================== FAVORITES ====================
-        function showFavorites() {
-            if (favorites.length === 0) {
-                alert('Ozali naino na biloko ya motema te! favorite');
-                return;
-            }
-            alert(`Ozali na biloko ${favorites.length} ya motema! favorite`);
-        }
-
-        // ==================== SEARCH ====================
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            const query = e.target.value.toLowerCase();
-            const filtered = listings.filter(l => 
-                l.title.toLowerCase().includes(query) || 
-                l.location.toLowerCase().includes(query)
-            );
-            document.getElementById('listingsCount').textContent = filtered.length;
-        });
-
-        // Close modals on outside click
-        document.querySelectorAll('.modal').forEach(modal => {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    modal.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
-            });
-        });
-
-        document.getElementById('filterPanel').addEventListener('click', (e) => {
-            if (e.target.id === 'filterPanel') {
-                toggleFilters();
-            }
+        document.getElementById('downloadAppFooter').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Téléchargement de l\'APK soZando en cours...');
+            // TODO: Link to actual APK download
         });
     </script>
 </body>
