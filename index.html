@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ln">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="soZando - Marketplace #1 de la RDC - Achetez, vendez et chattez en temps réel. Masolo liboso, mbongo sima!">
+    <meta name="description" content="soZando - Esika ya malamu ya kotéka na kosómba na RDC - Tóbéta mbongo, tósomba na kimya! Marketplace #1 ya Congo">
     <meta name="theme-color" content="#FF5A5F">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>soZando - Marketplace RDC 🇨🇩</title>
+    <title>soZando - Marketplace ya RDC 🇨🇩</title>
     
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="https://manus-storage-prod.oss-cn-beijing.aliyuncs.com/sozando-logo.png">
+    <link rel="icon" type="image/png" href="logo2.png">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     
     <style>
         /* ==================== CSS VARIABLES ==================== */
@@ -30,6 +34,7 @@
             --warning: #F59E0B;
             --danger: #EF4444;
             --info: #3B82F6;
+            --gold: #D4AF37;
             
             --bg-primary: #FFFFFF;
             --bg-secondary: #F9FAFB;
@@ -48,6 +53,7 @@
             --shadow-glow: 0 0 32px rgba(255,90,95,0.4);
             
             --gradient-primary: linear-gradient(135deg, #FF5A5F 0%, #FF8A8E 100%);
+            --gradient-hero: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
             --gradient-secondary: linear-gradient(135deg, #00A699 0%, #00D4C5 100%);
             
             --font-primary: 'Sora', -apple-system, sans-serif;
@@ -101,6 +107,17 @@
             100% { background-position: 200% 0; }
         }
 
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255,90,95,0.3); }
+            50% { box-shadow: 0 0 40px rgba(255,90,95,0.6); }
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
         html { font-size: 16px; scroll-behavior: smooth; }
@@ -152,9 +169,14 @@
         }
 
         .logo img {
-            width: 40px;
-            height: 40px;
+            height: 45px;
+            width: auto;
             border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover img {
+            transform: scale(1.05);
         }
 
         .search-bar {
@@ -198,47 +220,11 @@
         .header-btn {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 10px 16px;
-            border: none;
-            border-radius: var(--radius-full);
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition-fast);
-            text-decoration: none;
-        }
-
-        .header-btn.outline {
-            background: transparent;
-            border: 2px solid var(--border);
-            color: var(--text-primary);
-        }
-
-        .header-btn.outline:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .header-btn.primary {
-            background: var(--gradient-primary);
-            color: white;
-            border: none;
-        }
-
-        .header-btn.primary:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .icon-btn {
+            justify-content: center;
             width: 44px;
             height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             border: none;
-            border-radius: var(--radius-full);
+            border-radius: var(--radius-lg);
             background: var(--bg-secondary);
             color: var(--text-secondary);
             cursor: pointer;
@@ -246,17 +232,19 @@
             position: relative;
         }
 
-        .icon-btn:hover {
+        .header-btn:hover {
             background: var(--bg-tertiary);
             color: var(--primary);
+            transform: translateY(-2px);
         }
 
-        .icon-btn .badge {
+        .header-btn .badge {
             position: absolute;
-            top: -2px;
-            right: -2px;
+            top: -4px;
+            right: -4px;
             min-width: 18px;
             height: 18px;
+            padding: 0 5px;
             background: var(--primary);
             color: white;
             font-size: 0.7rem;
@@ -265,21 +253,66 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0 5px;
         }
 
-        /* ==================== MAIN CONTENT ==================== */
-        .main {
-            padding-top: 80px;
-            min-height: 100vh;
+        .btn-login {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-full);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .btn-login:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .btn-sell {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-full);
+            background: var(--gradient-primary);
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-sell:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Language Selector */
+        .lang-selector {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .lang-selector:hover {
+            background: var(--bg-tertiary);
         }
 
         /* ==================== HERO SECTION ==================== */
         .hero {
-            background: var(--gradient-primary);
-            padding: 60px 24px;
-            text-align: center;
-            color: white;
+            padding: 120px 24px 60px;
+            background: var(--gradient-hero);
             position: relative;
             overflow: hidden;
         }
@@ -291,65 +324,92 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10 10L20 0L30 10L20 20Z" fill="rgba(255,255,255,0.1)"/><path d="M50 30L60 20L70 30L60 40Z" fill="rgba(255,255,255,0.08)"/><path d="M80 60L90 50L100 60L90 70Z" fill="rgba(255,255,255,0.06)"/></svg>');
+            background-size: 100px 100px;
             opacity: 0.5;
+            animation: float 6s ease-in-out infinite;
         }
 
         .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
             position: relative;
             z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
         }
 
-        .hero h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
+        .hero-flag {
+            font-size: 4rem;
             margin-bottom: 16px;
-            animation: fadeInUp 0.6s ease;
+            animation: pulse 2s ease-in-out infinite;
         }
 
-        .hero p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            margin-bottom: 24px;
-            animation: fadeInUp 0.6s ease 0.1s backwards;
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 16px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            line-height: 1.2;
+        }
+
+        .hero-title .highlight {
+            background: linear-gradient(90deg, #FFD93D, #FFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .hero-subtitle .lingala {
+            font-style: italic;
+            color: #FFD93D;
         }
 
         .hero-stats {
             display: flex;
             justify-content: center;
-            gap: 40px;
-            margin-top: 32px;
-            animation: fadeInUp 0.6s ease 0.2s backwards;
+            gap: 48px;
+            flex-wrap: wrap;
         }
 
-        .hero-stat {
+        .stat-item {
             text-align: center;
+            color: white;
         }
 
-        .hero-stat-value {
-            font-size: 2rem;
+        .stat-value {
+            font-size: 2.5rem;
             font-weight: 800;
+            display: block;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
 
-        .hero-stat-label {
-            font-size: 0.85rem;
-            opacity: 0.8;
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 24px 100px;
         }
 
         /* ==================== CATEGORIES ==================== */
-        .categories-section {
-            padding: 40px 24px;
-            background: var(--bg-secondary);
-        }
-
         .section-header {
-            max-width: 1400px;
-            margin: 0 auto 24px;
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
         }
 
         .section-title {
@@ -358,80 +418,83 @@
             color: var(--text-primary);
         }
 
-        .see-all {
-            color: var(--primary);
-            font-weight: 600;
-            text-decoration: none;
+        .section-link {
             display: flex;
             align-items: center;
             gap: 4px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
             transition: var(--transition-fast);
         }
 
-        .see-all:hover {
+        .section-link:hover {
             gap: 8px;
         }
 
         .categories-grid {
-            max-width: 1400px;
-            margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
             gap: 16px;
+            margin-bottom: 48px;
         }
 
         .category-card {
-            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 16px;
+            background: var(--bg-secondary);
             border-radius: var(--radius-xl);
-            padding: 24px 16px;
-            text-align: center;
             cursor: pointer;
             transition: var(--transition-base);
             border: 2px solid transparent;
-            text-decoration: none;
-            color: inherit;
         }
 
-        .category-card:hover {
+        .category-card:hover, .category-card.active {
+            background: var(--primary);
+            color: white;
             transform: translateY(-4px);
             box-shadow: var(--shadow-lg);
-            border-color: var(--primary);
         }
 
         .category-card.active {
-            background: var(--primary);
-            color: white;
+            border-color: var(--primary-dark);
         }
 
-        .category-emoji {
+        .category-icon {
             font-size: 2.5rem;
-            margin-bottom: 12px;
-            display: block;
         }
 
         .category-name {
             font-weight: 600;
             font-size: 0.9rem;
+            text-align: center;
         }
 
         .category-count {
-            font-size: 0.8rem;
-            color: var(--text-tertiary);
-            margin-top: 4px;
-        }
-
-        .category-card.active .category-count {
-            color: rgba(255,255,255,0.8);
+            font-size: 0.75rem;
+            opacity: 0.8;
         }
 
         /* ==================== LISTINGS GRID ==================== */
-        .listings-section {
-            padding: 40px 24px;
+        .listings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .listings-count {
+            font-size: 1.25rem;
+            font-weight: 700;
         }
 
         .listings-grid {
-            max-width: 1400px;
-            margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 24px;
@@ -443,10 +506,8 @@
             overflow: hidden;
             box-shadow: var(--shadow-sm);
             transition: var(--transition-base);
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
             border: 1px solid var(--border);
+            cursor: pointer;
         }
 
         .listing-card:hover {
@@ -456,7 +517,8 @@
 
         .listing-image {
             position: relative;
-            aspect-ratio: 4/3;
+            height: 200px;
+            background: var(--bg-tertiary);
             overflow: hidden;
         }
 
@@ -464,11 +526,11 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: var(--transition-slow);
+            transition: transform 0.4s ease;
         }
 
         .listing-card:hover .listing-image img {
-            transform: scale(1.05);
+            transform: scale(1.08);
         }
 
         .listing-badges {
@@ -480,31 +542,32 @@
             flex-wrap: wrap;
         }
 
-        .listing-badge {
+        .badge {
             padding: 4px 10px;
             border-radius: var(--radius-full);
             font-size: 0.7rem;
             font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        .listing-badge.nego {
+        .badge-nego {
             background: var(--secondary);
             color: white;
         }
 
-        .listing-badge.momo {
-            background: var(--accent);
-            color: #333;
+        .badge-momo {
+            background: var(--warning);
+            color: white;
         }
 
-        .listing-badge.hot {
+        .badge-hot {
             background: var(--danger);
             color: white;
-            animation: pulse 2s infinite;
+            animation: pulse 1.5s ease-in-out infinite;
         }
 
-        .listing-badge.verified {
+        .badge-verified {
             background: var(--info);
             color: white;
         }
@@ -515,19 +578,21 @@
             right: 12px;
             width: 36px;
             height: 36px;
-            background: rgba(255,255,255,0.9);
-            border-radius: var(--radius-full);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.95);
+            border: none;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
             transition: var(--transition-fast);
-            border: none;
+            box-shadow: var(--shadow-sm);
         }
 
         .listing-favorite:hover {
-            background: white;
             transform: scale(1.1);
+            background: var(--primary);
+            color: white;
         }
 
         .listing-favorite.active {
@@ -540,7 +605,7 @@
         }
 
         .listing-price {
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             font-weight: 800;
             color: var(--primary);
             margin-bottom: 8px;
@@ -550,7 +615,7 @@
             font-size: 1rem;
             font-weight: 600;
             color: var(--text-primary);
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -560,12 +625,13 @@
         .listing-meta {
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-size: 0.85rem;
+            gap: 16px;
+            font-size: 0.8rem;
             color: var(--text-tertiary);
+            margin-bottom: 12px;
         }
 
-        .listing-meta-item {
+        .listing-meta span {
             display: flex;
             align-items: center;
             gap: 4px;
@@ -574,23 +640,22 @@
         .listing-seller {
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin-top: 12px;
+            gap: 10px;
             padding-top: 12px;
             border-top: 1px solid var(--border);
         }
 
         .seller-avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: var(--radius-full);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
             background: var(--gradient-primary);
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-weight: 700;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
         }
 
         .seller-info {
@@ -598,153 +663,149 @@
         }
 
         .seller-name {
-            font-size: 0.85rem;
             font-weight: 600;
+            font-size: 0.9rem;
             color: var(--text-primary);
             display: flex;
             align-items: center;
             gap: 4px;
         }
 
+        .seller-name .verified-icon {
+            color: var(--info);
+            font-size: 1rem;
+        }
+
         .seller-rating {
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             color: var(--text-tertiary);
         }
 
-        /* ==================== FILTERS SIDEBAR ==================== */
-        .filters-panel {
-            position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            width: 320px;
-            background: var(--bg-primary);
-            z-index: 1001;
-            transform: translateX(-100%);
-            transition: var(--transition-base);
-            box-shadow: var(--shadow-xl);
-            overflow-y: auto;
-        }
-
-        .filters-panel.open {
-            transform: translateX(0);
-        }
-
-        .filters-overlay {
+        /* ==================== FILTER PANEL ==================== */
+        .filter-panel {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
             background: rgba(0,0,0,0.5);
-            z-index: 1000;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition-base);
+            z-index: 2000;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
         }
 
-        .filters-overlay.open {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .filters-header {
-            padding: 20px;
-            border-bottom: 1px solid var(--border);
+        .filter-panel.active {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
         }
 
-        .filters-title {
-            font-size: 1.2rem;
+        .filter-content {
+            background: var(--bg-primary);
+            border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+            padding: 24px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .filter-title {
+            font-size: 1.25rem;
             font-weight: 700;
         }
 
-        .filters-close {
+        .filter-close {
             width: 36px;
             height: 36px;
+            border-radius: 50%;
             border: none;
             background: var(--bg-secondary);
-            border-radius: var(--radius-full);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--text-secondary);
-            transition: var(--transition-fast);
         }
 
-        .filters-close:hover {
-            background: var(--bg-tertiary);
-            color: var(--primary);
-        }
-
-        .filters-content {
-            padding: 20px;
-        }
-
-        .filter-group {
+        .filter-section {
             margin-bottom: 24px;
         }
 
-        .filter-label {
-            font-size: 0.9rem;
+        .filter-section-title {
             font-weight: 600;
-            color: var(--text-primary);
             margin-bottom: 12px;
-            display: block;
+            color: var(--text-secondary);
         }
 
-        .filter-chips {
+        .filter-cities {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
         }
 
-        .filter-chip {
+        .filter-city {
             padding: 8px 16px;
             border: 2px solid var(--border);
             border-radius: var(--radius-full);
-            font-size: 0.85rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: var(--transition-fast);
             background: transparent;
-            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition-fast);
         }
 
-        .filter-chip:hover {
+        .filter-city:hover, .filter-city.active {
             border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .filter-chip.active {
             background: var(--primary);
-            border-color: var(--primary);
             color: white;
         }
 
-        .price-range {
+        .filter-price-range {
             display: flex;
             gap: 12px;
             align-items: center;
         }
 
-        .price-input {
+        .filter-price-range input {
             flex: 1;
-            padding: 10px 14px;
+            padding: 12px;
             border: 2px solid var(--border);
-            border-radius: var(--radius-md);
-            font-size: 0.9rem;
-            font-family: var(--font-primary);
+            border-radius: var(--radius-lg);
+            font-size: 0.95rem;
             background: var(--bg-secondary);
-            color: var(--text-primary);
         }
 
-        .price-input:focus {
-            outline: none;
+        .filter-sort {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-sort-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-full);
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition-fast);
+        }
+
+        .filter-sort-btn:hover, .filter-sort-btn.active {
             border-color: var(--primary);
+            background: var(--primary);
+            color: white;
         }
 
         .filter-toggle {
@@ -752,10 +813,11 @@
             align-items: center;
             justify-content: space-between;
             padding: 12px 0;
+            border-bottom: 1px solid var(--border);
             cursor: pointer;
         }
 
-        .toggle-switch {
+        .filter-toggle-switch {
             width: 48px;
             height: 28px;
             background: var(--border);
@@ -764,53 +826,51 @@
             transition: var(--transition-fast);
         }
 
-        .toggle-switch::after {
+        .filter-toggle-switch::after {
             content: '';
             position: absolute;
-            top: 3px;
-            left: 3px;
             width: 22px;
             height: 22px;
             background: white;
-            border-radius: var(--radius-full);
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
             transition: var(--transition-fast);
             box-shadow: var(--shadow-sm);
         }
 
-        .filter-toggle.active .toggle-switch {
+        .filter-toggle.active .filter-toggle-switch {
             background: var(--primary);
         }
 
-        .filter-toggle.active .toggle-switch::after {
+        .filter-toggle.active .filter-toggle-switch::after {
             left: 23px;
         }
 
-        .filters-actions {
-            padding: 20px;
-            border-top: 1px solid var(--border);
+        .filter-actions {
             display: flex;
             gap: 12px;
+            margin-top: 24px;
         }
 
         .filter-btn {
             flex: 1;
             padding: 14px;
-            border-radius: var(--radius-lg);
-            font-size: 0.95rem;
+            border: none;
+            border-radius: var(--radius-full);
             font-weight: 600;
+            font-size: 1rem;
             cursor: pointer;
             transition: var(--transition-fast);
         }
 
-        .filter-btn.reset {
+        .filter-btn-reset {
             background: var(--bg-secondary);
-            border: 2px solid var(--border);
             color: var(--text-primary);
         }
 
-        .filter-btn.apply {
+        .filter-btn-apply {
             background: var(--gradient-primary);
-            border: none;
             color: white;
         }
 
@@ -821,46 +881,38 @@
             left: 0;
             right: 0;
             bottom: 0;
-            z-index: 2000;
-            display: flex;
+            background: rgba(0,0,0,0.6);
+            z-index: 3000;
+            display: none;
             align-items: center;
             justify-content: center;
             padding: 24px;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition-base);
         }
 
-        .modal.open {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.7);
+        .modal.active {
+            display: flex;
         }
 
         .modal-content {
-            position: relative;
             background: var(--bg-primary);
             border-radius: var(--radius-2xl);
-            max-width: 900px;
             width: 100%;
+            max-width: 600px;
             max-height: 90vh;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transform: scale(0.9);
-            transition: var(--transition-base);
+            overflow-y: auto;
+            animation: fadeInUp 0.3s ease;
         }
 
-        .modal.open .modal-content {
-            transform: scale(1);
+        .modal-header {
+            position: relative;
+            height: 300px;
+            background: var(--bg-tertiary);
+        }
+
+        .modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .modal-close {
@@ -869,42 +921,18 @@
             right: 16px;
             width: 40px;
             height: 40px;
-            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.95);
             border: none;
-            border-radius: var(--radius-full);
             cursor: pointer;
-            z-index: 10;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: var(--transition-fast);
-        }
-
-        .modal-close:hover {
-            background: white;
-            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
         }
 
         .modal-body {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            overflow: hidden;
-        }
-
-        .modal-gallery {
-            position: relative;
-            background: var(--bg-tertiary);
-        }
-
-        .modal-gallery img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .modal-info {
-            padding: 32px;
-            overflow-y: auto;
+            padding: 24px;
         }
 
         .modal-price {
@@ -915,96 +943,71 @@
         }
 
         .modal-title {
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             font-weight: 700;
-            color: var(--text-primary);
             margin-bottom: 16px;
+        }
+
+        .modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            color: var(--text-secondary);
+        }
+
+        .modal-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .modal-description {
             color: var(--text-secondary);
-            line-height: 1.7;
+            line-height: 1.8;
             margin-bottom: 24px;
-        }
-
-        .modal-details {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .detail-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .detail-item .material-icons-round {
-            color: var(--primary);
-            font-size: 1.2rem;
         }
 
         .modal-seller {
-            background: var(--bg-secondary);
-            border-radius: var(--radius-xl);
-            padding: 20px;
-            margin-bottom: 24px;
-        }
-
-        .modal-seller-header {
             display: flex;
             align-items: center;
             gap: 16px;
-            margin-bottom: 16px;
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            margin-bottom: 24px;
         }
 
         .modal-seller-avatar {
             width: 56px;
             height: 56px;
-            border-radius: var(--radius-full);
+            border-radius: 50%;
             background: var(--gradient-primary);
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
         }
 
-        .modal-seller-info h4 {
-            font-size: 1.1rem;
+        .modal-seller-info {
+            flex: 1;
+        }
+
+        .modal-seller-name {
             font-weight: 700;
-            color: var(--text-primary);
+            font-size: 1.1rem;
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
-        .modal-seller-info p {
-            font-size: 0.85rem;
-            color: var(--text-tertiary);
-        }
-
         .modal-seller-stats {
             display: flex;
-            gap: 24px;
-        }
-
-        .seller-stat {
-            text-align: center;
-        }
-
-        .seller-stat-value {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .seller-stat-label {
-            font-size: 0.75rem;
+            gap: 16px;
+            margin-top: 4px;
+            font-size: 0.9rem;
             color: var(--text-tertiary);
         }
 
@@ -1015,62 +1018,51 @@
 
         .modal-btn {
             flex: 1;
-            padding: 16px;
-            border-radius: var(--radius-lg);
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition-fast);
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-        }
-
-        .modal-btn.chat {
-            background: var(--bg-secondary);
-            border: 2px solid var(--border);
-            color: var(--text-primary);
-        }
-
-        .modal-btn.chat:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .modal-btn.call {
-            background: var(--gradient-primary);
+            padding: 14px;
             border: none;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .modal-btn-chat {
+            background: var(--gradient-primary);
             color: white;
         }
 
-        .modal-btn.call:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
+        .modal-btn-call {
+            background: var(--gradient-secondary);
+            color: white;
         }
 
-        /* ==================== AUTH MODAL ==================== */
-        .auth-modal .modal-content {
-            max-width: 440px;
-            padding: 40px;
+        /* ==================== LOGIN MODAL ==================== */
+        .login-modal .modal-content {
+            max-width: 420px;
+            padding: 32px;
         }
 
-        .auth-header {
+        .login-header {
             text-align: center;
             margin-bottom: 32px;
         }
 
-        .auth-header h2 {
+        .login-title {
             font-size: 1.5rem;
             font-weight: 700;
             margin-bottom: 8px;
         }
 
-        .auth-header p {
+        .login-subtitle {
             color: var(--text-secondary);
         }
 
-        .auth-form {
+        .login-form {
             display: flex;
             flex-direction: column;
             gap: 16px;
@@ -1083,9 +1075,8 @@
         }
 
         .form-group label {
-            font-size: 0.9rem;
             font-weight: 600;
-            color: var(--text-primary);
+            font-size: 0.9rem;
         }
 
         .form-group input {
@@ -1093,9 +1084,7 @@
             border: 2px solid var(--border);
             border-radius: var(--radius-lg);
             font-size: 1rem;
-            font-family: var(--font-primary);
             background: var(--bg-secondary);
-            color: var(--text-primary);
             transition: var(--transition-fast);
         }
 
@@ -1104,61 +1093,57 @@
             border-color: var(--primary);
         }
 
-        .auth-btn {
-            padding: 16px;
-            background: var(--gradient-primary);
+        .login-btn {
+            padding: 14px;
             border: none;
-            border-radius: var(--radius-lg);
+            border-radius: var(--radius-full);
+            background: var(--gradient-primary);
             color: white;
-            font-size: 1rem;
             font-weight: 600;
+            font-size: 1rem;
             cursor: pointer;
             transition: var(--transition-fast);
-            margin-top: 8px;
         }
 
-        .auth-btn:hover {
+        .login-btn:hover {
             transform: translateY(-2px);
             box-shadow: var(--shadow-lg);
         }
 
-        .auth-divider {
+        .login-divider {
             display: flex;
             align-items: center;
             gap: 16px;
             margin: 24px 0;
             color: var(--text-tertiary);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
         }
 
-        .auth-divider::before,
-        .auth-divider::after {
+        .login-divider::before, .login-divider::after {
             content: '';
             flex: 1;
             height: 1px;
             background: var(--border);
         }
 
-        .social-auth {
+        .social-login {
             display: flex;
-            flex-direction: column;
             gap: 12px;
         }
 
         .social-btn {
-            padding: 14px;
-            border: 2px solid var(--border);
-            border-radius: var(--radius-lg);
-            background: transparent;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition-fast);
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            color: var(--text-primary);
+            gap: 8px;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition-fast);
         }
 
         .social-btn:hover {
@@ -1166,189 +1151,201 @@
             background: var(--bg-secondary);
         }
 
-        .auth-footer {
+        .login-footer {
             text-align: center;
             margin-top: 24px;
             color: var(--text-secondary);
-            font-size: 0.9rem;
         }
 
-        .auth-footer a {
+        .login-footer a {
             color: var(--primary);
-            font-weight: 600;
             text-decoration: none;
+            font-weight: 600;
         }
 
-        /* ==================== POST AD MODAL ==================== */
-        .post-modal .modal-content {
-            max-width: 600px;
-            padding: 0;
-        }
-
-        .post-header {
-            padding: 24px 32px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .post-header h2 {
-            font-size: 1.3rem;
-            font-weight: 700;
-        }
-
-        .post-body {
+        /* ==================== PUBLISH MODAL ==================== */
+        .publish-modal .modal-content {
+            max-width: 500px;
             padding: 32px;
-            max-height: 60vh;
-            overflow-y: auto;
         }
 
-        .post-form {
+        .publish-header {
             display: flex;
-            flex-direction: column;
-            gap: 24px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .publish-title {
+            font-size: 1.5rem;
+            font-weight: 700;
         }
 
         .image-upload {
             border: 2px dashed var(--border);
             border-radius: var(--radius-xl);
-            padding: 40px;
+            padding: 32px;
             text-align: center;
             cursor: pointer;
             transition: var(--transition-fast);
+            margin-bottom: 24px;
         }
 
         .image-upload:hover {
             border-color: var(--primary);
-            background: rgba(255,90,95,0.05);
+            background: var(--bg-secondary);
         }
 
-        .image-upload .material-icons-round {
+        .image-upload-icon {
             font-size: 3rem;
             color: var(--text-tertiary);
             margin-bottom: 12px;
         }
 
-        .image-upload p {
+        .image-upload-text {
             color: var(--text-secondary);
         }
 
-        .image-upload span {
-            color: var(--primary);
-            font-weight: 600;
+        .image-upload-hint {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            margin-top: 8px;
         }
 
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+        .publish-form {
+            display: flex;
+            flex-direction: column;
             gap: 16px;
         }
 
-        .form-group select {
+        .publish-form select {
             padding: 14px 16px;
             border: 2px solid var(--border);
             border-radius: var(--radius-lg);
             font-size: 1rem;
-            font-family: var(--font-primary);
             background: var(--bg-secondary);
-            color: var(--text-primary);
             cursor: pointer;
         }
 
-        .form-group textarea {
+        .publish-form textarea {
             padding: 14px 16px;
             border: 2px solid var(--border);
             border-radius: var(--radius-lg);
             font-size: 1rem;
-            font-family: var(--font-primary);
             background: var(--bg-secondary);
-            color: var(--text-primary);
             resize: vertical;
-            min-height: 120px;
+            min-height: 100px;
+            font-family: var(--font-primary);
         }
 
-        .post-footer {
-            padding: 24px 32px;
-            border-top: 1px solid var(--border);
+        .publish-options {
             display: flex;
+            flex-direction: column;
             gap: 12px;
         }
 
-        /* ==================== CHAT SIDEBAR ==================== */
-        .chat-panel {
-            position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            width: 400px;
-            background: var(--bg-primary);
-            z-index: 1001;
-            transform: translateX(100%);
-            transition: var(--transition-base);
-            box-shadow: var(--shadow-xl);
+        .publish-option {
             display: flex;
-            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
         }
 
-        .chat-panel.open {
-            transform: translateX(0);
+        .publish-option input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+        }
+
+        .publish-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .publish-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .publish-btn-cancel {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .publish-btn-submit {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        /* ==================== CHAT PANEL ==================== */
+        .chat-panel {
+            position: fixed;
+            bottom: 80px;
+            right: 24px;
+            width: 360px;
+            height: 500px;
+            background: var(--bg-primary);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-xl);
+            display: none;
+            flex-direction: column;
+            z-index: 1500;
+            overflow: hidden;
+        }
+
+        .chat-panel.active {
+            display: flex;
         }
 
         .chat-header {
-            padding: 20px;
-            border-bottom: 1px solid var(--border);
+            padding: 16px;
+            background: var(--gradient-primary);
+            color: white;
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 12px;
         }
 
         .chat-back {
             width: 36px;
             height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
             border: none;
-            background: var(--bg-secondary);
-            border-radius: var(--radius-full);
+            color: white;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--text-secondary);
         }
 
-        .chat-user {
+        .chat-user-info {
             flex: 1;
-            display: flex;
-            align-items: center;
-            gap: 12px;
         }
 
-        .chat-user-avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: var(--radius-full);
-            background: var(--gradient-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: 700;
-        }
-
-        .chat-user-info h4 {
-            font-size: 1rem;
+        .chat-user-name {
             font-weight: 600;
         }
 
-        .chat-user-info p {
+        .chat-user-status {
             font-size: 0.8rem;
-            color: var(--text-tertiary);
+            opacity: 0.9;
         }
 
         .chat-messages {
             flex: 1;
-            padding: 20px;
+            padding: 16px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 12px;
         }
 
         .chat-message {
@@ -1356,31 +1353,23 @@
             padding: 12px 16px;
             border-radius: var(--radius-xl);
             font-size: 0.95rem;
-            line-height: 1.5;
-        }
-
-        .chat-message.sent {
-            align-self: flex-end;
-            background: var(--gradient-primary);
-            color: white;
-            border-bottom-right-radius: 4px;
         }
 
         .chat-message.received {
-            align-self: flex-start;
             background: var(--bg-secondary);
-            color: var(--text-primary);
+            align-self: flex-start;
             border-bottom-left-radius: 4px;
         }
 
-        .chat-message-time {
-            font-size: 0.7rem;
-            opacity: 0.7;
-            margin-top: 4px;
+        .chat-message.sent {
+            background: var(--gradient-primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
         }
 
-        .chat-input-area {
-            padding: 16px 20px;
+        .chat-input-container {
+            padding: 16px;
             border-top: 1px solid var(--border);
             display: flex;
             gap: 12px;
@@ -1392,104 +1381,70 @@
             border: 2px solid var(--border);
             border-radius: var(--radius-full);
             font-size: 0.95rem;
-            font-family: var(--font-primary);
             background: var(--bg-secondary);
-            color: var(--text-primary);
-        }
-
-        .chat-input:focus {
-            outline: none;
-            border-color: var(--primary);
         }
 
         .chat-send {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
             background: var(--gradient-primary);
             border: none;
-            border-radius: var(--radius-full);
             color: white;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: var(--transition-fast);
-        }
-
-        .chat-send:hover {
-            transform: scale(1.05);
         }
 
         /* ==================== FOOTER ==================== */
         .footer {
             background: var(--bg-secondary);
-            padding: 60px 24px 24px;
+            padding: 48px 24px 24px;
             border-top: 1px solid var(--border);
         }
 
         .footer-content {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
+            gap: 32px;
         }
 
-        .footer-brand {
-            max-width: 300px;
-        }
-
-        .footer-brand .logo {
-            margin-bottom: 16px;
-        }
-
-        .footer-brand p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            line-height: 1.7;
-        }
-
-        .footer-links h4 {
-            font-size: 1rem;
+        .footer-section h4 {
             font-weight: 700;
             margin-bottom: 16px;
             color: var(--text-primary);
         }
 
-        .footer-links ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .footer-links a {
+        .footer-section a {
+            display: block;
             color: var(--text-secondary);
             text-decoration: none;
-            font-size: 0.9rem;
+            margin-bottom: 10px;
             transition: var(--transition-fast);
         }
 
-        .footer-links a:hover {
+        .footer-section a:hover {
             color: var(--primary);
         }
 
         .footer-bottom {
-            max-width: 1400px;
-            margin: 0 auto;
+            max-width: 1200px;
+            margin: 32px auto 0;
             padding-top: 24px;
             border-top: 1px solid var(--border);
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
             gap: 16px;
         }
 
         .footer-copyright {
             color: var(--text-tertiary);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
         }
 
         .footer-social {
@@ -1500,12 +1455,13 @@
         .footer-social a {
             width: 40px;
             height: 40px;
+            border-radius: 50%;
             background: var(--bg-tertiary);
-            border-radius: var(--radius-full);
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--text-secondary);
+            text-decoration: none;
             transition: var(--transition-fast);
         }
 
@@ -1516,21 +1472,16 @@
 
         /* ==================== MOBILE BOTTOM NAV ==================== */
         .mobile-nav {
-            display: none;
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
             background: var(--bg-primary);
             border-top: 1px solid var(--border);
-            padding: 8px 0;
-            z-index: 999;
-        }
-
-        .mobile-nav-inner {
-            display: flex;
+            padding: 8px 16px;
+            display: none;
             justify-content: space-around;
-            align-items: center;
+            z-index: 1000;
         }
 
         .mobile-nav-item {
@@ -1539,161 +1490,62 @@
             align-items: center;
             gap: 4px;
             padding: 8px 16px;
-            color: var(--text-tertiary);
-            text-decoration: none;
-            transition: var(--transition-fast);
             border: none;
-            background: none;
+            background: transparent;
+            color: var(--text-tertiary);
             cursor: pointer;
+            transition: var(--transition-fast);
+            font-size: 0.75rem;
         }
 
-        .mobile-nav-item.active,
-        .mobile-nav-item:hover {
+        .mobile-nav-item.active, .mobile-nav-item:hover {
             color: var(--primary);
         }
 
-        .mobile-nav-item span {
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-
-        .mobile-nav-post {
-            width: 56px;
-            height: 56px;
-            background: var(--gradient-primary);
-            border-radius: var(--radius-full);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            margin-top: -28px;
-            box-shadow: var(--shadow-lg);
-        }
-
-        /* ==================== TOAST NOTIFICATIONS ==================== */
-        .toast-container {
-            position: fixed;
-            bottom: 100px;
-            right: 24px;
-            z-index: 3000;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .toast {
-            background: var(--bg-primary);
-            border-radius: var(--radius-lg);
-            padding: 16px 20px;
-            box-shadow: var(--shadow-xl);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            animation: slideIn 0.3s ease;
-            border-left: 4px solid var(--success);
-        }
-
-        .toast.error {
-            border-left-color: var(--danger);
-        }
-
-        .toast.warning {
-            border-left-color: var(--warning);
-        }
-
-        .toast-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: var(--radius-full);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .toast.success .toast-icon {
-            background: rgba(16,185,129,0.1);
-            color: var(--success);
-        }
-
-        .toast.error .toast-icon {
-            background: rgba(239,68,68,0.1);
-            color: var(--danger);
-        }
-
-        .toast-content {
-            flex: 1;
-        }
-
-        .toast-title {
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--text-primary);
-        }
-
-        .toast-message {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
+        .mobile-nav-item .material-icons-round {
+            font-size: 1.5rem;
         }
 
         /* ==================== RESPONSIVE ==================== */
-        @media (max-width: 1024px) {
+        @media (max-width: 768px) {
             .header-inner {
-                padding: 12px 16px;
+                padding: 10px 16px;
             }
 
             .search-bar {
                 display: none;
             }
 
-            .hero h1 {
-                font-size: 2rem;
+            .btn-login, .lang-selector {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 16px 40px;
+            }
+
+            .hero-title {
+                font-size: 1.75rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
             }
 
             .hero-stats {
                 gap: 24px;
             }
 
-            .listings-grid {
-                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            .stat-value {
+                font-size: 1.75rem;
             }
 
-            .modal-body {
-                grid-template-columns: 1fr;
-            }
-
-            .modal-gallery {
-                max-height: 300px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header-actions .header-btn {
-                display: none;
-            }
-
-            .hero {
-                padding: 40px 16px;
-            }
-
-            .hero h1 {
-                font-size: 1.6rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .hero-stats {
-                flex-wrap: wrap;
-                gap: 16px;
-            }
-
-            .hero-stat-value {
-                font-size: 1.5rem;
+            .main-content {
+                padding: 24px 16px 120px;
             }
 
             .categories-grid {
-                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                grid-template-columns: repeat(3, 1fr);
                 gap: 12px;
             }
 
@@ -1701,33 +1553,16 @@
                 padding: 16px 12px;
             }
 
-            .category-emoji {
+            .category-icon {
                 font-size: 2rem;
             }
 
             .listings-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-
-            .listing-content {
-                padding: 12px;
-            }
-
-            .listing-price {
-                font-size: 1.1rem;
-            }
-
-            .listing-title {
-                font-size: 0.9rem;
+                grid-template-columns: 1fr;
             }
 
             .mobile-nav {
-                display: block;
-            }
-
-            .main {
-                padding-bottom: 80px;
+                display: flex;
             }
 
             .footer {
@@ -1735,92 +1570,43 @@
             }
 
             .chat-panel {
+                right: 0;
+                left: 0;
+                bottom: 60px;
                 width: 100%;
-            }
-
-            .filters-panel {
-                width: 100%;
-            }
-
-            .modal {
-                padding: 0;
-            }
-
-            .modal-content {
-                border-radius: 0;
-                max-height: 100vh;
-                height: 100%;
-            }
-
-            .auth-modal .modal-content,
-            .post-modal .modal-content {
-                padding: 24px;
-            }
-
-            .toast-container {
-                left: 16px;
-                right: 16px;
-                bottom: 90px;
+                height: calc(100vh - 120px);
+                border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
             }
         }
 
-        @media (max-width: 480px) {
-            .listings-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .listing-card {
-                display: flex;
-            }
-
-            .listing-image {
-                width: 140px;
-                aspect-ratio: 1;
-            }
-
-            .listing-content {
-                flex: 1;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-            }
-
-            .listing-seller {
-                display: none;
-            }
-        }
-
-        /* ==================== LOADING SKELETON ==================== */
-        .skeleton {
-            background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-tertiary) 50%, var(--bg-secondary) 75%);
-            background-size: 200% 100%;
-            animation: shimmer 1.5s infinite;
-            border-radius: var(--radius-md);
-        }
-
-        .skeleton-card {
+        /* ==================== DARK MODE TOGGLE ==================== */
+        .theme-toggle {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
             background: var(--bg-primary);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-            border: 1px solid var(--border);
+            border: 2px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            transition: var(--transition-fast);
         }
 
-        .skeleton-image {
-            aspect-ratio: 4/3;
-            background: var(--bg-secondary);
+        .theme-toggle:hover {
+            transform: scale(1.1);
         }
 
-        .skeleton-content {
-            padding: 16px;
-        }
-
-        .skeleton-line {
-            height: 16px;
-            margin-bottom: 8px;
-        }
-
-        .skeleton-line.short {
-            width: 60%;
+        @media (max-width: 768px) {
+            .theme-toggle {
+                bottom: 80px;
+                right: 16px;
+            }
         }
     </style>
 </head>
@@ -1828,428 +1614,393 @@
     <!-- Header -->
     <header class="header">
         <div class="header-inner">
-            <a href="#" class="logo" onclick="navigateTo('home')">
-                <img src="https://manus-storage-prod.oss-cn-beijing.aliyuncs.com/sozando-logo.png" alt="soZando">
-                soZando
+            <a href="#" class="logo">
+                <img src="logo2.png" alt="soZando Logo">
             </a>
             
             <div class="search-bar">
                 <span class="material-icons-round search-icon">search</span>
-                <input type="text" placeholder="Rechercher un produit, une catégorie..." id="searchInput" onkeyup="handleSearch(event)">
+                <input type="text" id="searchInput" placeholder="Luká eloko, catégorie to vendeur...">
             </div>
             
             <div class="header-actions">
-                <button class="icon-btn" onclick="toggleFilters()" title="Filtres">
+                <div class="lang-selector" onclick="toggleLanguage()">
+                    <span>🇨🇩</span>
+                    <span id="currentLang">LN</span>
+                </div>
+                
+                <button class="header-btn" onclick="toggleFilters()" title="Bilóngó">
                     <span class="material-icons-round">tune</span>
                 </button>
-                <button class="icon-btn" onclick="openFavorites()" title="Favoris">
+                
+                <button class="header-btn" onclick="showFavorites()" title="Biloko ya motema">
                     <span class="material-icons-round">favorite_border</span>
                     <span class="badge" id="favCount">0</span>
                 </button>
-                <button class="icon-btn" onclick="toggleChat()" title="Messages">
+                
+                <button class="header-btn" onclick="toggleChat()" title="Masolo">
                     <span class="material-icons-round">chat_bubble_outline</span>
                     <span class="badge">3</span>
                 </button>
-                <button class="header-btn outline" onclick="openAuthModal('login')">Connexion</button>
-                <button class="header-btn primary" onclick="openPostModal()">
+                
+                <button class="btn-login" onclick="showLogin()">Kota</button>
+                
+                <button class="btn-sell" onclick="showPublish()">
                     <span class="material-icons-round">add</span>
-                    Vendre
+                    Tékisa
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="main">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-content">
-                <h1>🇨🇩 La Marketplace #1 de la RDC</h1>
-                <p>Achetez, vendez et chattez en temps réel. Masolo liboso, mbongo sima!</p>
-                <div class="hero-stats">
-                    <div class="hero-stat">
-                        <div class="hero-stat-value">50K+</div>
-                        <div class="hero-stat-label">Annonces</div>
-                    </div>
-                    <div class="hero-stat">
-                        <div class="hero-stat-value">25K+</div>
-                        <div class="hero-stat-label">Utilisateurs</div>
-                    </div>
-                    <div class="hero-stat">
-                        <div class="hero-stat-value">15K+</div>
-                        <div class="hero-stat-label">Ventes</div>
-                    </div>
-                    <div class="hero-stat">
-                        <div class="hero-stat-value">4.8★</div>
-                        <div class="hero-stat-label">Note moyenne</div>
-                    </div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-flag">🇨🇩</div>
+            <h1 class="hero-title">
+                Esika ya <span class="highlight">Malamu</span> ya Kotéka na Kosómba
+            </h1>
+            <p class="hero-subtitle">
+                Tóbéta mbongo, tósomba na kimya! <span class="lingala">Masolo liboso, mbongo sima.</span>
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-value">50K+</span>
+                    <span class="stat-label">Biloko</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">25K+</span>
+                    <span class="stat-label">Bato</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">15K+</span>
+                    <span class="stat-label">Bitéki</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">4.8★</span>
+                    <span class="stat-label">Motuya</span>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Categories Section -->
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Categories -->
         <section class="categories-section">
             <div class="section-header">
-                <h2 class="section-title">Catégories</h2>
-                <a href="#" class="see-all">
-                    Voir tout
+                <h2 class="section-title">Biteni</h2>
+                <a href="#" class="section-link">
+                    Talá nyonso
                     <span class="material-icons-round">chevron_right</span>
                 </a>
             </div>
             <div class="categories-grid" id="categoriesGrid">
-                <!-- Categories will be loaded here -->
+                <!-- Categories will be inserted by JS -->
             </div>
         </section>
 
-        <!-- Listings Section -->
+        <!-- Listings -->
         <section class="listings-section">
-            <div class="section-header">
-                <h2 class="section-title" id="listingsTitle">Annonces récentes</h2>
-                <a href="#" class="see-all">
-                    Voir tout
+            <div class="listings-header">
+                <h2 class="listings-count"><span id="listingsCount">12</span> biloko</h2>
+                <a href="#" class="section-link">
+                    Talá nyonso
                     <span class="material-icons-round">chevron_right</span>
                 </a>
             </div>
             <div class="listings-grid" id="listingsGrid">
-                <!-- Listings will be loaded here -->
+                <!-- Listings will be inserted by JS -->
             </div>
         </section>
     </main>
 
-    <!-- Filters Panel -->
-    <div class="filters-overlay" id="filtersOverlay" onclick="toggleFilters()"></div>
-    <aside class="filters-panel" id="filtersPanel">
-        <div class="filters-header">
-            <h3 class="filters-title">Filtres</h3>
-            <button class="filters-close" onclick="toggleFilters()">
-                <span class="material-icons-round">close</span>
-            </button>
+    <!-- Filter Panel -->
+    <div class="filter-panel" id="filterPanel">
+        <div class="filter-content">
+            <div class="filter-header">
+                <h3 class="filter-title">Bilóngó</h3>
+                <button class="filter-close" onclick="toggleFilters()">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            
+            <div class="filter-section">
+                <h4 class="filter-section-title">Engumba</h4>
+                <div class="filter-cities">
+                    <button class="filter-city active">Nyonso</button>
+                    <button class="filter-city">Kinshasa</button>
+                    <button class="filter-city">Lubumbashi</button>
+                    <button class="filter-city">Goma</button>
+                    <button class="filter-city">Bukavu</button>
+                    <button class="filter-city">Mbuji-Mayi</button>
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <h4 class="filter-section-title">Ntalu (FC)</h4>
+                <div class="filter-price-range">
+                    <input type="number" id="priceMin" placeholder="Moke">
+                    <span>—</span>
+                    <input type="number" id="priceMax" placeholder="Mingi">
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <h4 class="filter-section-title">Bobongisi</h4>
+                <div class="filter-sort">
+                    <button class="filter-sort-btn active">Ya sika</button>
+                    <button class="filter-sort-btn">Ntalu ↑</button>
+                    <button class="filter-sort-btn">Ntalu ↓</button>
+                    <button class="filter-sort-btn">Populaire</button>
+                </div>
+            </div>
+            
+            <div class="filter-section">
+                <div class="filter-toggle" id="toggleMomo">
+                    <span>Mbongo na telefone (MoMo)</span>
+                    <div class="filter-toggle-switch"></div>
+                </div>
+                <div class="filter-toggle" id="toggleVerified">
+                    <span>Motéki ya solo</span>
+                    <div class="filter-toggle-switch"></div>
+                </div>
+                <div class="filter-toggle" id="toggleNego">
+                    <span>Ntalu ekoki kobongwana</span>
+                    <div class="filter-toggle-switch"></div>
+                </div>
+            </div>
+            
+            <div class="filter-actions">
+                <button class="filter-btn filter-btn-reset">Longola nyonso</button>
+                <button class="filter-btn filter-btn-apply" onclick="toggleFilters()">Bongisa</button>
+            </div>
         </div>
-        <div class="filters-content">
-            <div class="filter-group">
-                <label class="filter-label">Ville</label>
-                <div class="filter-chips" id="cityFilters">
-                    <button class="filter-chip active" data-city="all">Toutes</button>
-                    <button class="filter-chip" data-city="kinshasa">Kinshasa</button>
-                    <button class="filter-chip" data-city="lubumbashi">Lubumbashi</button>
-                    <button class="filter-chip" data-city="goma">Goma</button>
-                    <button class="filter-chip" data-city="bukavu">Bukavu</button>
-                    <button class="filter-chip" data-city="mbuji-mayi">Mbuji-Mayi</button>
-                </div>
-            </div>
-            <div class="filter-group">
-                <label class="filter-label">Prix (FC)</label>
-                <div class="price-range">
-                    <input type="number" class="price-input" placeholder="Min" id="priceMin">
-                    <span>-</span>
-                    <input type="number" class="price-input" placeholder="Max" id="priceMax">
-                </div>
-            </div>
-            <div class="filter-group">
-                <label class="filter-label">Trier par</label>
-                <div class="filter-chips" id="sortFilters">
-                    <button class="filter-chip active" data-sort="recent">Récent</button>
-                    <button class="filter-chip" data-sort="price_asc">Prix ↑</button>
-                    <button class="filter-chip" data-sort="price_desc">Prix ↓</button>
-                    <button class="filter-chip" data-sort="popular">Populaire</button>
-                </div>
-            </div>
-            <div class="filter-group">
-                <div class="filter-toggle" id="toggleMomo" onclick="toggleFilter(this)">
-                    <span>Mobile Money accepté</span>
-                    <div class="toggle-switch"></div>
-                </div>
-                <div class="filter-toggle" id="toggleVerified" onclick="toggleFilter(this)">
-                    <span>Vendeur vérifié</span>
-                    <div class="toggle-switch"></div>
-                </div>
-                <div class="filter-toggle" id="toggleNego" onclick="toggleFilter(this)">
-                    <span>Prix négociable</span>
-                    <div class="toggle-switch"></div>
-                </div>
-            </div>
-        </div>
-        <div class="filters-actions">
-            <button class="filter-btn reset" onclick="resetFilters()">Réinitialiser</button>
-            <button class="filter-btn apply" onclick="applyFilters()">Appliquer</button>
-        </div>
-    </aside>
+    </div>
 
     <!-- Listing Detail Modal -->
     <div class="modal" id="listingModal">
-        <div class="modal-overlay" onclick="closeListingModal()"></div>
         <div class="modal-content">
-            <button class="modal-close" onclick="closeListingModal()">
-                <span class="material-icons-round">close</span>
-            </button>
+            <div class="modal-header">
+                <img id="modalImage" src="" alt="">
+                <button class="modal-close" onclick="closeModal()">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
             <div class="modal-body">
-                <div class="modal-gallery">
-                    <img src="" alt="" id="modalImage">
+                <div class="listing-badges" id="modalBadges"></div>
+                <div class="modal-price" id="modalPrice"></div>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-meta">
+                    <span><span class="material-icons-round">location_on</span> <span id="modalLocation"></span></span>
+                    <span><span class="material-icons-round">visibility</span> <span id="modalViews"></span> bataláki</span>
+                    <span><span class="material-icons-round">chat_bubble_outline</span> <span id="modalMessages"></span> masolo</span>
                 </div>
-                <div class="modal-info">
-                    <div class="listing-badges" id="modalBadges"></div>
-                    <div class="modal-price" id="modalPrice"></div>
-                    <h2 class="modal-title" id="modalTitle"></h2>
-                    <p class="modal-description" id="modalDescription"></p>
-                    
-                    <div class="modal-details" id="modalDetails"></div>
-                    
-                    <div class="modal-seller" id="modalSeller"></div>
-                    
-                    <div class="modal-actions">
-                        <button class="modal-btn chat" onclick="startChat()">
-                            <span class="material-icons-round">chat</span>
-                            Discuter
-                        </button>
-                        <button class="modal-btn call">
-                            <span class="material-icons-round">phone</span>
-                            Appeler
-                        </button>
+                <p class="modal-description" id="modalDescription"></p>
+                <div class="modal-seller">
+                    <div class="modal-seller-avatar" id="modalSellerAvatar"></div>
+                    <div class="modal-seller-info">
+                        <div class="modal-seller-name">
+                            <span id="modalSellerName"></span>
+                            <span class="material-icons-round verified-icon" id="modalVerified" style="display: none;">verified</span>
+                        </div>
+                        <div class="modal-seller-stats">
+                            <span>⭐ <span id="modalRating"></span></span>
+                            <span>• Membre depuis 2024</span>
+                        </div>
                     </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-chat" onclick="startChat()">
+                        <span class="material-icons-round">chat</span>
+                        Solola
+                    </button>
+                    <button class="modal-btn modal-btn-call">
+                        <span class="material-icons-round">phone</span>
+                        Benga
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Auth Modal -->
-    <div class="modal auth-modal" id="authModal">
-        <div class="modal-overlay" onclick="closeAuthModal()"></div>
+    <!-- Login Modal -->
+    <div class="modal login-modal" id="loginModal">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeAuthModal()">
+            <button class="modal-close" onclick="closeLogin()" style="position: absolute; top: 16px; right: 16px;">
                 <span class="material-icons-round">close</span>
             </button>
-            <div class="auth-header">
-                <h2 id="authTitle">Connexion</h2>
-                <p id="authSubtitle">Connectez-vous pour accéder à votre compte</p>
+            <div class="login-header">
+                <h2 class="login-title">Kota na compte na yo</h2>
+                <p class="login-subtitle">Boyéi malamu na soZando!</p>
             </div>
-            <form class="auth-form" id="authForm" onsubmit="handleAuth(event)">
-                <div class="form-group" id="nameGroup" style="display: none;">
-                    <label>Nom complet</label>
-                    <input type="text" placeholder="Jean Mukendi" id="authName">
-                </div>
+            <form class="login-form" onsubmit="handleLogin(event)">
                 <div class="form-group">
-                    <label>Téléphone</label>
-                    <input type="tel" placeholder="+243 XXX XXX XXX" id="authPhone" required>
+                    <label>Telefone</label>
+                    <input type="tel" placeholder="+243 XXX XXX XXX" required>
                 </div>
                 <div class="form-group">
                     <label>Mot de passe</label>
-                    <input type="password" placeholder="••••••••" id="authPassword" required>
+                    <input type="password" placeholder="••••••••" required>
                 </div>
-                <button type="submit" class="auth-btn" id="authSubmit">Se connecter</button>
+                <button type="submit" class="login-btn">Kota</button>
             </form>
-            <div class="auth-divider">ou continuer avec</div>
-            <div class="social-auth">
+            <div class="login-divider">to kokoba na</div>
+            <div class="social-login">
                 <button class="social-btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    <img src="https://www.google.com/favicon.ico" width="20" alt="Google">
                     Google
                 </button>
                 <button class="social-btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    <img src="https://www.facebook.com/favicon.ico" width="20" alt="Facebook">
                     Facebook
                 </button>
             </div>
-            <div class="auth-footer">
-                <span id="authFooterText">Pas encore de compte?</span>
-                <a href="#" onclick="switchAuthMode(event)" id="authFooterLink">S'inscrire</a>
-            </div>
+            <p class="login-footer">
+                Ozali na compte te? <a href="#" onclick="showRegister()">Komisa membre</a>
+            </p>
         </div>
     </div>
 
-    <!-- Post Ad Modal -->
-    <div class="modal post-modal" id="postModal">
-        <div class="modal-overlay" onclick="closePostModal()"></div>
+    <!-- Publish Modal -->
+    <div class="modal publish-modal" id="publishModal">
         <div class="modal-content">
-            <button class="modal-close" onclick="closePostModal()">
-                <span class="material-icons-round">close</span>
-            </button>
-            <div class="post-header">
-                <h2>Publier une annonce</h2>
+            <div class="publish-header">
+                <h2 class="publish-title">Tíya annonce na yo</h2>
+                <button class="modal-close" onclick="closePublish()">
+                    <span class="material-icons-round">close</span>
+                </button>
             </div>
-            <div class="post-body">
-                <form class="post-form" id="postForm" onsubmit="handlePost(event)">
-                    <div class="image-upload" onclick="document.getElementById('postImages').click()">
-                        <span class="material-icons-round">add_photo_alternate</span>
-                        <p>Cliquez pour ajouter des photos</p>
-                        <span>Maximum 5 photos</span>
-                        <input type="file" id="postImages" multiple accept="image/*" style="display: none;">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Titre de l'annonce</label>
-                        <input type="text" placeholder="Ex: iPhone 14 Pro Max 256GB" id="postTitle" required>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Catégorie</label>
-                            <select id="postCategory" required>
-                                <option value="">Sélectionner...</option>
-                                <option value="phones">📱 Téléphones</option>
-                                <option value="electronics">💻 Électronique</option>
-                                <option value="vehicles">🚗 Véhicules</option>
-                                <option value="real-estate">🏠 Immobilier</option>
-                                <option value="fashion">👗 Mode</option>
-                                <option value="home">🛋️ Maison</option>
-                                <option value="services">🔧 Services</option>
-                                <option value="jobs">💼 Emplois</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Ville</label>
-                            <select id="postCity" required>
-                                <option value="">Sélectionner...</option>
-                                <option value="kinshasa">Kinshasa</option>
-                                <option value="lubumbashi">Lubumbashi</option>
-                                <option value="goma">Goma</option>
-                                <option value="bukavu">Bukavu</option>
-                                <option value="mbuji-mayi">Mbuji-Mayi</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Prix (FC)</label>
-                            <input type="number" placeholder="Ex: 500000" id="postPrice" required>
-                        </div>
-                        <div class="form-group">
-                            <label>État</label>
-                            <select id="postCondition">
-                                <option value="new">Neuf</option>
-                                <option value="like-new">Comme neuf</option>
-                                <option value="good">Bon état</option>
-                                <option value="used">Usagé</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Description</label>
-                        <textarea placeholder="Décrivez votre article en détail..." id="postDescription" required></textarea>
-                    </div>
-                    
-                    <div class="filter-toggle active" onclick="toggleFilter(this)">
-                        <span>Prix négociable</span>
-                        <div class="toggle-switch"></div>
-                    </div>
-                    <div class="filter-toggle active" onclick="toggleFilter(this)">
-                        <span>Mobile Money accepté</span>
-                        <div class="toggle-switch"></div>
-                    </div>
-                </form>
+            <div class="image-upload">
+                <span class="material-icons-round image-upload-icon">add_photo_alternate</span>
+                <p class="image-upload-text">Finá mpo na kobakisa bililingi</p>
+                <p class="image-upload-hint">Maximum bililingi 5</p>
             </div>
-            <div class="post-footer">
-                <button class="filter-btn reset" onclick="closePostModal()">Annuler</button>
-                <button class="filter-btn apply" onclick="submitPost()">Publier</button>
-            </div>
+            <form class="publish-form">
+                <div class="form-group">
+                    <label>Nkombo ya eloko</label>
+                    <input type="text" placeholder="Ex: iPhone 14 Pro Max" required>
+                </div>
+                <div class="form-group">
+                    <label>Eteni</label>
+                    <select required>
+                        <option value="">Poná eteni...</option>
+                        <option value="phones">📱 Telefone</option>
+                        <option value="electronics">💻 Électronique</option>
+                        <option value="vehicles">🚗 Motuka</option>
+                        <option value="realestate">🏠 Ndako</option>
+                        <option value="fashion">👗 Bilamba</option>
+                        <option value="home">🛋️ Biloko ya ndako</option>
+                        <option value="services">🔧 Misala</option>
+                        <option value="jobs">💼 Mosala</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Engumba</label>
+                    <select required>
+                        <option value="">Poná engumba...</option>
+                        <option value="kinshasa">Kinshasa</option>
+                        <option value="lubumbashi">Lubumbashi</option>
+                        <option value="goma">Goma</option>
+                        <option value="bukavu">Bukavu</option>
+                        <option value="mbuji-mayi">Mbuji-Mayi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ntalu (FC)</label>
+                    <input type="number" placeholder="Ex: 500000" required>
+                </div>
+                <div class="form-group">
+                    <label>État</label>
+                    <select required>
+                        <option value="">Poná état...</option>
+                        <option value="new">Ya sika (Neuf)</option>
+                        <option value="like-new">Lokola ya sika</option>
+                        <option value="good">Malamu</option>
+                        <option value="fair">Moyen</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Maloba mosusu</label>
+                    <textarea placeholder="Lakisa eloko na yo malamu..."></textarea>
+                </div>
+                <div class="publish-options">
+                    <label class="publish-option">
+                        <input type="checkbox">
+                        <span>Ntalu ekoki kobongwana</span>
+                    </label>
+                    <label class="publish-option">
+                        <input type="checkbox">
+                        <span>Nandimi mbongo na telefone (MoMo)</span>
+                    </label>
+                </div>
+                <div class="publish-actions">
+                    <button type="button" class="publish-btn publish-btn-cancel" onclick="closePublish()">Tika</button>
+                    <button type="submit" class="publish-btn publish-btn-submit">Tíya</button>
+                </div>
+            </form>
         </div>
     </div>
 
     <!-- Chat Panel -->
-    <div class="filters-overlay" id="chatOverlay" onclick="toggleChat()"></div>
-    <aside class="chat-panel" id="chatPanel">
+    <div class="chat-panel" id="chatPanel">
         <div class="chat-header">
             <button class="chat-back" onclick="toggleChat()">
                 <span class="material-icons-round">arrow_back</span>
             </button>
-            <div class="chat-user">
-                <div class="chat-user-avatar">JM</div>
-                <div class="chat-user-info">
-                    <h4>Jean Mukendi</h4>
-                    <p>En ligne</p>
-                </div>
+            <div class="chat-user-info">
+                <div class="chat-user-name">Jean M.</div>
+                <div class="chat-user-status">🟢 En ligne</div>
             </div>
         </div>
         <div class="chat-messages" id="chatMessages">
-            <div class="chat-message received">
-                <div>Bonjour! Est-ce que l'article est toujours disponible?</div>
-                <div class="chat-message-time">14:30</div>
-            </div>
-            <div class="chat-message sent">
-                <div>Oui, il est disponible! Vous êtes intéressé?</div>
-                <div class="chat-message-time">14:32</div>
-            </div>
-            <div class="chat-message received">
-                <div>Oui! Le prix est négociable?</div>
-                <div class="chat-message-time">14:33</div>
-            </div>
+            <div class="chat-message received">Mbote! Eloko ezali naino?</div>
+            <div class="chat-message sent">Ee, ezali! Olingi koya kotala?</div>
+            <div class="chat-message received">Ntalu ya suka ezali boni?</div>
         </div>
-        <div class="chat-input-area">
-            <input type="text" class="chat-input" placeholder="Écrire un message..." id="chatInput" onkeyup="handleChatInput(event)">
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Koma message...">
             <button class="chat-send" onclick="sendMessage()">
                 <span class="material-icons-round">send</span>
             </button>
         </div>
-    </aside>
-
-    <!-- Mobile Bottom Navigation -->
-    <nav class="mobile-nav">
-        <div class="mobile-nav-inner">
-            <button class="mobile-nav-item active" onclick="navigateTo('home')">
-                <span class="material-icons-round">home</span>
-                <span>Accueil</span>
-            </button>
-            <button class="mobile-nav-item" onclick="navigateTo('search')">
-                <span class="material-icons-round">search</span>
-                <span>Recherche</span>
-            </button>
-            <button class="mobile-nav-item mobile-nav-post" onclick="openPostModal()">
-                <span class="material-icons-round">add</span>
-            </button>
-            <button class="mobile-nav-item" onclick="toggleChat()">
-                <span class="material-icons-round">chat_bubble_outline</span>
-                <span>Chat</span>
-            </button>
-            <button class="mobile-nav-item" onclick="openAuthModal('login')">
-                <span class="material-icons-round">person_outline</span>
-                <span>Profil</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Toast Container -->
-    <div class="toast-container" id="toastContainer"></div>
+    </div>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <div class="footer-brand">
-                <a href="#" class="logo">
-                    <img src="https://manus-storage-prod.oss-cn-beijing.aliyuncs.com/sozando-logo.png" alt="soZando">
-                    soZando
+            <div class="footer-section">
+                <a href="#" class="logo" style="margin-bottom: 16px;">
+                    <img src="logo2.png" alt="soZando" style="height: 40px;">
                 </a>
-                <p>La marketplace #1 de la RDC. Achetez, vendez et chattez en temps réel avec des millions d'utilisateurs.</p>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    Esika ya malamu ya kotéka na kosómba na RDC. Tóbéta mbongo, tósomba na kimya!
+                </p>
             </div>
-            <div class="footer-links">
-                <h4>Catégories</h4>
-                <ul>
-                    <li><a href="#">Téléphones</a></li>
-                    <li><a href="#">Électronique</a></li>
-                    <li><a href="#">Véhicules</a></li>
-                    <li><a href="#">Immobilier</a></li>
-                    <li><a href="#">Mode</a></li>
-                </ul>
+            <div class="footer-section">
+                <h4>Biteni</h4>
+                <a href="#">📱 Telefone</a>
+                <a href="#">💻 Électronique</a>
+                <a href="#">🚗 Motuka</a>
+                <a href="#">🏠 Ndako</a>
+                <a href="#">👗 Bilamba</a>
             </div>
-            <div class="footer-links">
-                <h4>Support</h4>
-                <ul>
-                    <li><a href="#">Centre d'aide</a></li>
-                    <li><a href="#">Sécurité</a></li>
-                    <li><a href="#">Conditions</a></li>
-                    <li><a href="#">Confidentialité</a></li>
-                </ul>
+            <div class="footer-section">
+                <h4>Lisungi</h4>
+                <a href="#">Centre d'aide</a>
+                <a href="#">Sécurité</a>
+                <a href="#">Mibeko</a>
+                <a href="#">Confidentialité</a>
             </div>
-            <div class="footer-links">
-                <h4>Contact</h4>
-                <ul>
-                    <li><a href="#">+243 XXX XXX XXX</a></li>
-                    <li><a href="#">contact@sozando.cd</a></li>
-                    <li><a href="#">Kinshasa, RDC</a></li>
-                </ul>
+            <div class="footer-section">
+                <h4>Kokutana</h4>
+                <a href="#">📞 +243 XXX XXX XXX</a>
+                <a href="#">📧 contact@sozando.cd</a>
+                <a href="#">📍 Kinshasa, RDC</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <p class="footer-copyright">© 2026 soZando. Tous droits réservés.</p>
+            <p class="footer-copyright">© 2026 soZando. Makoki nyonso ebatelami. 🇨🇩</p>
             <div class="footer-social">
                 <a href="#"><span class="material-icons-round">facebook</span></a>
                 <a href="#"><span class="material-icons-round">camera_alt</span></a>
@@ -2258,282 +2009,270 @@
         </div>
     </footer>
 
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+        <button class="mobile-nav-item active">
+            <span class="material-icons-round">home</span>
+            <span>Ndako</span>
+        </button>
+        <button class="mobile-nav-item" onclick="document.getElementById('searchInput').focus()">
+            <span class="material-icons-round">search</span>
+            <span>Luká</span>
+        </button>
+        <button class="mobile-nav-item" onclick="showPublish()">
+            <span class="material-icons-round">add_circle</span>
+            <span>Tékisa</span>
+        </button>
+        <button class="mobile-nav-item" onclick="showFavorites()">
+            <span class="material-icons-round">favorite</span>
+            <span>Motema</span>
+        </button>
+        <button class="mobile-nav-item" onclick="showLogin()">
+            <span class="material-icons-round">person</span>
+            <span>Ngai</span>
+        </button>
+    </nav>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Bobongola molili">
+        <span class="material-icons-round" id="themeIcon">dark_mode</span>
+    </button>
+
     <script>
         // ==================== DATA ====================
         const categories = [
-            { id: 'all', name: 'Tout', emoji: '🛒', count: 50 },
-            { id: 'phones', name: 'Téléphones', emoji: '📱', count: 12 },
-            { id: 'electronics', name: 'Électronique', emoji: '💻', count: 8 },
-            { id: 'vehicles', name: 'Véhicules', emoji: '🚗', count: 6 },
-            { id: 'real-estate', name: 'Immobilier', emoji: '🏠', count: 10 },
-            { id: 'fashion', name: 'Mode', emoji: '👗', count: 5 },
-            { id: 'home', name: 'Maison', emoji: '🛋️', count: 4 },
-            { id: 'services', name: 'Services', emoji: '🔧', count: 3 },
-            { id: 'jobs', name: 'Emplois', emoji: '💼', count: 2 }
+            { id: 'all', icon: '🛒', name: 'Nyonso', count: 50 },
+            { id: 'phones', icon: '📱', name: 'Telefone', count: 12 },
+            { id: 'electronics', icon: '💻', name: 'Électronique', count: 8 },
+            { id: 'vehicles', icon: '🚗', name: 'Motuka', count: 6 },
+            { id: 'realestate', icon: '🏠', name: 'Ndako', count: 10 },
+            { id: 'fashion', icon: '👗', name: 'Bilamba', count: 5 },
+            { id: 'home', icon: '🛋️', name: 'Biloko ya ndako', count: 4 },
+            { id: 'services', icon: '🔧', name: 'Misala', count: 3 },
+            { id: 'jobs', icon: '💼', name: 'Mosala', count: 2 }
         ];
 
         const listings = [
             {
                 id: 1,
-                title: 'iPhone 14 Pro Max 256GB - Excellent état',
+                title: 'iPhone 14 Pro Max 256GB - État ya malamu',
                 price: 1200000,
-                image: 'https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?w=500&h=400&fit=crop',
-                category: 'phones',
-                city: 'Kinshasa',
+                location: 'Kinshasa',
+                image: 'https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?w=400',
                 views: 342,
                 messages: 28,
-                negotiable: true,
-                mobileMoney: true,
-                hot: true,
-                seller: { name: 'Jean M.', avatar: 'JM', verified: true, rating: 4.8 }
+                seller: { name: 'Jean M.', initials: 'JM', rating: 4.8, verified: true },
+                badges: ['nego', 'momo', 'hot'],
+                description: 'iPhone 14 Pro Max na état ya malamu mpenza. Batterie 92%. Accessoires nyonso ezali. Garantie moko ya sanza.'
             },
             {
                 id: 2,
                 title: 'Villa moderne 4 chambres - Gombe',
                 price: 450000000,
-                image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=500&h=400&fit=crop',
-                category: 'real-estate',
-                city: 'Kinshasa',
+                location: 'Kinshasa',
+                image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400',
                 views: 523,
                 messages: 45,
-                negotiable: true,
-                mobileMoney: true,
-                hot: false,
-                seller: { name: 'Immobilière Plus', avatar: 'IP', verified: true, rating: 4.9 }
+                seller: { name: 'Immobilière Plus', initials: 'IP', rating: 4.9, verified: true },
+                badges: ['nego', 'momo'],
+                description: 'Villa ya kitoko na Gombe. Chambres 4, salons 2, cuisine moderne, jardin monene. Parking ya motuka 3.'
             },
             {
                 id: 3,
                 title: 'Toyota Land Cruiser V8 2022',
                 price: 85000000,
-                image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=500&h=400&fit=crop',
-                category: 'vehicles',
-                city: 'Lubumbashi',
+                location: 'Lubumbashi',
+                image: 'https://images.unsplash.com/photo-1594502184342-2e12f877aa73?w=400',
                 views: 289,
                 messages: 19,
-                negotiable: true,
-                mobileMoney: false,
-                hot: true,
-                seller: { name: 'Auto Lux', avatar: 'AL', verified: true, rating: 4.7 }
+                seller: { name: 'Auto Lux', initials: 'AL', rating: 4.7, verified: true },
+                badges: ['nego', 'hot'],
+                description: 'Land Cruiser V8 ya 2022. Kilomètres 25,000. Full option. Cuir, climatisation, GPS. Papiers en ordre.'
             },
             {
                 id: 4,
-                title: 'MacBook Pro M3 14" - Neuf',
+                title: 'MacBook Pro M3 14" - Ya sika',
                 price: 2500000,
-                image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&h=400&fit=crop',
-                category: 'electronics',
-                city: 'Kinshasa',
+                location: 'Kinshasa',
+                image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400',
                 views: 156,
                 messages: 12,
-                negotiable: false,
-                mobileMoney: true,
-                hot: false,
-                seller: { name: 'Tech Store', avatar: 'TS', verified: true, rating: 4.6 }
+                seller: { name: 'Tech Store', initials: 'TS', rating: 4.6, verified: true },
+                badges: ['momo'],
+                description: 'MacBook Pro M3 ya sika na boîte. RAM 16GB, SSD 512GB. Garantie Apple ya mbula moko.'
             },
             {
                 id: 5,
                 title: 'Appartement meublé 2 chambres - Gombe',
                 price: 1500000,
-                image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=500&h=400&fit=crop',
-                category: 'real-estate',
-                city: 'Kinshasa',
+                location: 'Kinshasa',
+                image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400',
                 views: 412,
                 messages: 34,
-                negotiable: true,
-                mobileMoney: true,
-                hot: false,
-                seller: { name: 'Marie K.', avatar: 'MK', verified: false, rating: 4.5 }
+                seller: { name: 'Marie K.', initials: 'MK', rating: 4.5, verified: false },
+                badges: ['nego', 'momo'],
+                description: 'Appartement meublé na Gombe. Chambres 2, salon, cuisine équipée. Eau chaude, groupe électrogène.'
             },
             {
                 id: 6,
                 title: 'Samsung Galaxy S24 Ultra 512GB',
                 price: 1800000,
-                image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500&h=400&fit=crop',
-                category: 'phones',
-                city: 'Goma',
+                location: 'Goma',
+                image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400',
                 views: 198,
                 messages: 15,
-                negotiable: true,
-                mobileMoney: true,
-                hot: false,
-                seller: { name: 'Mobile Shop', avatar: 'MS', verified: true, rating: 4.4 }
+                seller: { name: 'Mobile Shop', initials: 'MS', rating: 4.4, verified: true },
+                badges: ['nego', 'momo'],
+                description: 'Samsung S24 Ultra ya sika. Mémoire 512GB. Caméra 200MP. Garantie ya sanza 6.'
             },
             {
                 id: 7,
                 title: 'Robe de soirée élégante - Taille M',
                 price: 75000,
-                image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&h=400&fit=crop',
-                category: 'fashion',
-                city: 'Kinshasa',
+                location: 'Kinshasa',
+                image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400',
                 views: 89,
                 messages: 7,
-                negotiable: true,
-                mobileMoney: true,
-                hot: false,
-                seller: { name: 'Boutique Chic', avatar: 'BC', verified: false, rating: 4.3 }
+                seller: { name: 'Boutique Chic', initials: 'BC', rating: 4.3, verified: false },
+                badges: ['nego', 'momo'],
+                description: 'Robe ya kitoko mpo na fête. Taille M. Couleur noire. Qualité ya likolo.'
             },
             {
                 id: 8,
-                title: 'Canapé en cuir 3 places - Neuf',
+                title: 'Canapé en cuir 3 places - Ya sika',
                 price: 450000,
-                image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&h=400&fit=crop',
-                category: 'home',
-                city: 'Lubumbashi',
+                location: 'Lubumbashi',
+                image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400',
                 views: 67,
                 messages: 5,
-                negotiable: true,
-                mobileMoney: true,
-                hot: false,
-                seller: { name: 'Déco Maison', avatar: 'DM', verified: true, rating: 4.2 }
+                seller: { name: 'Déco Maison', initials: 'DM', rating: 4.2, verified: true },
+                badges: ['nego', 'momo'],
+                description: 'Canapé ya cuir véritable. Places 3. Couleur marron. Livraison gratuite na Lubumbashi.'
             },
             {
                 id: 9,
-                title: 'PlayStation 5 + 2 manettes',
+                title: 'PlayStation 5 + Manettes 2',
                 price: 850000,
-                image: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=500&h=400&fit=crop',
-                category: 'electronics',
-                city: 'Kinshasa',
+                location: 'Kinshasa',
+                image: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400',
                 views: 234,
                 messages: 21,
-                negotiable: true,
-                mobileMoney: true,
-                hot: true,
-                seller: { name: 'Gaming Zone', avatar: 'GZ', verified: true, rating: 4.8 }
+                seller: { name: 'Gaming Zone', initials: 'GZ', rating: 4.8, verified: true },
+                badges: ['nego', 'momo', 'hot'],
+                description: 'PS5 na manettes 2. Jeux 5 offerts. État parfait. Garantie ya sanza 3.'
             },
             {
                 id: 10,
                 title: 'Mercedes-Benz Classe E 2021',
                 price: 65000000,
-                image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=500&h=400&fit=crop',
-                category: 'vehicles',
-                city: 'Kinshasa',
+                location: 'Kinshasa',
+                image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=400',
                 views: 178,
                 messages: 14,
-                negotiable: true,
-                mobileMoney: false,
-                hot: false,
-                seller: { name: 'Premium Cars', avatar: 'PC', verified: true, rating: 4.9 }
+                seller: { name: 'Premium Cars', initials: 'PC', rating: 4.9, verified: true },
+                badges: ['nego'],
+                description: 'Mercedes Classe E ya 2021. Kilomètres 30,000. Full option. Intérieur cuir beige.'
             },
             {
                 id: 11,
                 title: 'Service de plomberie professionnel',
                 price: 50000,
-                image: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=500&h=400&fit=crop',
-                category: 'services',
-                city: 'Kinshasa',
+                location: 'Kinshasa',
+                image: 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=400',
                 views: 45,
                 messages: 8,
-                negotiable: true,
-                mobileMoney: true,
-                hot: false,
-                seller: { name: 'Pro Services', avatar: 'PS', verified: true, rating: 4.6 }
+                seller: { name: 'Pro Services', initials: 'PS', rating: 4.6, verified: true },
+                badges: ['nego', 'momo'],
+                description: 'Mosala ya plomberie. Installation, réparation, débouchage. Intervention rapide 24h/24.'
             },
             {
                 id: 12,
-                title: 'Recherche développeur web senior',
+                title: 'Luka développeur web senior',
                 price: 2000000,
-                image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&h=400&fit=crop',
-                category: 'jobs',
-                city: 'Kinshasa',
+                location: 'Kinshasa',
+                image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400',
                 views: 312,
                 messages: 42,
-                negotiable: true,
-                mobileMoney: false,
-                hot: true,
-                seller: { name: 'Tech Corp', avatar: 'TC', verified: true, rating: 4.7 }
+                seller: { name: 'Tech Corp', initials: 'TC', rating: 4.7, verified: true },
+                badges: ['nego', 'hot'],
+                description: 'Toluki développeur web senior. React, Node.js, TypeScript. Salaire compétitif. Télétravail possible.'
             }
         ];
 
         // ==================== STATE ====================
-        let currentCategory = 'all';
-        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+        let favorites = JSON.parse(localStorage.getItem('sozando_favorites') || '[]');
         let currentListing = null;
-        let authMode = 'login';
-        let filters = {
-            city: 'all',
-            priceMin: null,
-            priceMax: null,
-            sort: 'recent',
-            mobileMoney: false,
-            verified: false,
-            negotiable: false
-        };
+        let isDarkMode = localStorage.getItem('sozando_theme') === 'dark';
 
         // ==================== INIT ====================
         document.addEventListener('DOMContentLoaded', () => {
             renderCategories();
             renderListings();
             updateFavCount();
+            
+            if (isDarkMode) {
+                document.body.setAttribute('data-theme', 'dark');
+                document.getElementById('themeIcon').textContent = 'light_mode';
+            }
+
+            // GSAP Animations
+            gsap.registerPlugin(ScrollTrigger);
+            
+            gsap.from('.hero-content > *', {
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.category-card', {
+                scrollTrigger: {
+                    trigger: '.categories-grid',
+                    start: 'top 80%'
+                },
+                y: 30,
+                opacity: 0,
+                duration: 0.5,
+                stagger: 0.1,
+                ease: 'power2.out'
+            });
+
+            gsap.from('.listing-card', {
+                scrollTrigger: {
+                    trigger: '.listings-grid',
+                    start: 'top 80%'
+                },
+                y: 40,
+                opacity: 0,
+                duration: 0.6,
+                stagger: 0.1,
+                ease: 'power2.out'
+            });
         });
 
         // ==================== RENDER FUNCTIONS ====================
         function renderCategories() {
             const grid = document.getElementById('categoriesGrid');
-            grid.innerHTML = categories.map(cat => `
-                <div class="category-card ${currentCategory === cat.id ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
-                    <span class="category-emoji">${cat.emoji}</span>
-                    <div class="category-name">${cat.name}</div>
-                    <div class="category-count">${cat.count} annonces</div>
+            grid.innerHTML = categories.map((cat, index) => `
+                <div class="category-card ${index === 0 ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
+                    <span class="category-icon">${cat.icon}</span>
+                    <span class="category-name">${cat.name}</span>
+                    <span class="category-count">${cat.count} biloko</span>
                 </div>
             `).join('');
         }
 
         function renderListings() {
             const grid = document.getElementById('listingsGrid');
-            let filteredListings = [...listings];
-
-            // Filter by category
-            if (currentCategory !== 'all') {
-                filteredListings = filteredListings.filter(l => l.category === currentCategory);
-            }
-
-            // Filter by city
-            if (filters.city !== 'all') {
-                filteredListings = filteredListings.filter(l => l.city.toLowerCase() === filters.city);
-            }
-
-            // Filter by price
-            if (filters.priceMin) {
-                filteredListings = filteredListings.filter(l => l.price >= filters.priceMin);
-            }
-            if (filters.priceMax) {
-                filteredListings = filteredListings.filter(l => l.price <= filters.priceMax);
-            }
-
-            // Filter by options
-            if (filters.mobileMoney) {
-                filteredListings = filteredListings.filter(l => l.mobileMoney);
-            }
-            if (filters.verified) {
-                filteredListings = filteredListings.filter(l => l.seller.verified);
-            }
-            if (filters.negotiable) {
-                filteredListings = filteredListings.filter(l => l.negotiable);
-            }
-
-            // Sort
-            switch (filters.sort) {
-                case 'price_asc':
-                    filteredListings.sort((a, b) => a.price - b.price);
-                    break;
-                case 'price_desc':
-                    filteredListings.sort((a, b) => b.price - a.price);
-                    break;
-                case 'popular':
-                    filteredListings.sort((a, b) => b.views - a.views);
-                    break;
-                default:
-                    // Keep original order (recent)
-                    break;
-            }
-
-            grid.innerHTML = filteredListings.map(listing => `
-                <div class="listing-card" onclick="openListing(${listing.id})">
+            grid.innerHTML = listings.map(listing => `
+                <div class="listing-card" onclick="showListing(${listing.id})">
                     <div class="listing-image">
-                        <img src="${listing.image}" alt="${listing.title}">
+                        <img src="${listing.image}" alt="${listing.title}" loading="lazy">
                         <div class="listing-badges">
-                            ${listing.negotiable ? '<span class="listing-badge nego">Négo</span>' : ''}
-                            ${listing.mobileMoney ? '<span class="listing-badge momo">MoMo</span>' : ''}
-                            ${listing.hot ? '<span class="listing-badge hot">🔥 Hot</span>' : ''}
+                            ${listing.badges.includes('nego') ? '<span class="badge badge-nego">MASOLO</span>' : ''}
+                            ${listing.badges.includes('momo') ? '<span class="badge badge-momo">MOMO</span>' : ''}
+                            ${listing.badges.includes('hot') ? '<span class="badge badge-hot">🔥 MOTO</span>' : ''}
                         </div>
                         <button class="listing-favorite ${favorites.includes(listing.id) ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavorite(${listing.id})">
                             <span class="material-icons-round">${favorites.includes(listing.id) ? 'favorite' : 'favorite_border'}</span>
@@ -2543,25 +2282,16 @@
                         <div class="listing-price">${formatPrice(listing.price)} FC</div>
                         <h3 class="listing-title">${listing.title}</h3>
                         <div class="listing-meta">
-                            <span class="listing-meta-item">
-                                <span class="material-icons-round">location_on</span>
-                                ${listing.city}
-                            </span>
-                            <span class="listing-meta-item">
-                                <span class="material-icons-round">visibility</span>
-                                ${listing.views}
-                            </span>
-                            <span class="listing-meta-item">
-                                <span class="material-icons-round">chat_bubble_outline</span>
-                                ${listing.messages}
-                            </span>
+                            <span><span class="material-icons-round">location_on</span> ${listing.location}</span>
+                            <span><span class="material-icons-round">visibility</span> ${listing.views}</span>
+                            <span><span class="material-icons-round">chat_bubble_outline</span> ${listing.messages}</span>
                         </div>
                         <div class="listing-seller">
-                            <div class="seller-avatar">${listing.seller.avatar}</div>
+                            <div class="seller-avatar">${listing.seller.initials}</div>
                             <div class="seller-info">
                                 <div class="seller-name">
                                     ${listing.seller.name}
-                                    ${listing.seller.verified ? '<span class="material-icons-round" style="color: var(--info); font-size: 16px;">verified</span>' : ''}
+                                    ${listing.seller.verified ? '<span class="material-icons-round verified-icon">verified</span>' : ''}
                                 </div>
                                 <div class="seller-rating">⭐ ${listing.seller.rating}</div>
                             </div>
@@ -2569,109 +2299,26 @@
                     </div>
                 </div>
             `).join('');
-
-            // Update title
-            const title = document.getElementById('listingsTitle');
-            if (currentCategory === 'all') {
-                title.textContent = `${filteredListings.length} annonces`;
-            } else {
-                const cat = categories.find(c => c.id === currentCategory);
-                title.textContent = `${cat.emoji} ${cat.name} (${filteredListings.length})`;
-            }
         }
 
-        // ==================== CATEGORY FUNCTIONS ====================
-        function selectCategory(categoryId) {
-            currentCategory = categoryId;
-            renderCategories();
-            renderListings();
-            window.scrollTo({ top: 400, behavior: 'smooth' });
+        // ==================== UTILITY FUNCTIONS ====================
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
         }
 
-        // ==================== LISTING FUNCTIONS ====================
-        function openListing(id) {
-            currentListing = listings.find(l => l.id === id);
-            if (!currentListing) return;
-
-            document.getElementById('modalImage').src = currentListing.image;
-            document.getElementById('modalPrice').textContent = formatPrice(currentListing.price) + ' FC';
-            document.getElementById('modalTitle').textContent = currentListing.title;
-            document.getElementById('modalDescription').textContent = `${currentListing.title}. Article en excellent état, disponible immédiatement. Contactez-moi pour plus d'informations ou pour organiser une visite.`;
-
-            document.getElementById('modalBadges').innerHTML = `
-                ${currentListing.negotiable ? '<span class="listing-badge nego">Négo</span>' : ''}
-                ${currentListing.mobileMoney ? '<span class="listing-badge momo">MoMo</span>' : ''}
-                ${currentListing.hot ? '<span class="listing-badge hot">🔥 Hot</span>' : ''}
-                ${currentListing.seller.verified ? '<span class="listing-badge verified">Vérifié</span>' : ''}
-            `;
-
-            document.getElementById('modalDetails').innerHTML = `
-                <div class="detail-item">
-                    <span class="material-icons-round">location_on</span>
-                    ${currentListing.city}
-                </div>
-                <div class="detail-item">
-                    <span class="material-icons-round">category</span>
-                    ${categories.find(c => c.id === currentListing.category)?.name || 'Autre'}
-                </div>
-                <div class="detail-item">
-                    <span class="material-icons-round">visibility</span>
-                    ${currentListing.views} vues
-                </div>
-                <div class="detail-item">
-                    <span class="material-icons-round">chat_bubble_outline</span>
-                    ${currentListing.messages} messages
-                </div>
-            `;
-
-            document.getElementById('modalSeller').innerHTML = `
-                <div class="modal-seller-header">
-                    <div class="modal-seller-avatar">${currentListing.seller.avatar}</div>
-                    <div class="modal-seller-info">
-                        <h4>
-                            ${currentListing.seller.name}
-                            ${currentListing.seller.verified ? '<span class="material-icons-round" style="color: var(--info); font-size: 18px;">verified</span>' : ''}
-                        </h4>
-                        <p>Membre depuis 2024</p>
-                    </div>
-                </div>
-                <div class="modal-seller-stats">
-                    <div class="seller-stat">
-                        <div class="seller-stat-value">⭐ ${currentListing.seller.rating}</div>
-                        <div class="seller-stat-label">Note</div>
-                    </div>
-                    <div class="seller-stat">
-                        <div class="seller-stat-value">24</div>
-                        <div class="seller-stat-label">Annonces</div>
-                    </div>
-                    <div class="seller-stat">
-                        <div class="seller-stat-value">98%</div>
-                        <div class="seller-stat-label">Réponse</div>
-                    </div>
-                </div>
-            `;
-
-            document.getElementById('listingModal').classList.add('open');
-            document.body.style.overflow = 'hidden';
+        function selectCategory(id) {
+            document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
+            event.currentTarget.classList.add('active');
         }
 
-        function closeListingModal() {
-            document.getElementById('listingModal').classList.remove('open');
-            document.body.style.overflow = '';
-            currentListing = null;
-        }
-
-        // ==================== FAVORITES ====================
         function toggleFavorite(id) {
             const index = favorites.indexOf(id);
             if (index > -1) {
                 favorites.splice(index, 1);
-                showToast('Retiré des favoris', '', 'warning');
             } else {
                 favorites.push(id);
-                showToast('Ajouté aux favoris', 'Retrouvez-le dans vos favoris', 'success');
             }
-            localStorage.setItem('favorites', JSON.stringify(favorites));
+            localStorage.setItem('sozando_favorites', JSON.stringify(favorites));
             updateFavCount();
             renderListings();
         }
@@ -2680,202 +2327,97 @@
             document.getElementById('favCount').textContent = favorites.length;
         }
 
-        function openFavorites() {
-            currentCategory = 'all';
-            filters = { ...filters, city: 'all' };
-            renderCategories();
-            
-            // Filter to show only favorites
-            const grid = document.getElementById('listingsGrid');
-            const favListings = listings.filter(l => favorites.includes(l.id));
-            
-            if (favListings.length === 0) {
-                grid.innerHTML = `
-                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
-                        <span class="material-icons-round" style="font-size: 64px; color: var(--text-tertiary);">favorite_border</span>
-                        <h3 style="margin-top: 16px; color: var(--text-primary);">Aucun favori</h3>
-                        <p style="color: var(--text-secondary);">Ajoutez des annonces à vos favoris pour les retrouver ici</p>
-                    </div>
-                `;
-            } else {
-                document.getElementById('listingsTitle').textContent = `❤️ Mes favoris (${favListings.length})`;
-                renderListings();
-            }
-            
-            window.scrollTo({ top: 400, behavior: 'smooth' });
+        // ==================== MODAL FUNCTIONS ====================
+        function showListing(id) {
+            currentListing = listings.find(l => l.id === id);
+            if (!currentListing) return;
+
+            document.getElementById('modalImage').src = currentListing.image;
+            document.getElementById('modalPrice').textContent = formatPrice(currentListing.price) + ' FC';
+            document.getElementById('modalTitle').textContent = currentListing.title;
+            document.getElementById('modalLocation').textContent = currentListing.location;
+            document.getElementById('modalViews').textContent = currentListing.views;
+            document.getElementById('modalMessages').textContent = currentListing.messages;
+            document.getElementById('modalDescription').textContent = currentListing.description;
+            document.getElementById('modalSellerAvatar').textContent = currentListing.seller.initials;
+            document.getElementById('modalSellerName').textContent = currentListing.seller.name;
+            document.getElementById('modalRating').textContent = currentListing.seller.rating;
+            document.getElementById('modalVerified').style.display = currentListing.seller.verified ? 'inline' : 'none';
+
+            let badgesHtml = '';
+            if (currentListing.badges.includes('nego')) badgesHtml += '<span class="badge badge-nego">MASOLO</span>';
+            if (currentListing.badges.includes('momo')) badgesHtml += '<span class="badge badge-momo">MOMO</span>';
+            if (currentListing.badges.includes('hot')) badgesHtml += '<span class="badge badge-hot">🔥 MOTO</span>';
+            document.getElementById('modalBadges').innerHTML = badgesHtml;
+
+            document.getElementById('listingModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
         }
 
-        // ==================== FILTERS ====================
+        function closeModal() {
+            document.getElementById('listingModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function showLogin() {
+            document.getElementById('loginModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function showPublish() {
+            document.getElementById('publishModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePublish() {
+            document.getElementById('publishModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            alert('Okoti malamu! Boyéi na soZando! 🎉');
+            closeLogin();
+        }
+
+        // ==================== FILTER FUNCTIONS ====================
         function toggleFilters() {
-            document.getElementById('filtersPanel').classList.toggle('open');
-            document.getElementById('filtersOverlay').classList.toggle('open');
+            document.getElementById('filterPanel').classList.toggle('active');
         }
 
-        function toggleFilter(el) {
-            el.classList.toggle('active');
-        }
-
-        function applyFilters() {
-            // Get city filter
-            const activeCity = document.querySelector('#cityFilters .filter-chip.active');
-            filters.city = activeCity ? activeCity.dataset.city : 'all';
-
-            // Get price filters
-            filters.priceMin = parseInt(document.getElementById('priceMin').value) || null;
-            filters.priceMax = parseInt(document.getElementById('priceMax').value) || null;
-
-            // Get sort filter
-            const activeSort = document.querySelector('#sortFilters .filter-chip.active');
-            filters.sort = activeSort ? activeSort.dataset.sort : 'recent';
-
-            // Get toggle filters
-            filters.mobileMoney = document.getElementById('toggleMomo').classList.contains('active');
-            filters.verified = document.getElementById('toggleVerified').classList.contains('active');
-            filters.negotiable = document.getElementById('toggleNego').classList.contains('active');
-
-            renderListings();
-            toggleFilters();
-            showToast('Filtres appliqués', '', 'success');
-        }
-
-        function resetFilters() {
-            // Reset city
-            document.querySelectorAll('#cityFilters .filter-chip').forEach(chip => {
-                chip.classList.remove('active');
-                if (chip.dataset.city === 'all') chip.classList.add('active');
-            });
-
-            // Reset price
-            document.getElementById('priceMin').value = '';
-            document.getElementById('priceMax').value = '';
-
-            // Reset sort
-            document.querySelectorAll('#sortFilters .filter-chip').forEach(chip => {
-                chip.classList.remove('active');
-                if (chip.dataset.sort === 'recent') chip.classList.add('active');
-            });
-
-            // Reset toggles
-            document.getElementById('toggleMomo').classList.remove('active');
-            document.getElementById('toggleVerified').classList.remove('active');
-            document.getElementById('toggleNego').classList.remove('active');
-
-            filters = {
-                city: 'all',
-                priceMin: null,
-                priceMax: null,
-                sort: 'recent',
-                mobileMoney: false,
-                verified: false,
-                negotiable: false
-            };
-
-            renderListings();
-        }
-
-        // Filter chip click handlers
-        document.querySelectorAll('#cityFilters .filter-chip').forEach(chip => {
-            chip.addEventListener('click', () => {
-                document.querySelectorAll('#cityFilters .filter-chip').forEach(c => c.classList.remove('active'));
-                chip.classList.add('active');
+        document.querySelectorAll('.filter-toggle').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                toggle.classList.toggle('active');
             });
         });
 
-        document.querySelectorAll('#sortFilters .filter-chip').forEach(chip => {
-            chip.addEventListener('click', () => {
-                document.querySelectorAll('#sortFilters .filter-chip').forEach(c => c.classList.remove('active'));
-                chip.classList.add('active');
+        document.querySelectorAll('.filter-city').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-city').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
             });
         });
 
-        // ==================== AUTH ====================
-        function openAuthModal(mode) {
-            authMode = mode;
-            updateAuthModal();
-            document.getElementById('authModal').classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
+        document.querySelectorAll('.filter-sort-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-sort-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
 
-        function closeAuthModal() {
-            document.getElementById('authModal').classList.remove('open');
-            document.body.style.overflow = '';
-        }
-
-        function updateAuthModal() {
-            const isLogin = authMode === 'login';
-            document.getElementById('authTitle').textContent = isLogin ? 'Connexion' : 'Inscription';
-            document.getElementById('authSubtitle').textContent = isLogin 
-                ? 'Connectez-vous pour accéder à votre compte' 
-                : 'Créez un compte pour commencer à vendre';
-            document.getElementById('nameGroup').style.display = isLogin ? 'none' : 'block';
-            document.getElementById('authSubmit').textContent = isLogin ? 'Se connecter' : "S'inscrire";
-            document.getElementById('authFooterText').textContent = isLogin ? 'Pas encore de compte?' : 'Déjà un compte?';
-            document.getElementById('authFooterLink').textContent = isLogin ? "S'inscrire" : 'Se connecter';
-        }
-
-        function switchAuthMode(e) {
-            e.preventDefault();
-            authMode = authMode === 'login' ? 'register' : 'login';
-            updateAuthModal();
-        }
-
-        function handleAuth(e) {
-            e.preventDefault();
-            const phone = document.getElementById('authPhone').value;
-            const password = document.getElementById('authPassword').value;
-            
-            if (authMode === 'register') {
-                const name = document.getElementById('authName').value;
-                showToast('Compte créé!', `Bienvenue ${name}!`, 'success');
-            } else {
-                showToast('Connexion réussie!', 'Bon retour sur soZando!', 'success');
-            }
-            
-            closeAuthModal();
-        }
-
-        // ==================== POST AD ====================
-        function openPostModal() {
-            document.getElementById('postModal').classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closePostModal() {
-            document.getElementById('postModal').classList.remove('open');
-            document.body.style.overflow = '';
-        }
-
-        function submitPost() {
-            const title = document.getElementById('postTitle').value;
-            const category = document.getElementById('postCategory').value;
-            const city = document.getElementById('postCity').value;
-            const price = document.getElementById('postPrice').value;
-
-            if (!title || !category || !city || !price) {
-                showToast('Erreur', 'Veuillez remplir tous les champs obligatoires', 'error');
-                return;
-            }
-
-            showToast('Annonce publiée!', 'Votre annonce est maintenant en ligne', 'success');
-            closePostModal();
-            document.getElementById('postForm').reset();
-        }
-
-        // ==================== CHAT ====================
+        // ==================== CHAT FUNCTIONS ====================
         function toggleChat() {
-            document.getElementById('chatPanel').classList.toggle('open');
-            document.getElementById('chatOverlay').classList.toggle('open');
+            document.getElementById('chatPanel').classList.toggle('active');
         }
 
         function startChat() {
-            closeListingModal();
+            closeModal();
             toggleChat();
-        }
-
-        function handleChatInput(e) {
-            if (e.key === 'Enter') {
-                sendMessage();
-            }
         }
 
         function sendMessage() {
@@ -2884,128 +2426,75 @@
             if (!message) return;
 
             const messagesContainer = document.getElementById('chatMessages');
-            const now = new Date();
-            const time = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
-
-            messagesContainer.innerHTML += `
-                <div class="chat-message sent">
-                    <div>${message}</div>
-                    <div class="chat-message-time">${time}</div>
-                </div>
-            `;
-
+            messagesContainer.innerHTML += `<div class="chat-message sent">${message}</div>`;
             input.value = '';
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
             // Simulate response
             setTimeout(() => {
-                messagesContainer.innerHTML += `
-                    <div class="chat-message received">
-                        <div>Merci pour votre message! Je vous réponds bientôt.</div>
-                        <div class="chat-message-time">${time}</div>
-                    </div>
-                `;
+                messagesContainer.innerHTML += `<div class="chat-message received">Merci ya message! Nakozonga na yo noki. 😊</div>`;
                 messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            }, 1000);
+            }, 1500);
+        }
+
+        document.getElementById('chatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // ==================== THEME FUNCTIONS ====================
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            if (isDarkMode) {
+                document.body.setAttribute('data-theme', 'dark');
+                document.getElementById('themeIcon').textContent = 'light_mode';
+            } else {
+                document.body.removeAttribute('data-theme');
+                document.getElementById('themeIcon').textContent = 'dark_mode';
+            }
+            localStorage.setItem('sozando_theme', isDarkMode ? 'dark' : 'light');
+        }
+
+        // ==================== LANGUAGE FUNCTIONS ====================
+        function toggleLanguage() {
+            const currentLang = document.getElementById('currentLang');
+            const langs = ['LN', 'FR', 'EN', 'SW'];
+            const currentIndex = langs.indexOf(currentLang.textContent);
+            const nextIndex = (currentIndex + 1) % langs.length;
+            currentLang.textContent = langs[nextIndex];
+        }
+
+        // ==================== FAVORITES ====================
+        function showFavorites() {
+            if (favorites.length === 0) {
+                alert('Ozali naino na biloko ya motema te! ❤️');
+                return;
+            }
+            alert(`Ozali na biloko ${favorites.length} ya motema! ❤️`);
         }
 
         // ==================== SEARCH ====================
-        function handleSearch(e) {
-            if (e.key === 'Enter') {
-                const query = e.target.value.trim().toLowerCase();
-                if (!query) {
-                    currentCategory = 'all';
-                    renderListings();
-                    return;
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const filtered = listings.filter(l => 
+                l.title.toLowerCase().includes(query) || 
+                l.location.toLowerCase().includes(query)
+            );
+            document.getElementById('listingsCount').textContent = filtered.length;
+        });
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
                 }
+            });
+        });
 
-                const grid = document.getElementById('listingsGrid');
-                const results = listings.filter(l => 
-                    l.title.toLowerCase().includes(query) ||
-                    l.category.includes(query) ||
-                    l.city.toLowerCase().includes(query)
-                );
-
-                document.getElementById('listingsTitle').textContent = `🔍 Résultats pour "${query}" (${results.length})`;
-                
-                if (results.length === 0) {
-                    grid.innerHTML = `
-                        <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
-                            <span class="material-icons-round" style="font-size: 64px; color: var(--text-tertiary);">search_off</span>
-                            <h3 style="margin-top: 16px; color: var(--text-primary);">Aucun résultat</h3>
-                            <p style="color: var(--text-secondary);">Essayez avec d'autres mots-clés</p>
-                        </div>
-                    `;
-                } else {
-                    currentCategory = 'all';
-                    renderCategories();
-                    // Temporarily override listings to show only results
-                    const originalListings = [...listings];
-                    listings.length = 0;
-                    listings.push(...results);
-                    renderListings();
-                    listings.length = 0;
-                    listings.push(...originalListings);
-                }
-
-                window.scrollTo({ top: 400, behavior: 'smooth' });
-            }
-        }
-
-        // ==================== NAVIGATION ====================
-        function navigateTo(page) {
-            document.querySelectorAll('.mobile-nav-item').forEach(item => item.classList.remove('active'));
-            event.currentTarget.classList.add('active');
-
-            switch (page) {
-                case 'home':
-                    currentCategory = 'all';
-                    renderCategories();
-                    renderListings();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                    break;
-                case 'search':
-                    toggleFilters();
-                    break;
-            }
-        }
-
-        // ==================== TOAST ====================
-        function showToast(title, message, type = 'success') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            toast.className = `toast ${type}`;
-            toast.innerHTML = `
-                <div class="toast-icon">
-                    <span class="material-icons-round">${type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'warning'}</span>
-                </div>
-                <div class="toast-content">
-                    <div class="toast-title">${title}</div>
-                    ${message ? `<div class="toast-message">${message}</div>` : ''}
-                </div>
-            `;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateX(100%)';
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        // ==================== UTILITIES ====================
-        function formatPrice(price) {
-            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        }
-
-        // ==================== KEYBOARD SHORTCUTS ====================
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeListingModal();
-                closeAuthModal();
-                closePostModal();
-                if (document.getElementById('filtersPanel').classList.contains('open')) toggleFilters();
-                if (document.getElementById('chatPanel').classList.contains('open')) toggleChat();
+        document.getElementById('filterPanel').addEventListener('click', (e) => {
+            if (e.target.id === 'filterPanel') {
+                toggleFilters();
             }
         });
     </script>
