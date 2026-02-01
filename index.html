@@ -1,75 +1,54 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sozando - Le réseau de confiance pour le commerce africain</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>soZando - Tosomba, Toteka na Confiance</title>
+    <meta name="description" content="soZando - Le réseau de confiance pour le commerce africain.">
+    <meta name="theme-color" content="#0D1117">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SUPABASE_URL = 'https://zlmcajsqlxrhyazimmcv.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsbWNhanNxbHhyaHlhemltbWN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk5Nzc5NjEsImV4cCI6MjA4NTU1Mzk2MX0.mMajZiKArMAY8KDw_prnU5fMWuytiT3LaPAnUnLBllw';
-        let supabaseClient = null;
-        try { supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch(e) {}
-    </script>
     <style>
         :root {
-            --accent: #F97316;
-            --trust: #0D9488;
-            --trust-light: #14B8A6;
-            --bg: #0F172A;
-            --bg-light: #1E293B;
-            --surface: #334155;
-            --text: #F8FAFC;
-            --text-muted: #94A3B8;
-            --border: #475569;
-            --success: #22C55E;
-            --warning: #F59E0B;
-            --error: #EF4444;
+            --bg-dark: #0D1117;
+            --bg-card: #161B22;
+            --bg-elevated: #21262D;
+            --border: #30363D;
+            --text-primary: #F0F6FC;
+            --text-secondary: #8B949E;
+            --text-muted: #6E7681;
+            --accent-orange: #F97316;
+            --accent-green: #10B981;
+            --accent-cyan: #06B6D4;
+            --accent-red: #EF4444;
+            --whatsapp: #25D366;
+            --gradient-orange: linear-gradient(135deg, #F97316 0%, #FB923C 100%);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
             line-height: 1.6;
-            min-height: 100vh;
         }
-        
-        /* Toast */
-        .toast {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: var(--surface);
-            color: var(--text);
-            padding: 12px 20px;
-            border-radius: 8px;
-            border-left: 4px solid var(--trust);
-            z-index: 10000;
-            transform: translateX(120%);
-            transition: transform 0.3s ease;
-            font-size: 14px;
-        }
-        .toast.show { transform: translateX(0); }
-        
-        /* Header */
         .header {
-            background: var(--bg-light);
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
             padding: 12px 20px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
         }
         .header-inner {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
         }
         .brand {
             display: flex;
@@ -77,447 +56,406 @@
             gap: 10px;
             text-decoration: none;
             cursor: pointer;
-            transition: transform 0.2s ease;
         }
-        .brand:hover {
-            transform: scale(1.02);
-        }
-        .brand-icon {
-            width: 42px;
-            height: 42px;
-            flex-shrink: 0;
-            filter: drop-shadow(0 2px 4px rgba(249, 115, 22, 0.3));
-        }
-        .brand-text {
-            font-size: 26px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-        }
-        .brand-text .so {
-            color: var(--text);
-        }
-        .brand-text .z {
-            color: var(--accent);
-        }
-        .brand-text .ando {
-            color: var(--text);
-        }
-        .nav-links {
-            display: flex;
-            gap: 8px;
-        }
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            color: var(--text-muted);
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: none;
-            background: transparent;
-        }
-        .nav-link:hover, .nav-link.active {
-            background: var(--surface);
-            color: var(--text);
-        }
-        .nav-link.active {
-            color: var(--trust);
-        }
-        .nav-link svg {
-            width: 16px;
-            height: 16px;
-        }
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .lang-select {
-            background: var(--surface);
-            color: var(--text);
-            border: 1px solid var(--border);
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            cursor: pointer;
-        }
+        .brand-icon { width: 44px; height: 50px; }
+        .brand-text { font-size: 28px; font-weight: 800; }
+        .so { color: var(--text-primary); }
+        .z { color: var(--accent-orange); }
+        .ando { color: var(--text-primary); }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
         .btn {
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            transition: all 0.2s;
-            text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
         }
-        .btn-outline {
-            background: transparent;
+        .btn-primary {
+            background: var(--gradient-orange);
+            color: white;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(249,115,22,0.4); }
+        .btn-secondary {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
             border: 1px solid var(--border);
-            color: var(--text);
         }
-        .btn-outline:hover {
-            background: var(--surface);
+        .btn-secondary:hover { border-color: var(--accent-orange); }
+        .btn-sm { padding: 6px 12px; font-size: 13px; }
+        .btn-whatsapp { background: var(--whatsapp); color: white; }
+        .lang-select {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
         }
-        .btn-accent {
-            background: var(--accent);
-            color: white;
+        .main-content { padding-top: 72px; }
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(249,115,22,0.1) 0%, rgba(139,92,246,0.05) 100%);
         }
-        .btn-accent:hover {
-            background: #EA580C;
+        .hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
         }
-        .btn-trust {
-            background: var(--trust);
-            color: white;
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(249,115,22,0.15);
+            border: 1px solid rgba(249,115,22,0.3);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--accent-orange);
+            margin-bottom: 24px;
         }
-        .btn-trust:hover {
-            background: var(--trust-light);
+        .hero-badge-dot {
+            width: 8px; height: 8px;
+            background: var(--accent-orange);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
         }
-        
-        /* Search */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .hero-title {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        .hero-title-gradient {
+            background: linear-gradient(135deg, #F97316, #EC4899, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+        .hero-actions { display: flex; gap: 16px; margin-bottom: 48px; }
+        .hero-stats { display: flex; gap: 48px; }
+        .hero-stat-value { font-size: 36px; font-weight: 800; color: var(--accent-orange); }
+        .hero-stat-label { font-size: 14px; color: var(--text-muted); }
+        .hero-illustration {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+        }
         .search-section {
-            background: var(--bg-light);
-            padding: 20px;
+            padding: 40px 20px;
+            background: var(--bg-card);
             border-bottom: 1px solid var(--border);
         }
-        .search-inner {
-            max-width: 800px;
-            margin: 0 auto;
-        }
+        .search-inner { max-width: 1200px; margin: 0 auto; }
         .search-bar {
             display: flex;
-            gap: 8px;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
         }
         .search-input {
-            flex: 1;
-            padding: 14px 16px;
-            border-radius: 8px;
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            background: var(--bg-dark);
             border: 1px solid var(--border);
-            background: var(--bg);
-            color: var(--text);
-            font-size: 15px;
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
         }
-        .search-input::placeholder {
-            color: var(--text-muted);
-        }
-        .categories {
+        .search-input:focus { outline: none; border-color: var(--accent-orange); }
+        .categories-row {
             display: flex;
-            gap: 8px;
-            margin-top: 12px;
+            gap: 12px;
             flex-wrap: wrap;
         }
-        .cat-btn {
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            background: var(--surface);
-            color: var(--text-muted);
-            border: none;
+        .category-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--text-secondary);
+            font-size: 14px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
         }
-        .cat-btn:hover, .cat-btn.active {
-            background: var(--trust);
+        .category-chip:hover, .category-chip.active {
+            background: var(--accent-orange);
             color: white;
+            border-color: var(--accent-orange);
         }
-        
-        /* Main */
-        .main {
+        .category-chip svg { width: 18px; height: 18px; }
+        .features-section {
+            padding: 80px 20px;
+            background: var(--bg-dark);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+        .features-grid {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 24px 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
         }
-        
-        /* Hero */
-        .hero {
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 24px;
             text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg) 100%);
-            border-radius: 16px;
-            margin-bottom: 32px;
+            transition: all 0.3s ease;
         }
-        .hero h1 {
-            font-size: 2rem;
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-orange);
+            box-shadow: 0 12px 40px rgba(249,115,22,0.15);
+        }
+        .feature-card-illustration {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin: 0 auto 20px;
+        }
+        .feature-card-title {
+            font-size: 18px;
             font-weight: 700;
             margin-bottom: 12px;
         }
-        .hero h1 span {
-            color: var(--trust);
+        .feature-card-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
         }
-        .hero p {
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto;
-            font-size: 15px;
+        .listings-section {
+            padding: 60px 20px;
+            background: var(--bg-card);
         }
-        
-        /* Feature Cards */
-        .section-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .feature-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-            margin-bottom: 32px;
-        }
-        .feature-card {
-            background: var(--bg-light);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-decoration: none;
-            color: inherit;
-        }
-        .feature-card:hover {
-            border-color: var(--trust);
-            transform: translateY(-2px);
-        }
-        .feature-card-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--trust);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 12px;
-        }
-        .feature-card-icon svg {
-            width: 20px;
-            height: 20px;
-            color: white;
-        }
-        .feature-card h3 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-        .feature-card p {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-        
-        /* Requests */
-        .requests-header {
+        .listings-header {
+            max-width: 1200px;
+            margin: 0 auto 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
         }
-        .requests-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
-            margin-bottom: 32px;
-        }
-        .request-card {
-            background: var(--bg-light);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 16px;
-        }
-        .request-card h4 {
-            font-size: 15px;
-            margin-bottom: 8px;
-        }
-        .request-card .meta {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-        .request-card .responses {
-            font-size: 13px;
-            color: var(--trust);
-            margin-bottom: 12px;
-        }
-        
-        /* Listings */
+        .listings-title { font-size: 28px; font-weight: 700; }
         .listings-grid {
+            max-width: 1200px;
+            margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
         }
         .listing-card {
-            background: var(--bg-light);
+            background: var(--bg-dark);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 16px;
             overflow: hidden;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.3s ease;
         }
         .listing-card:hover {
-            border-color: var(--trust);
-            transform: translateY(-2px);
+            transform: translateY(-4px);
+            border-color: var(--accent-orange);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
         }
-        .listing-img {
+        .listing-image {
             position: relative;
-            height: 180px;
-            background: var(--surface);
+            height: 200px;
+            overflow: hidden;
         }
-        .listing-img img {
+        .listing-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
         .listing-badges {
             position: absolute;
-            top: 8px;
-            left: 8px;
+            top: 12px;
+            left: 12px;
             display: flex;
-            gap: 6px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
         .badge {
-            padding: 4px 8px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-trust { background: var(--accent-green); color: white; }
+        .badge-agent { background: var(--accent-cyan); color: white; }
+        .badge-verified { background: var(--accent-orange); color: white; }
+        .listing-status {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 10px;
             border-radius: 6px;
             font-size: 11px;
             font-weight: 600;
         }
-        .badge-trust {
-            background: var(--trust);
-            color: white;
-        }
-        .badge-agent {
-            background: var(--success);
-            color: white;
-        }
-        .badge-available {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            background: var(--success);
-            color: white;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 11px;
-        }
-        .listing-content {
-            padding: 16px;
-        }
+        .status-available { background: var(--accent-green); color: white; }
+        .status-later { background: var(--text-muted); color: white; }
+        .listing-content { padding: 16px; }
         .listing-title {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 600;
             margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .listing-trust {
             display: flex;
             align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .trust-score {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+        .trust-bar {
+            flex: 1;
+            height: 4px;
+            background: var(--bg-elevated);
+            border-radius: 2px;
+        }
+        .trust-bar-fill {
+            height: 100%;
+            background: var(--accent-green);
+            border-radius: 2px;
+        }
+        .listing-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent-orange);
+            margin-bottom: 8px;
+        }
+        .listing-location {
+            display: flex;
+            align-items: center;
             gap: 6px;
             font-size: 13px;
-            color: var(--trust);
-            margin-bottom: 8px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .listing-location svg { width: 14px; height: 14px; }
+        .listing-quartier {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
         }
         .listing-actions {
             display: flex;
             gap: 8px;
-            margin-bottom: 12px;
-        }
-        .listing-actions .btn {
-            flex: 1;
-            justify-content: center;
-            padding: 8px 12px;
-            font-size: 13px;
-        }
-        .listing-price {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 8px;
-        }
-        .listing-tags {
-            display: flex;
-            gap: 6px;
             flex-wrap: wrap;
-            margin-bottom: 8px;
         }
-        .tag {
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            background: var(--surface);
-            color: var(--text-muted);
-        }
-        .tag-good { background: rgba(34, 197, 94, 0.2); color: var(--success); }
-        .tag-momo { background: rgba(249, 115, 22, 0.2); color: var(--accent); }
-        .tag-secure { background: rgba(13, 148, 136, 0.2); color: var(--trust); }
-        .listing-location {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-        .listing-known {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-        
-        /* Footer */
         .footer {
-            background: var(--bg-light);
+            background: var(--bg-card);
             border-top: 1px solid var(--border);
-            padding: 40px 20px;
-            margin-top: 40px;
+            padding: 60px 20px 100px;
         }
         .footer-inner {
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 32px;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
         }
-        .footer-col h4 {
-            font-size: 14px;
-            font-weight: 600;
+        .footer-brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             margin-bottom: 16px;
-            color: var(--text);
         }
-        .footer-col a {
-            display: block;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 13px;
-            margin-bottom: 8px;
-            cursor: pointer;
-            transition: color 0.2s;
+        .footer-brand-logo svg { width: 36px; height: 42px; }
+        .footer-brand-logo span { font-size: 24px; font-weight: 800; }
+        .footer-brand-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
         }
-        .footer-col a:hover {
-            color: var(--trust);
+        .footer-social { display: flex; gap: 12px; }
+        .footer-social a {
+            width: 40px; height: 40px;
+            background: var(--bg-elevated);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
         }
-        .footer-disclaimer {
+        .footer-social a:hover { background: var(--accent-orange); color: white; }
+        .footer-column h4 { font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 12px; }
+        .footer-column a { color: var(--text-secondary); text-decoration: none; font-size: 14px; }
+        .footer-column a:hover { color: var(--accent-orange); }
+        .footer-bottom {
             max-width: 1200px;
-            margin: 32px auto 0;
+            margin: 40px auto 0;
             padding-top: 24px;
             border-top: 1px solid var(--border);
-            font-size: 12px;
-            color: var(--text-muted);
             text-align: center;
         }
-        
-        /* Mobile Nav */
+        .footer-disclaimer { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
         .mobile-nav {
-            display: none;
             position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: var(--bg-light);
+            bottom: 0; left: 0; right: 0;
+            background: var(--bg-card);
             border-top: 1px solid var(--border);
-            padding: 8px 16px;
-            z-index: 100;
+            padding: 8px 16px 24px;
+            display: none;
+            z-index: 1000;
         }
         .mobile-nav-inner {
             display: flex;
@@ -533,54 +471,38 @@
             text-decoration: none;
             font-size: 11px;
             cursor: pointer;
-            background: none;
-            border: none;
         }
-        .mobile-nav-item.active {
-            color: var(--trust);
-        }
-        .mobile-nav-item svg {
-            width: 24px;
-            height: 24px;
-        }
+        .mobile-nav-item:hover, .mobile-nav-item.active { color: var(--accent-orange); }
+        .mobile-nav-item svg { width: 24px; height: 24px; }
         .mobile-nav-publish {
-            width: 56px;
-            height: 56px;
-            background: var(--accent);
+            width: 56px; height: 56px;
+            background: var(--gradient-orange);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: -28px;
-            border: 4px solid var(--bg-light);
-        }
-        .mobile-nav-publish svg {
-            width: 24px;
-            height: 24px;
             color: white;
+            margin-top: -28px;
+            box-shadow: 0 4px 16px rgba(249,115,22,0.4);
         }
-        
-        /* Modal */
-        .modal {
-            display: none;
+        .mobile-nav-publish svg { width: 28px; height: 28px; }
+        .modal-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            top: 0; left: 0; right: 0; bottom: 0;
             background: rgba(0,0,0,0.8);
-            z-index: 1000;
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
             align-items: center;
             justify-content: center;
             padding: 20px;
         }
-        .modal.show {
-            display: flex;
-        }
-        .modal-content {
-            background: var(--bg-light);
-            border-radius: 16px;
-            max-width: 500px;
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            max-width: 600px;
             width: 100%;
             max-height: 90vh;
             overflow-y: auto;
@@ -589,1813 +511,561 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px;
+            padding: 20px 24px;
             border-bottom: 1px solid var(--border);
         }
-        .modal-header h2 {
-            font-size: 18px;
-        }
+        .modal-title { font-size: 20px; font-weight: 700; }
         .modal-close {
-            background: none;
+            width: 36px; height: 36px;
+            background: var(--bg-elevated);
             border: none;
-            color: var(--text-muted);
+            border-radius: 50%;
+            color: var(--text-secondary);
             cursor: pointer;
-            font-size: 24px;
-        }
-        .modal-body {
-            padding: 20px;
-        }
-        .form-group {
-            margin-bottom: 16px;
-        }
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--bg);
-            color: var(--text);
-            font-size: 14px;
-        }
-        .form-group textarea {
-            resize: vertical;
-            min-height: 80px;
-        }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .checkbox-group {
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 14px;
+            justify-content: center;
         }
-        .checkbox-group input {
-            width: auto;
-        }
-        
-        /* Page Content */
-        .page-content {
-            display: none;
-        }
-        .page-content.active {
+        .modal-close:hover { background: var(--accent-red); color: white; }
+        .modal-body { padding: 24px; }
+        .modal-illustration {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin: 0 auto 24px;
             display: block;
         }
-        .page-header {
-            padding: 40px 20px;
-            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg) 100%);
-            border-radius: 16px;
-            margin-bottom: 24px;
-        }
-        .page-header h1 {
-            font-size: 1.75rem;
+        .form-group { margin-bottom: 20px; }
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
             margin-bottom: 8px;
+            color: var(--text-secondary);
         }
-        .page-header p {
-            color: var(--text-muted);
-        }
-        .page-section {
-            background: var(--bg-light);
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-dark);
             border: 1px solid var(--border);
             border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 15px;
+        }
+        .form-input:focus, .form-select:focus { outline: none; border-color: var(--accent-orange); }
+        .form-textarea { min-height: 120px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .verification-code {
+            background: var(--bg-elevated);
+            border: 2px dashed var(--accent-orange);
+            border-radius: 16px;
             padding: 24px;
-            margin-bottom: 24px;
-        }
-        .page-section h2 {
-            font-size: 16px;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .page-section ul {
-            list-style: none;
-        }
-        .page-section li {
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .page-section li:last-child {
-            border-bottom: none;
-        }
-        .score-range {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-top: 16px;
-        }
-        .score-item {
             text-align: center;
+            margin-bottom: 20px;
+        }
+        .verification-code-label { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+        .verification-code-value {
+            font-size: 32px;
+            font-weight: 800;
+            font-family: monospace;
+            color: var(--accent-orange);
+            letter-spacing: 4px;
+        }
+        .price-suggestion {
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.3);
+            border-radius: 12px;
             padding: 16px;
-            border-radius: 8px;
-            background: var(--surface);
+            margin-top: 12px;
         }
-        .score-item.high { border: 2px solid var(--success); }
-        .score-item.medium { border: 2px solid var(--warning); }
-        .score-item.low { border: 2px solid var(--error); }
-        .score-item .range {
-            font-size: 24px;
-            font-weight: 700;
-        }
-        .score-item .label {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-        .back-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 14px;
-            margin-bottom: 16px;
-            cursor: pointer;
-        }
-        .back-btn:hover {
-            color: var(--trust);
-        }
-        
-        /* Data Mode Toggle */
+        .price-suggestion-title { font-size: 13px; color: var(--accent-green); font-weight: 600; }
+        .price-suggestion-value { font-size: 18px; font-weight: 700; }
         .data-mode-toggle {
             position: fixed;
-            bottom: 80px;
+            bottom: 100px;
             right: 20px;
-            background: var(--surface);
+            background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 8px 12px;
+            border-radius: 50px;
+            padding: 8px 16px;
             font-size: 12px;
+            color: var(--text-secondary);
             cursor: pointer;
-            z-index: 99;
+            z-index: 999;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
-        .data-mode-toggle.eco {
-            background: var(--trust);
-            border-color: var(--trust);
-            color: white;
+        .data-mode-toggle:hover { border-color: var(--accent-orange); }
+        .data-mode-toggle.eco { background: rgba(16,185,129,0.1); border-color: var(--accent-green); color: var(--accent-green); }
+        .empty-state { text-align: center; padding: 60px 20px; }
+        .empty-state-illustration { width: 200px; height: 200px; object-fit: contain; margin: 0 auto 24px; }
+        .empty-state-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+        .empty-state-desc { color: var(--text-secondary); margin-bottom: 24px; }
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .hero-visual { order: -1; }
+            .hero-stats { justify-content: center; }
+            .hero-actions { justify-content: center; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
         }
-        
-        /* Offline Banner */
-        .offline-banner {
-            display: none;
-            background: var(--warning);
-            color: var(--bg);
-            text-align: center;
-            padding: 8px;
-            font-size: 13px;
-            font-weight: 500;
-        }
-        .offline-banner.show {
-            display: block;
-        }
-        
-        /* Skeleton Loader */
-        .skeleton {
-            background: linear-gradient(90deg, var(--surface) 25%, var(--bg-light) 50%, var(--surface) 75%);
-            background-size: 200% 100%;
-            animation: skeleton 1.5s infinite;
-            border-radius: 8px;
-        }
-        @keyframes skeleton {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-        
-        /* Responsive */
         @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .header-actions .btn-outline { display: none; }
+            .nav-actions .btn-secondary { display: none; }
+            .hero-title { font-size: 36px; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .listings-grid { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr; }
             .mobile-nav { display: block; }
-            .main { padding-bottom: 100px; }
-            .hero h1 { font-size: 1.5rem; }
-            .feature-cards { grid-template-columns: 1fr 1fr; }
+            .footer { padding-bottom: 120px; }
             .form-row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <!-- Toast -->
-    <div class="toast" id="toast"></div>
-    
-    <!-- Offline Banner -->
-    <div class="offline-banner" id="offlineBanner">
-        <span data-i18n="offline.banner">Mode hors ligne - Les données seront synchronisées au retour du réseau</span>
-    </div>
-    
     <!-- Header -->
     <header class="header">
         <div class="header-inner">
-            <a class="brand" onclick="showPage('home')">
-                <!-- Logo SVG vectoriel - Icône soZando -->
-                <svg class="brand-icon" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#FF7043"/>
-                            <stop offset="100%" style="stop-color:#F97316"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Cercle principal -->
-                    <circle cx="50" cy="45" r="40" fill="url(#logoGradient)"/>
-                    <!-- Pointe du pin -->
-                    <path d="M50 85L30 60Q50 75 70 60L50 85Z" fill="url(#logoGradient)"/>
-                    <!-- Z stylisé dynamique -->
-                    <path d="M28 30L72 30" stroke="white" stroke-width="7" stroke-linecap="round"/>
-                    <path d="M72 30L28 60" stroke="white" stroke-width="7" stroke-linecap="round"/>
-                    <path d="M28 60L72 60" stroke="white" stroke-width="7" stroke-linecap="round"/>
+            <a class="brand" href="/">
+                <svg class="brand-icon" viewBox="0 0 44 50" fill="none">
+                    <path d="M22 0C10 0 0 10 0 22c0 8 4 15 10 20l12 8 12-8c6-5 10-12 10-20C44 10 34 0 22 0z" fill="#F97316"/>
+                    <path d="M14 15h16l-12 10h12l-16 10 4-10H14l4-10z" fill="white"/>
                 </svg>
-                <!-- Texte du logo -->
-                <span class="brand-text">
-                    <span class="so">so</span><span class="z">Z</span><span class="ando">ando</span>
-                </span>
+                <span class="brand-text"><span class="so">so</span><span class="z">Z</span><span class="ando">ando</span></span>
             </a>
-            <nav class="nav-links">
-                <button class="nav-link" id="navTrust" onclick="showPage('trust')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    <span data-i18n="nav.trust">Trust Score</span>
-                </button>
-                <button class="nav-link" id="navAgents" onclick="showPage('agents')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    <span data-i18n="nav.agents">Agents terrain</span>
-                </button>
-                <button class="nav-link" id="navDataLite" onclick="showPage('dataLite')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-                    <span data-i18n="nav.dataLite">Mode Faible Data</span>
-                </button>
-            </nav>
-            <div class="header-actions">
+            <div class="nav-actions">
                 <select class="lang-select" id="langSelect" onchange="changeLang(this.value)">
-                    <option value="fr">Français</option>
+                    <option value="fr">Francais</option>
                     <option value="ln">Lingala</option>
                     <option value="en">English</option>
-                    <option value="sw">Swahili</option>
-                    <option value="kg">Kikongo</option>
                 </select>
-                <button class="btn btn-outline" onclick="showModal('loginModal')" data-i18n="nav.login">Connexion</button>
-                <button class="btn btn-accent" onclick="showModal('publishModal')" data-i18n="nav.post">Déposer</button>
+                <button class="btn btn-secondary" onclick="openModal('login')">Connexion</button>
+                <button class="btn btn-primary" onclick="openModal('publish')">+ Deposer</button>
             </div>
         </div>
     </header>
-    
-    <!-- Search Section -->
-    <section class="search-section">
-        <div class="search-inner">
-            <div class="search-bar">
-                <input type="text" class="search-input" id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="Que recherchez-vous ?">
-                <button class="btn btn-trust" data-i18n="search.cta">Rechercher</button>
-            </div>
-            <div class="categories">
-                <button class="cat-btn active" data-i18n="cat.all">Toutes catégories</button>
-                <button class="cat-btn" data-i18n="cat.vehicles">Véhicules</button>
-                <button class="cat-btn" data-i18n="cat.realestate">Immobilier</button>
-                <button class="cat-btn" data-i18n="cat.phones">Téléphones</button>
-                <button class="cat-btn" data-i18n="cat.electronics">Électronique</button>
-                <button class="cat-btn" data-i18n="cat.fashion">Mode</button>
-                <button class="cat-btn" data-i18n="cat.services">Services</button>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Main Content -->
-    <main class="main">
-        <!-- HOME PAGE -->
-        <div class="page-content active" id="pageHome">
-            <!-- Hero -->
-            <section class="hero">
-                <h1 data-i18n="hero.title">Le réseau de <span>confiance</span> pour le commerce africain</h1>
-                <p data-i18n="hero.subtitle">Marketplace, agents terrain, paiements sécurisés et commerce en faible connexion. Achetez et vendez en toute confiance.</p>
-            </section>
-            
-            <!-- Feature Cards -->
-            <h2 class="section-title" data-i18n="section.trust">Confiance</h2>
-            <div class="feature-cards">
-                <a class="feature-card" onclick="showPage('trust')">
-                    <div class="feature-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="hero-badge-dot"></span>
+                        <span data-i18n="hero.badge">Marketplace de confiance</span>
                     </div>
-                    <h3 data-i18n="card.trust.title">Trust Score</h3>
-                    <p data-i18n="card.trust.desc">Un score de confiance basé sur l'historique et les vérifications.</p>
-                </a>
-                <a class="feature-card" onclick="showPage('agents')">
-                    <div class="feature-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <h1 class="hero-title">
+                        <span data-i18n="hero.title1">Tosomba, Toteka</span><br>
+                        <span class="hero-title-gradient" data-i18n="hero.title2">na Confiance</span>
+                    </h1>
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">Le premier reseau de commerce africain base sur la confiance. Agents terrain, paiements securises, et commerce en faible connexion.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="openModal('publish')">+ <span data-i18n="hero.cta1">Deposer une annonce</span></button>
+                        <button class="btn btn-secondary" onclick="scrollToListings()"><span data-i18n="hero.cta2">Explorer</span></button>
                     </div>
-                    <h3 data-i18n="card.agent.title">Agent proche</h3>
-                    <p data-i18n="card.agent.desc">Demandez un agent pour vérifier, livrer ou sécuriser une remise.</p>
-                </a>
-                <a class="feature-card" onclick="showPage('diaspora')">
-                    <div class="feature-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">50K+</div>
+                            <div class="hero-stat-label" data-i18n="hero.stat1">Utilisateurs actifs</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">12K+</div>
+                            <div class="hero-stat-label" data-i18n="hero.stat2">Annonces</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">500+</div>
+                            <div class="hero-stat-label" data-i18n="hero.stat3">Agents terrain</div>
+                        </div>
                     </div>
-                    <h3 data-i18n="card.diaspora.title">Afrique / Diaspora</h3>
-                    <p data-i18n="card.diaspora.desc">Achetez depuis l'étranger, livraison et validation locales.</p>
-                </a>
-                <a class="feature-card" onclick="showPage('dataLite')">
-                    <div class="feature-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-                    </div>
-                    <h3 data-i18n="card.dataLite.title">Mode Faible Data</h3>
-                    <p data-i18n="card.dataLite.desc">Économisez votre forfait : images légères, chargement rapide.</p>
-                </a>
-            </div>
-            
-            <!-- Requests -->
-            <div class="requests-header">
-                <h2 class="section-title" data-i18n="section.requests">Demandes publiques</h2>
-                <button class="btn btn-outline" onclick="showModal('requestModal')" data-i18n="requests.publish">Publier une demande</button>
-            </div>
-            <div class="requests-grid" id="requestsGrid">
-                <div class="request-card">
-                    <h4>"Chargeur Samsung original"</h4>
-                    <div class="meta">Masina, Kinshasa • Max: 15 000 FC</div>
-                    <div class="responses">3 réponses</div>
-                    <button class="btn btn-trust" data-i18n="requests.respond">Répondre</button>
                 </div>
-                <div class="request-card">
-                    <h4>"Moto TVS Star en bon état"</h4>
-                    <div class="meta">Goma • Max: 800 USD</div>
-                    <div class="responses">7 réponses</div>
-                    <button class="btn btn-trust" data-i18n="requests.respond">Répondre</button>
-                </div>
-                <div class="request-card">
-                    <h4>"Appartement 2 chambres"</h4>
-                    <div class="meta">Ngaliema, Kinshasa • Max: 500 USD/mois</div>
-                    <div class="responses">12 réponses</div>
-                    <button class="btn btn-trust" data-i18n="requests.respond">Répondre</button>
+                <div class="hero-visual">
+                    <img src="assets/hero-shopping.png" alt="soZando" class="hero-illustration" id="heroIllustration">
                 </div>
             </div>
-            
-            <!-- Listings -->
-            <h2 class="section-title" data-i18n="section.listings">Annonces récentes</h2>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-inner">
+                <div class="search-bar">
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                        <input type="text" class="search-input" id="searchInput" placeholder="Luka eloko na soZando..." data-i18n-placeholder="search.placeholder">
+                    </div>
+                    <button class="btn btn-primary" onclick="search()" data-i18n="search.button">Rechercher</button>
+                </div>
+                <div class="categories-row">
+                    <button class="category-chip active" onclick="filterCategory('all')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        <span data-i18n="cat.all">Nyonso</span>
+                    </button>
+                    <button class="category-chip" onclick="filterCategory('vehicles')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14v-5l-2-4H7l-2 4v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+                        <span data-i18n="cat.vehicles">Mituka</span>
+                    </button>
+                    <button class="category-chip" onclick="filterCategory('realestate')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                        <span data-i18n="cat.realestate">Ndako</span>
+                    </button>
+                    <button class="category-chip" onclick="filterCategory('phones')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+                        <span data-i18n="cat.phones">Telefone</span>
+                    </button>
+                    <button class="category-chip" onclick="filterCategory('electronics')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        <span data-i18n="cat.electronics">Electronique</span>
+                    </button>
+                    <button class="category-chip" onclick="filterCategory('fashion')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        <span data-i18n="cat.fashion">Bilamba</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="features.title">Pourquoi soZando?</h2>
+                <p class="section-subtitle" data-i18n="features.subtitle">Une plateforme construite pour l'Afrique, par l'Afrique</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <img src="assets/trust-badge.png" alt="Trust Score" class="feature-card-illustration">
+                    <h3 class="feature-card-title">Trust Score</h3>
+                    <p class="feature-card-desc">Un score de confiance base sur l'historique, les verifications et les avis.</p>
+                </div>
+                <div class="feature-card">
+                    <img src="assets/agent-verify.png" alt="Agents" class="feature-card-illustration">
+                    <h3 class="feature-card-title">Agents terrain</h3>
+                    <p class="feature-card-desc">Des agents verifies pres de chez vous pour inspecter et livrer.</p>
+                </div>
+                <div class="feature-card">
+                    <img src="assets/payment-secure.png" alt="Paiement" class="feature-card-illustration">
+                    <h3 class="feature-card-title">Paiement securise</h3>
+                    <p class="feature-card-desc">Mobile Money, paiement bloque jusqu'a confirmation.</p>
+                </div>
+                <div class="feature-card">
+                    <img src="assets/offline-mode.png" alt="Offline" class="feature-card-illustration">
+                    <h3 class="feature-card-title">Mode Faible Data</h3>
+                    <p class="feature-card-desc">Continuez a utiliser soZando meme avec une connexion instable.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Listings Section -->
+        <section class="listings-section" id="listingsSection">
+            <div class="listings-header">
+                <h2 class="listings-title" data-i18n="listings.title">Annonces recentes</h2>
+                <button class="btn btn-secondary btn-sm" data-i18n="listings.viewall">Voir tout</button>
+            </div>
             <div class="listings-grid" id="listingsGrid">
-                <!-- Listings will be loaded here -->
+                <!-- Listings will be rendered here by JavaScript -->
             </div>
-        </div>
-        
-        <!-- TRUST PAGE -->
-        <div class="page-content" id="pageTrust">
-            <a class="back-btn" onclick="showPage('home')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span data-i18n="nav.back">Retour</span>
-            </a>
-            <div class="page-header">
-                <h1 data-i18n="trust.title">Trust Score — La confiance avant tout</h1>
-                <p data-i18n="trust.subtitle">Le Trust Score est un indicateur simple pour savoir à qui vous avez affaire sur Sozando.</p>
-            </div>
-            <div class="page-section">
-                <h2 data-i18n="trust.how.title">Comment ça fonctionne</h2>
-                <ul>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> <span data-i18n="trust.how.sale">Vente confirmée → le score augmente</span></li>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> <span data-i18n="trust.how.agent">Vérification par un agent → le score augmente</span></li>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> <span data-i18n="trust.how.report">Signalement valide → le score baisse</span></li>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> <span data-i18n="trust.how.delivery">Livraison réussie → le score augmente</span></li>
-                </ul>
-            </div>
-            <div class="page-section">
-                <h2 data-i18n="trust.meaning.title">Ce que ça signifie</h2>
-                <div class="score-range">
-                    <div class="score-item high">
-                        <div class="range">80-100</div>
-                        <div class="label" data-i18n="trust.meaning.high">Très fiable</div>
-                    </div>
-                    <div class="score-item medium">
-                        <div class="range">50-79</div>
-                        <div class="label" data-i18n="trust.meaning.medium">Fiable</div>
-                    </div>
-                    <div class="score-item low">
-                        <div class="range">0-49</div>
-                        <div class="label" data-i18n="trust.meaning.low">Prudence recommandée</div>
-                    </div>
-                </div>
-            </div>
-            <div class="page-section">
-                <h2 data-i18n="trust.tip.title">Conseil</h2>
-                <p data-i18n="trust.tip.text">Pour les achats importants, utilisez un agent terrain ou le paiement sécurisé.</p>
-            </div>
-        </div>
-        
-        <!-- AGENTS PAGE -->
-        <div class="page-content" id="pageAgents">
-            <a class="back-btn" onclick="showPage('home')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span data-i18n="nav.back">Retour</span>
-            </a>
-            <div class="page-header">
-                <h1 data-i18n="agents.title">Agents terrain — L'aide humaine près de chez vous</h1>
-                <p data-i18n="agents.subtitle">Les agents Sozando sont des personnes locales qui aident à sécuriser les échanges.</p>
-            </div>
-            <div class="page-section">
-                <h2 data-i18n="agents.what.title">Ce qu'un agent peut faire</h2>
-                <ul>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> <span data-i18n="agents.what.verify">Vérifier un produit ou une annonce</span></li>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> <span data-i18n="agents.what.handover">Aider à la remise en main propre</span></li>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> <span data-i18n="agents.what.delivery">Organiser une livraison locale</span></li>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> <span data-i18n="agents.what.assist">Aider les vendeurs à publier une annonce</span></li>
-                </ul>
-            </div>
-            <div class="page-section">
-                <h2 data-i18n="agents.need.title">Besoin d'un agent ?</h2>
-                <p data-i18n="agents.need.text">Cliquez sur "Agent proche" dans une annonce ou un chat.</p>
-                <button class="btn btn-trust" style="margin-top: 16px;" onclick="showModal('agentRequestModal')" data-i18n="agents.need.btn">Demander un agent</button>
-            </div>
-            <div class="page-section">
-                <h2 data-i18n="agents.become.title">Devenir agent</h2>
-                <p data-i18n="agents.become.text">Aidez votre quartier et gagnez des commissions.</p>
-                <button class="btn btn-accent" style="margin-top: 16px;" onclick="showModal('agentApplyModal')" data-i18n="agents.become.btn">Postuler comme agent</button>
-            </div>
-        </div>
-        
-        <!-- DATA LITE PAGE -->
-        <div class="page-content" id="pageDataLite">
-            <a class="back-btn" onclick="showPage('home')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span data-i18n="nav.back">Retour</span>
-            </a>
-            <div class="page-header">
-                <h1 data-i18n="dataLite.title">Mode Faible Data — Économisez votre connexion</h1>
-                <p data-i18n="dataLite.subtitle">Ce mode est conçu pour les zones avec une connexion lente ou coûteuse.</p>
-            </div>
-            <div class="page-section">
-                <h2 data-i18n="dataLite.what.title">Ce qui change</h2>
-                <ul>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> <span data-i18n="dataLite.what.images">Images légères (HD sur demande)</span></li>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span data-i18n="dataLite.what.fast">Chargement plus rapide</span></li>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg> <span data-i18n="dataLite.what.less">Moins de données utilisées</span></li>
-                </ul>
-            </div>
-            <div class="page-section">
-                <h2 data-i18n="dataLite.activate.title">Activer le mode</h2>
-                <p data-i18n="dataLite.activate.text">Cliquez sur le bouton ci-dessous ou utilisez le toggle en bas à droite de l'écran.</p>
-                <button class="btn btn-trust" style="margin-top: 16px;" onclick="toggleDataMode()" id="dataLiteToggleBtn" data-i18n="dataLite.activate.btn">Activer Mode Éco</button>
-            </div>
-            <div class="page-section">
-                <h2 data-i18n="dataLite.tip.title">Astuce</h2>
-                <p data-i18n="dataLite.tip.text">Idéal pour les forfaits limités ou les zones à faible réseau.</p>
-            </div>
-        </div>
-        
-        <!-- DIASPORA PAGE -->
-        <div class="page-content" id="pageDiaspora">
-            <a class="back-btn" onclick="showPage('home')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span data-i18n="nav.back">Retour</span>
-            </a>
-            <div class="page-header">
-                <h1>Afrique / Diaspora — Achetez depuis l'étranger</h1>
-                <p>Commandez depuis la France, la Belgique ou ailleurs. Livraison et validation locales par nos agents.</p>
-            </div>
-            <div class="page-section">
-                <h2>Comment ça marche</h2>
-                <ul>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Trouvez un produit en Afrique</li>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Un agent vérifie le produit sur place</li>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Payez en toute sécurité (EUR, USD)</li>
-                    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Livraison locale par agent</li>
-                </ul>
-            </div>
-            <div class="page-section">
-                <h2>Pays supportés</h2>
-                <p>France, Belgique, Suisse, Allemagne, UK, USA, Canada → RDC, Congo-Brazzaville, Côte d'Ivoire, Sénégal, Cameroun, et plus.</p>
-            </div>
-        </div>
-        
-        <!-- LEGAL PAGES -->
-        <div class="page-content" id="pageMentions">
-            <a class="back-btn" onclick="showPage('home')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span data-i18n="nav.back">Retour</span>
-            </a>
-            <div class="page-header">
-                <h1>Mentions légales</h1>
-            </div>
-            <div class="page-section">
-                <h2>Éditeur</h2>
-                <p><strong>Sozando</strong><br>Plateforme de commerce local basée sur la confiance<br>Contact : contact@sozando.com</p>
-            </div>
-            <div class="page-section">
-                <h2>Hébergement</h2>
-                <p>Vercel Inc.<br>340 S Lemon Ave #4133<br>Walnut, CA 91789, USA</p>
-            </div>
-            <div class="page-section">
-                <h2>Pays d'opération</h2>
-                <p>RD Congo, Congo-Brazzaville, Côte d'Ivoire, Sénégal, Cameroun, France, Belgique, et autres pays africains et de la diaspora.</p>
-            </div>
-        </div>
-        
-        <div class="page-content" id="pagePrivacy">
-            <a class="back-btn" onclick="showPage('home')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span data-i18n="nav.back">Retour</span>
-            </a>
-            <div class="page-header">
-                <h1>Politique de confidentialité</h1>
-            </div>
-            <div class="page-section">
-                <h2>Données collectées</h2>
-                <p>Nous collectons uniquement les données nécessaires au fonctionnement de la plateforme : nom, téléphone, localisation, annonces publiées, messages échangés.</p>
-            </div>
-            <div class="page-section">
-                <h2>Usage des données</h2>
-                <p>Vos données sont utilisées pour : afficher vos annonces, faciliter les échanges entre utilisateurs, calculer le Trust Score, et améliorer nos services.</p>
-            </div>
-            <div class="page-section">
-                <h2>Vos droits</h2>
-                <p>Vous pouvez demander l'accès, la modification ou la suppression de vos données à tout moment en nous contactant à contact@sozando.com.</p>
-            </div>
-        </div>
-        
-        <div class="page-content" id="pageTerms">
-            <a class="back-btn" onclick="showPage('home')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span data-i18n="nav.back">Retour</span>
-            </a>
-            <div class="page-header">
-                <h1>Conditions d'utilisation</h1>
-            </div>
-            <div class="page-section">
-                <h2>Rôle d'intermédiaire</h2>
-                <p>Sozando est une plateforme de mise en relation entre acheteurs et vendeurs. Nous ne sommes pas partie aux transactions et n'assumons pas la responsabilité des produits vendus.</p>
-            </div>
-            <div class="page-section">
-                <h2>Responsabilité</h2>
-                <p>Les utilisateurs sont responsables de la véracité de leurs annonces et du respect des lois locales. Sozando se réserve le droit de supprimer tout contenu illicite.</p>
-            </div>
-            <div class="page-section">
-                <h2>Anti-arnaque</h2>
-                <p>Nous mettons en place des systèmes de vérification (Trust Score, agents terrain, paiement sécurisé) pour réduire les risques de fraude, mais ne pouvons garantir l'absence totale d'arnaques.</p>
-            </div>
-        </div>
-        
-        <div class="page-content" id="pageHelp">
-            <a class="back-btn" onclick="showPage('home')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span data-i18n="nav.back">Retour</span>
-            </a>
-            <div class="page-header">
-                <h1>Comment ça marche</h1>
-            </div>
-            <div class="page-section">
-                <h2>Pour les acheteurs</h2>
-                <ul>
-                    <li>1. Recherchez un produit ou publiez une demande</li>
-                    <li>2. Contactez le vendeur via le chat</li>
-                    <li>3. Demandez un agent pour vérifier le produit (optionnel)</li>
-                    <li>4. Utilisez le paiement sécurisé pour plus de protection</li>
-                    <li>5. Confirmez la réception pour libérer le paiement</li>
-                </ul>
-            </div>
-            <div class="page-section">
-                <h2>Pour les vendeurs</h2>
-                <ul>
-                    <li>1. Créez un compte et vérifiez votre identité</li>
-                    <li>2. Publiez votre annonce avec photos et description</li>
-                    <li>3. Répondez rapidement aux messages</li>
-                    <li>4. Acceptez les vérifications par agent pour augmenter votre Trust Score</li>
-                    <li>5. Livrez le produit et recevez votre paiement</li>
-                </ul>
-            </div>
-        </div>
-        
-        <div class="page-content" id="pageFraud">
-            <a class="back-btn" onclick="showPage('home')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span data-i18n="nav.back">Retour</span>
-            </a>
-            <div class="page-header">
-                <h1>Protection contre la fraude</h1>
-            </div>
-            <div class="page-section">
-                <h2>Nos systèmes de protection</h2>
-                <ul>
-                    <li><strong>Trust Score</strong> — Évaluez la fiabilité d'un vendeur avant d'acheter</li>
-                    <li><strong>Agents terrain</strong> — Faites vérifier un produit par un agent local</li>
-                    <li><strong>Paiement sécurisé</strong> — L'argent est bloqué jusqu'à confirmation de réception</li>
-                    <li><strong>Signalement</strong> — Signalez les annonces suspectes pour protéger la communauté</li>
-                </ul>
-            </div>
-            <div class="page-section">
-                <h2>Conseils de sécurité</h2>
-                <ul>
-                    <li>Vérifiez toujours le Trust Score du vendeur</li>
-                    <li>Pour les achats importants, demandez un agent</li>
-                    <li>Utilisez le paiement sécurisé</li>
-                    <li>Ne payez jamais en dehors de la plateforme</li>
-                    <li>Méfiez-vous des prix trop bas</li>
-                </ul>
-            </div>
-        </div>
+        </section>
     </main>
-    
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-inner">
-            <div class="footer-col">
-                <h4 data-i18n="footer.platform">Plateforme</h4>
-                <a onclick="showPage('help')" data-i18n="footer.how">Comment ça marche</a>
-                <a onclick="showPage('fraud')" data-i18n="footer.fraud">Protection contre la fraude</a>
-                <a onclick="showModal('agentApplyModal')" data-i18n="footer.agent">Devenir agent</a>
+            <div class="footer-brand">
+                <div class="footer-brand-logo">
+                    <svg viewBox="0 0 44 50" fill="none">
+                        <path d="M22 0C10 0 0 10 0 22c0 8 4 15 10 20l12 8 12-8c6-5 10-12 10-20C44 10 34 0 22 0z" fill="#F97316"/>
+                        <path d="M14 15h16l-12 10h12l-16 10 4-10H14l4-10z" fill="white"/>
+                    </svg>
+                    <span><span style="color:#F0F6FC">so</span><span style="color:#F97316">Z</span><span style="color:#F0F6FC">ando</span></span>
+                </div>
+                <p class="footer-brand-desc">Le reseau de confiance pour le commerce africain. Marketplace, agents terrain, paiements securises.</p>
+                <div class="footer-social">
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+                </div>
             </div>
-            <div class="footer-col">
-                <h4 data-i18n="footer.legal">Légal</h4>
-                <a onclick="showPage('mentions')" data-i18n="footer.legal">Mentions légales</a>
-                <a onclick="showPage('privacy')" data-i18n="footer.privacy">Politique de confidentialité</a>
-                <a onclick="showPage('terms')" data-i18n="footer.terms">Conditions d'utilisation</a>
+            <div class="footer-column">
+                <h4>Plateforme</h4>
+                <ul>
+                    <li><a href="#">Trust Score</a></li>
+                    <li><a href="#">Agents terrain</a></li>
+                    <li><a href="#">Mode Faible Data</a></li>
+                    <li><a href="#">Comment ca marche</a></li>
+                </ul>
             </div>
-            <div class="footer-col">
-                <h4 data-i18n="footer.contact">Contact</h4>
-                <a href="mailto:contact@sozando.com">contact@sozando.com</a>
+            <div class="footer-column">
+                <h4>Entreprise</h4>
+                <ul>
+                    <li><a href="#">A propos</a></li>
+                    <li><a href="#">Devenir agent</a></li>
+                    <li><a href="#">Partenaires</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Mentions legales</a></li>
+                    <li><a href="#">Confidentialite</a></li>
+                    <li><a href="#">CGU</a></li>
+                </ul>
             </div>
         </div>
-        <div class="footer-disclaimer">
-            Sozando est une plateforme indépendante, non affiliée à Leboncoin, Facebook Marketplace ou toute autre marketplace. © 2025 Sozando. Tous droits réservés.
+        <div class="footer-bottom">
+            <p class="footer-disclaimer">soZando est une plateforme independante, non affiliee a Leboncoin, Facebook Marketplace ou toute autre marketplace.</p>
+            <p>&copy; 2025 soZando. Tous droits reserves.</p>
         </div>
     </footer>
-    
-    <!-- Mobile Nav -->
+
+    <!-- Mobile Navigation -->
     <nav class="mobile-nav">
         <div class="mobile-nav-inner">
-            <button class="mobile-nav-item active" onclick="showPage('home')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                <span data-i18n="nav.home">Accueil</span>
-            </button>
-            <button class="mobile-nav-item" onclick="showFavorites()">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                <span data-i18n="nav.favorites">Favoris</span>
-            </button>
-            <button class="mobile-nav-item mobile-nav-publish" onclick="showModal('publishModal')">
+            <a class="mobile-nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <span>Accueil</span>
+            </a>
+            <a class="mobile-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <span>Recherche</span>
+            </a>
+            <a class="mobile-nav-publish" onclick="openModal('publish')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-            <button class="mobile-nav-item" onclick="showMessages()">
+            </a>
+            <a class="mobile-nav-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span data-i18n="nav.messages">Messages</span>
-            </button>
-            <button class="mobile-nav-item" onclick="showModal('loginModal')">
+                <span>Messages</span>
+            </a>
+            <a class="mobile-nav-item" onclick="openModal('login')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                <span data-i18n="nav.account">Compte</span>
-            </button>
+                <span>Compte</span>
+            </a>
         </div>
     </nav>
-    
+
     <!-- Data Mode Toggle -->
     <div class="data-mode-toggle" id="dataModeToggle" onclick="toggleDataMode()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-        <span id="dataModeText">Mode Normal</span>
+        <span id="dataModeLabel">Mode Normal</span>
     </div>
-    
-    <!-- MODALS -->
-    
+
     <!-- Login Modal -->
-    <div class="modal" id="loginModal">
-        <div class="modal-content">
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
             <div class="modal-header">
-                <h2 data-i18n="login.title">Connexion</h2>
-                <button class="modal-close" onclick="hideModal('loginModal')">&times;</button>
+                <h3 class="modal-title">Connexion</h3>
+                <button class="modal-close" onclick="closeModal('login')">&times;</button>
             </div>
             <div class="modal-body">
+                <img src="assets/social.png" alt="Login" class="modal-illustration">
                 <div class="form-group">
-                    <label data-i18n="login.phone">Numéro de téléphone</label>
-                    <input type="tel" id="loginPhone" placeholder="+243 XXX XXX XXX">
+                    <label class="form-label">Numero de telephone</label>
+                    <input type="tel" class="form-input" id="loginPhone" placeholder="+243 ...">
                 </div>
-                <button class="btn btn-trust" style="width: 100%;" onclick="requestOTP()" data-i18n="login.sendOtp">Recevoir le code</button>
-                <div class="form-group" style="margin-top: 16px; display: none;" id="otpGroup">
-                    <label data-i18n="login.otp">Code de vérification</label>
-                    <input type="text" id="loginOtp" placeholder="XXXXXX" maxlength="6">
-                </div>
-                <button class="btn btn-accent" style="width: 100%; display: none;" id="verifyOtpBtn" onclick="verifyOTP()" data-i18n="login.verify">Vérifier</button>
+                <button class="btn btn-primary" style="width:100%" onclick="requestOTP()">Recevoir le code OTP</button>
             </div>
         </div>
     </div>
-    
+
     <!-- Publish Modal -->
-    <div class="modal" id="publishModal">
-        <div class="modal-content">
+    <div class="modal-overlay" id="publishModal">
+        <div class="modal">
             <div class="modal-header">
-                <h2 data-i18n="publish.title">Déposer une annonce</h2>
-                <button class="modal-close" onclick="hideModal('publishModal')">&times;</button>
+                <h3 class="modal-title">Deposer une annonce</h3>
+                <button class="modal-close" onclick="closeModal('publish')">&times;</button>
             </div>
             <div class="modal-body">
-                <div class="page-section" style="margin-bottom: 16px; background: var(--surface);">
-                    <h2 style="font-size: 14px;">Vérification Anti-Arnaque Express</h2>
-                    <p style="font-size: 13px; color: var(--text-muted);">Prenez une photo de votre produit avec ce code visible à l'écran</p>
-                    <div style="background: var(--bg); padding: 16px; border-radius: 8px; text-align: center; margin-top: 12px;">
-                        <div style="font-size: 32px; font-weight: 700; letter-spacing: 4px; font-family: monospace;" id="verificationCode">------</div>
-                        <div style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">Ce code expire dans 10 minutes</div>
-                    </div>
+                <div class="verification-code">
+                    <div class="verification-code-label">Code Anti-Arnaque (a afficher sur la photo)</div>
+                    <div class="verification-code-value" id="verificationCode">------</div>
                 </div>
                 <div class="form-group">
-                    <label data-i18n="publish.title.label">Titre de l'annonce</label>
-                    <input type="text" id="listingTitle" placeholder="Ex: iPhone 13 Pro Max 256GB">
-                </div>
-                <div class="form-group">
-                    <label data-i18n="publish.category">Catégorie</label>
-                    <select id="listingCategory">
-                        <option value="">Sélectionnez une catégorie</option>
-                        <option value="phones">Téléphones</option>
-                        <option value="electronics">Électronique</option>
-                        <option value="vehicles">Véhicules</option>
-                        <option value="realestate">Immobilier</option>
-                        <option value="fashion">Mode</option>
-                        <option value="services">Services</option>
-                    </select>
+                    <label class="form-label">Titre de l'annonce</label>
+                    <input type="text" class="form-input" id="publishTitle" placeholder="Ex: iPhone 13 Pro Max 256GB">
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label data-i18n="publish.price">Prix</label>
-                        <input type="number" id="listingPrice" placeholder="Ex: 450000">
-                    </div>
-                    <div class="form-group">
-                        <label data-i18n="publish.currency">Devise</label>
-                        <select id="listingCurrency">
-                            <option value="FC">Franc Congolais (FC)</option>
-                            <option value="USD">Dollar US (USD)</option>
-                            <option value="EUR">Euro (EUR)</option>
-                        </select>
-                    </div>
-                </div>
-                <div id="priceSuggestion" style="display: none; background: rgba(13, 148, 136, 0.1); border: 1px solid var(--trust); border-radius: 8px; padding: 12px; margin-bottom: 16px;">
-                    <div style="font-size: 12px; color: var(--trust); margin-bottom: 4px;">Prix Juste - Suggestion IA</div>
-                    <div style="font-size: 18px; font-weight: 600;" id="priceSuggestionText">400 000 - 500 000 FC</div>
-                    <div style="font-size: 11px; color: var(--text-muted);">Confiance: 85%</div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label data-i18n="publish.country">Pays</label>
-                        <select id="listingCountry">
-                            <option value="CD">RD Congo</option>
-                            <option value="CG">Congo-Brazzaville</option>
-                            <option value="CI">Côte d'Ivoire</option>
-                            <option value="SN">Sénégal</option>
-                            <option value="FR">France</option>
-                            <option value="BE">Belgique</option>
+                        <label class="form-label">Categorie</label>
+                        <select class="form-select" id="publishCategory">
+                            <option value="">Choisir...</option>
+                            <option value="phones">Telephones</option>
+                            <option value="vehicles">Vehicules</option>
+                            <option value="realestate">Immobilier</option>
+                            <option value="electronics">Electronique</option>
+                            <option value="fashion">Mode</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label data-i18n="publish.city">Ville</label>
-                        <select id="listingCity">
-                            <option value="kinshasa">Kinshasa</option>
-                            <option value="lubumbashi">Lubumbashi</option>
-                            <option value="goma">Goma</option>
-                            <option value="bukavu">Bukavu</option>
-                            <option value="matadi">Matadi</option>
-                        </select>
+                        <label class="form-label">Prix</label>
+                        <input type="text" class="form-input" id="publishPrice" placeholder="Ex: 500 000 FC">
+                        <div class="price-suggestion" id="priceSuggestion" style="display:none">
+                            <div class="price-suggestion-title">Prix suggere</div>
+                            <div class="price-suggestion-value" id="priceSuggestionValue">400 000 - 600 000 FC</div>
+                        </div>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label data-i18n="publish.quarter">Quartier</label>
-                    <select id="listingQuarter">
-                        <option value="gombe">Gombe</option>
-                        <option value="ngaliema">Ngaliema</option>
-                        <option value="lemba">Lemba</option>
-                        <option value="masina">Masina</option>
-                        <option value="kintambo">Kintambo</option>
+                    <label class="form-label">Description</label>
+                    <textarea class="form-textarea" id="publishDescription" placeholder="Decrivez votre produit..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Localisation</label>
+                    <select class="form-select" id="publishLocation">
+                        <option value="">Choisir...</option>
+                        <option value="kinshasa">Kinshasa</option>
+                        <option value="lubumbashi">Lubumbashi</option>
+                        <option value="goma">Goma</option>
+                        <option value="bukavu">Bukavu</option>
+                        <option value="brazzaville">Brazzaville</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label data-i18n="publish.description">Description</label>
-                    <textarea id="listingDescription" placeholder="Décrivez votre produit en détail..."></textarea>
+                    <label class="form-label">Numero WhatsApp</label>
+                    <input type="tel" class="form-input" id="publishWhatsapp" placeholder="+243 ...">
                 </div>
-                <div class="form-group">
-                    <label data-i18n="publish.photos">Photos</label>
-                    <input type="file" id="listingPhotos" multiple accept="image/*">
-                </div>
-                <div class="form-group">
-                    <label data-i18n="publish.availability">Disponibilité</label>
-                    <select id="listingAvailability">
-                        <option value="now">Disponible maintenant</option>
-                        <option value="later">Disponible plus tard</option>
-                    </select>
-                </div>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="acceptMomo" checked>
-                    <label for="acceptMomo" data-i18n="publish.momo">J'accepte Mobile Money</label>
-                </div>
-                <div class="checkbox-group" style="margin-top: 8px;">
-                    <input type="checkbox" id="acceptSecure">
-                    <label for="acceptSecure" data-i18n="publish.secure">J'accepte le paiement sécurisé</label>
-                </div>
-                <button class="btn btn-accent" style="width: 100%; margin-top: 16px;" onclick="publishListing()" data-i18n="publish.submit">Publier l'annonce</button>
+                <button class="btn btn-primary" style="width:100%" onclick="submitListing()">Publier l'annonce</button>
             </div>
         </div>
     </div>
-    
-    <!-- Request Modal -->
-    <div class="modal" id="requestModal">
-        <div class="modal-content">
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal" style="max-width:800px">
             <div class="modal-header">
-                <h2 data-i18n="request.title">Publier une demande</h2>
-                <button class="modal-close" onclick="hideModal('requestModal')">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="form-group">
-                    <label data-i18n="request.what">Que recherchez-vous ?</label>
-                    <input type="text" id="requestWhat" placeholder="Ex: Chargeur Samsung original">
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label data-i18n="request.maxPrice">Prix maximum</label>
-                        <input type="number" id="requestMaxPrice" placeholder="Ex: 15000">
-                    </div>
-                    <div class="form-group">
-                        <label data-i18n="request.currency">Devise</label>
-                        <select id="requestCurrency">
-                            <option value="FC">FC</option>
-                            <option value="USD">USD</option>
-                            <option value="EUR">EUR</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label data-i18n="request.location">Localisation</label>
-                    <input type="text" id="requestLocation" placeholder="Ex: Masina, Kinshasa">
-                </div>
-                <button class="btn btn-trust" style="width: 100%;" onclick="publishRequest()" data-i18n="request.submit">Publier la demande</button>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Agent Apply Modal -->
-    <div class="modal" id="agentApplyModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 data-i18n="agentApply.title">Postuler comme agent</h2>
-                <button class="modal-close" onclick="hideModal('agentApplyModal')">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="form-group">
-                    <label data-i18n="agentApply.name">Nom complet</label>
-                    <input type="text" id="agentName" placeholder="Votre nom complet" required>
-                </div>
-                <div class="form-group">
-                    <label data-i18n="agentApply.phone">Téléphone</label>
-                    <input type="tel" id="agentPhone" placeholder="+243 XXX XXX XXX" required>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label data-i18n="agentApply.country">Pays</label>
-                        <select id="agentCountry">
-                            <option value="CD">RD Congo</option>
-                            <option value="CG">Congo-Brazzaville</option>
-                            <option value="CI">Côte d'Ivoire</option>
-                            <option value="SN">Sénégal</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label data-i18n="agentApply.city">Ville</label>
-                        <input type="text" id="agentCity" placeholder="Ex: Kinshasa" required>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label data-i18n="agentApply.district">Quartier / Commune</label>
-                    <input type="text" id="agentDistrict" placeholder="Ex: Gombe">
-                </div>
-                <div class="form-group">
-                    <label data-i18n="agentApply.availability">Disponibilité</label>
-                    <select id="agentAvailability">
-                        <option value="flex">Flexible</option>
-                        <option value="day">Journée</option>
-                        <option value="evening">Soir</option>
-                        <option value="weekend">Weekend</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label data-i18n="agentApply.motivation">Motivation (optionnel)</label>
-                    <textarea id="agentMotivation" placeholder="Pourquoi voulez-vous devenir agent ?"></textarea>
-                </div>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="agentWhatsapp" checked>
-                    <label for="agentWhatsapp" data-i18n="agentApply.whatsapp">J'ai WhatsApp</label>
-                </div>
-                <button class="btn btn-accent" style="width: 100%; margin-top: 16px;" onclick="submitAgentApplication()" data-i18n="agentApply.submit">Postuler comme Agent</button>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Agent Request Modal -->
-    <div class="modal" id="agentRequestModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 data-i18n="agentRequest.title">Demander un agent</h2>
-                <button class="modal-close" onclick="hideModal('agentRequestModal')">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="form-group">
-                    <label data-i18n="agentRequest.type">Type de demande</label>
-                    <select id="requestType">
-                        <option value="verify_listing">Vérifier une annonce</option>
-                        <option value="handover_help">Aider à la remise</option>
-                        <option value="delivery">Livraison</option>
-                        <option value="assist_posting">Aider à publier</option>
-                    </select>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label data-i18n="agentRequest.city">Ville</label>
-                        <input type="text" id="requestCity" placeholder="Ex: Kinshasa" required>
-                    </div>
-                    <div class="form-group">
-                        <label data-i18n="agentRequest.district">Quartier</label>
-                        <input type="text" id="requestDistrict" placeholder="Ex: Gombe">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label data-i18n="agentRequest.when">Quand</label>
-                    <select id="requestWhen">
-                        <option value="any">N'importe quand</option>
-                        <option value="today">Aujourd'hui</option>
-                        <option value="tomorrow">Demain</option>
-                        <option value="this_week">Cette semaine</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label data-i18n="agentRequest.details">Détails (optionnel)</label>
-                    <textarea id="requestDetails" placeholder="Décrivez votre demande..."></textarea>
-                </div>
-                <button class="btn btn-trust" style="width: 100%;" onclick="submitAgentRequest()" data-i18n="agentRequest.submit">Envoyer la demande</button>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Listing Detail Modal -->
-    <div class="modal" id="listingDetailModal">
-        <div class="modal-content" style="max-width: 600px;">
-            <div class="modal-header">
-                <h2 id="detailTitle">Détail de l'annonce</h2>
-                <button class="modal-close" onclick="hideModal('listingDetailModal')">&times;</button>
+                <h3 class="modal-title" id="detailTitle">Titre de l'annonce</h3>
+                <button class="modal-close" onclick="closeModal('detail')">&times;</button>
             </div>
             <div class="modal-body" id="detailBody">
-                <!-- Content loaded dynamically -->
-            </div>
-        </div>
-    </div>
-    
-    <!-- Chat Modal -->
-    <div class="modal" id="chatModal">
-        <div class="modal-content" style="max-width: 400px; height: 80vh; display: flex; flex-direction: column;">
-            <div class="modal-header" style="background: var(--trust);">
-                <div>
-                    <h2 id="chatSellerName" style="font-size: 16px;">Vendeur</h2>
-                    <div style="font-size: 12px; opacity: 0.8;" id="chatTrustScore">Trust Score: 95/100</div>
-                </div>
-                <div style="display: flex; gap: 8px;">
-                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;" onclick="showModal('agentRequestModal')">Agent</button>
-                    <button class="modal-close" onclick="hideModal('chatModal')">&times;</button>
-                </div>
-            </div>
-            <div class="modal-body" style="flex: 1; overflow-y: auto; padding: 16px;" id="chatMessages">
-                <div style="text-align: center; color: var(--text-muted); font-size: 13px; margin-bottom: 16px;">
-                    Début de la conversation
-                </div>
-            </div>
-            <div style="padding: 12px; border-top: 1px solid var(--border);">
-                <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
-                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;" onclick="insertQuickReply('Bonjour!')">Bonjour!</button>
-                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;" onclick="insertQuickReply('Toujours disponible?')">Disponible?</button>
-                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;" onclick="insertQuickReply('Prix final?')">Prix final?</button>
-                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;" onclick="insertQuickReply('Merci!')">Merci!</button>
-                </div>
-                <div style="display: flex; gap: 8px;">
-                    <input type="text" id="chatInput" placeholder="Votre message..." style="flex: 1; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text);">
-                    <button class="btn btn-trust" onclick="sendMessage()">Envoyer</button>
-                </div>
-                <button class="btn btn-outline" style="width: 100%; margin-top: 8px;" onclick="requestDelivery()">Demander livraison</button>
+                <!-- Detail content will be rendered here -->
             </div>
         </div>
     </div>
 
     <script>
-        
-        // ==================== i18n SYSTEM ====================
-        const translations = {
-            fr: {
-                "app.name": "Sozando",
-                "nav.trust": "Trust Score",
-                "nav.agents": "Agents terrain",
-                "nav.dataLite": "Mode Faible Data",
-                "nav.login": "Connexion",
-                "nav.post": "Déposer",
-                "nav.back": "Retour",
-                "nav.home": "Accueil",
-                "nav.favorites": "Favoris",
-                "nav.messages": "Messages",
-                "nav.account": "Compte",
-                "search.placeholder": "Que recherchez-vous ?",
-                "search.cta": "Rechercher",
-                "cat.all": "Toutes catégories",
-                "cat.vehicles": "Véhicules",
-                "cat.realestate": "Immobilier",
-                "cat.phones": "Téléphones",
-                "cat.electronics": "Électronique",
-                "cat.fashion": "Mode",
-                "cat.services": "Services",
-                "hero.title": "Le réseau de confiance pour le commerce africain",
-                "hero.subtitle": "Marketplace, agents terrain, paiements sécurisés et commerce en faible connexion. Achetez et vendez en toute confiance.",
-                "card.trust.title": "Trust Score",
-                "card.trust.desc": "Un score de confiance basé sur l'historique et les vérifications.",
-                "card.agent.title": "Agent proche",
-                "card.agent.desc": "Demandez un agent pour vérifier, livrer ou sécuriser une remise.",
-                "card.diaspora.title": "Afrique / Diaspora",
-                "card.diaspora.desc": "Achetez depuis l'étranger, livraison et validation locales.",
-                "card.dataLite.title": "Mode Faible Data",
-                "card.dataLite.desc": "Économisez votre forfait : images légères, chargement rapide.",
-                "section.trust": "Confiance",
-                "section.requests": "Demandes publiques",
-                "section.listings": "Annonces récentes",
-                "requests.publish": "Publier une demande",
-                "requests.respond": "Répondre",
-                "footer.platform": "Plateforme",
-                "footer.legal": "Mentions légales",
-                "footer.privacy": "Politique de confidentialité",
-                "footer.terms": "Conditions d'utilisation",
-                "footer.help": "Aide",
-                "footer.how": "Comment ça marche",
-                "footer.fraud": "Protection contre la fraude",
-                "footer.agent": "Devenir agent",
-                "footer.contact": "Contact",
-                "lang.changed": "Langue : Français",
-                "offline.banner": "Mode hors ligne - Les données seront synchronisées au retour du réseau",
-                "dataMode.normal": "Mode Normal",
-                "dataMode.eco": "Mode Éco",
-                "trust.title": "Trust Score — La confiance avant tout",
-                "trust.subtitle": "Le Trust Score est un indicateur simple pour savoir à qui vous avez affaire sur Sozando.",
-                "trust.how.title": "Comment ça fonctionne",
-                "trust.how.sale": "Vente confirmée → le score augmente",
-                "trust.how.agent": "Vérification par un agent → le score augmente",
-                "trust.how.report": "Signalement valide → le score baisse",
-                "trust.how.delivery": "Livraison réussie → le score augmente",
-                "trust.meaning.title": "Ce que ça signifie",
-                "trust.meaning.high": "Très fiable",
-                "trust.meaning.medium": "Fiable",
-                "trust.meaning.low": "Prudence recommandée",
-                "trust.tip.title": "Conseil",
-                "trust.tip.text": "Pour les achats importants, utilisez un agent terrain ou le paiement sécurisé.",
-                "agents.title": "Agents terrain — L'aide humaine près de chez vous",
-                "agents.subtitle": "Les agents Sozando sont des personnes locales qui aident à sécuriser les échanges.",
-                "agents.what.title": "Ce qu'un agent peut faire",
-                "agents.what.verify": "Vérifier un produit ou une annonce",
-                "agents.what.handover": "Aider à la remise en main propre",
-                "agents.what.delivery": "Organiser une livraison locale",
-                "agents.what.assist": "Aider les vendeurs à publier une annonce",
-                "agents.need.title": "Besoin d'un agent ?",
-                "agents.need.text": "Cliquez sur \"Agent proche\" dans une annonce ou un chat.",
-                "agents.need.btn": "Demander un agent",
-                "agents.become.title": "Devenir agent",
-                "agents.become.text": "Aidez votre quartier et gagnez des commissions.",
-                "agents.become.btn": "Postuler comme agent",
-                "dataLite.title": "Mode Faible Data — Économisez votre connexion",
-                "dataLite.subtitle": "Ce mode est conçu pour les zones avec une connexion lente ou coûteuse.",
-                "dataLite.what.title": "Ce qui change",
-                "dataLite.what.images": "Images légères (HD sur demande)",
-                "dataLite.what.fast": "Chargement plus rapide",
-                "dataLite.what.less": "Moins de données utilisées",
-                "dataLite.activate.title": "Activer le mode",
-                "dataLite.activate.text": "Cliquez sur le bouton ci-dessous ou utilisez le toggle en bas à droite de l'écran.",
-                "dataLite.activate.btn": "Activer Mode Éco",
-                "dataLite.tip.title": "Astuce",
-                "dataLite.tip.text": "Idéal pour les forfaits limités ou les zones à faible réseau."
-            },
-            ln: {
-                "app.name": "Sozando",
-                "nav.trust": "Score ya confiance",
-                "nav.agents": "Ba agent ya terrain",
-                "nav.dataLite": "Mode ya data moke",
-                "nav.login": "Kokota",
-                "nav.post": "Kotya annonce",
-                "nav.back": "Kozonga",
-                "nav.home": "Ndako",
-                "nav.favorites": "Biloko ya motema",
-                "nav.messages": "Bamesaje",
-                "nav.account": "Compte",
-                "search.placeholder": "Ozali koluka nini ?",
-                "search.cta": "Koluka",
-                "cat.all": "Bikategori nyonso",
-                "cat.vehicles": "Mituka",
-                "cat.realestate": "Bandako / Immo",
-                "cat.phones": "Batelefone",
-                "cat.electronics": "Elektroniki",
-                "cat.fashion": "Mode",
-                "cat.services": "Misala",
-                "hero.title": "Réseau ya confiance mpo na commerce ya Afrika",
-                "hero.subtitle": "Marketplace, ba agent ya terrain, kofuta na sécurité, mpe kosala commerce ata connexion ezali moke.",
-                "card.trust.title": "Score ya confiance",
-                "card.trust.desc": "Score oyo etali lisolo ya compte mpe ba vérifications.",
-                "card.agent.title": "Agent pene",
-                "card.agent.desc": "Benga agent mpo na kotala biloko, kotinda, to kobatela remise.",
-                "card.diaspora.title": "Afrika / Diaspora",
-                "card.diaspora.desc": "Somba na mboka mosusu, livraison mpe validation na place.",
-                "card.dataLite.title": "Mode ya data moke",
-                "card.dataLite.desc": "Bomba forfait : ba photo ya pete, chargement noki.",
-                "section.trust": "Confiance",
-                "section.requests": "Bademande ya public",
-                "section.listings": "Ba annonce ya sika",
-                "requests.publish": "Kotya demande",
-                "requests.respond": "Kopesa eyano",
-                "footer.platform": "Plateforme",
-                "footer.legal": "Mentions légales",
-                "footer.privacy": "Politique ya confidentialité",
-                "footer.terms": "Conditions ya bosaleli",
-                "footer.help": "Lisungi",
-                "footer.how": "Ndenge nini esalaka",
-                "footer.fraud": "Kobunda fraude",
-                "footer.agent": "Kokoma agent",
-                "footer.contact": "Contact",
-                "lang.changed": "Lokota : Lingala",
-                "offline.banner": "Mode ya hors ligne - Ba données ekosync tango réseau ekozonga",
-                "dataMode.normal": "Mode Normal",
-                "dataMode.eco": "Mode Éco",
-                "trust.title": "Score ya confiance — Confiance liboso",
-                "trust.subtitle": "Score ya confiance ezali elembo ya pete mpo na koyeba moto oyo ozali kosala na ye na Sozando.",
-                "trust.how.title": "Ndenge nini esalaka",
-                "trust.how.sale": "Koteka econfirmé → score ekobakisama",
-                "trust.how.agent": "Vérification na agent → score ekobakisama",
-                "trust.how.report": "Signalement ya solo → score ekokita",
-                "trust.how.delivery": "Livraison elongi → score ekobakisama",
-                "trust.meaning.title": "Elimboli nini",
-                "trust.meaning.high": "Motema mpenza",
-                "trust.meaning.medium": "Motema",
-                "trust.meaning.low": "Kebá",
-                "trust.tip.title": "Toli",
-                "trust.tip.text": "Mpo na basombi ya minene, salelá agent terrain to kofuta na sécurité.",
-                "agents.title": "Ba agent ya terrain — Lisungi ya bato pene na yo",
-                "agents.subtitle": "Ba agent Sozando bazali bato ya place oyo basungaka mpo na kobatela ba échanges.",
-                "agents.what.title": "Agent akoki kosala nini",
-                "agents.what.verify": "Kotala eloko to annonce",
-                "agents.what.handover": "Kosunga na remise na maboko",
-                "agents.what.delivery": "Kobongisa livraison ya place",
-                "agents.what.assist": "Kosunga ba vendeurs kotya annonce",
-                "agents.need.title": "Ozali na mposa ya agent?",
-                "agents.need.text": "Finá \"Agent pene\" na annonce to chat.",
-                "agents.need.btn": "Kosɛnga agent",
-                "agents.become.title": "Kokoma agent",
-                "agents.become.text": "Sungá quartier na yo mpe zwa ba commissions.",
-                "agents.become.btn": "Kotya candidature",
-                "dataLite.title": "Mode ya data moke — Bomba connexion na yo",
-                "dataLite.subtitle": "Mode oyo esalemá mpo na ba zones oyo connexion ezali moke to ntalo mingi.",
-                "dataLite.what.title": "Nini ekobongwana",
-                "dataLite.what.images": "Ba images ya pete (HD soki olingi)",
-                "dataLite.what.fast": "Chargement noki",
-                "dataLite.what.less": "Data moke ekosalelama",
-                "dataLite.activate.title": "Kobanda mode",
-                "dataLite.activate.text": "Finá bouton awa to salelá toggle na nse na droite.",
-                "dataLite.activate.btn": "Kobanda Mode Éco",
-                "dataLite.tip.title": "Toli",
-                "dataLite.tip.text": "Malamu mpo na ba forfaits ya moke to ba zones ya réseau moke."
-            },
-            en: {
-                "app.name": "Sozando",
-                "nav.trust": "Trust Score",
-                "nav.agents": "Field agents",
-                "nav.dataLite": "Low-data mode",
-                "nav.login": "Sign in",
-                "nav.post": "Post",
-                "nav.back": "Back",
-                "nav.home": "Home",
-                "nav.favorites": "Favorites",
-                "nav.messages": "Messages",
-                "nav.account": "Account",
-                "search.placeholder": "What are you looking for?",
-                "search.cta": "Search",
-                "cat.all": "All categories",
-                "cat.vehicles": "Vehicles",
-                "cat.realestate": "Real estate",
-                "cat.phones": "Phones",
-                "cat.electronics": "Electronics",
-                "cat.fashion": "Fashion",
-                "cat.services": "Services",
-                "hero.title": "The trust network for African commerce",
-                "hero.subtitle": "Marketplace, field agents, secure payments and commerce with low connectivity. Buy and sell with confidence.",
-                "card.trust.title": "Trust Score",
-                "card.trust.desc": "A trust score based on history and verifications.",
-                "card.agent.title": "Nearby agent",
-                "card.agent.desc": "Request an agent to verify, deliver or secure a handover.",
-                "card.diaspora.title": "Africa / Diaspora",
-                "card.diaspora.desc": "Buy from abroad, local delivery and validation.",
-                "card.dataLite.title": "Low-data mode",
-                "card.dataLite.desc": "Save data: lightweight images and fast loading.",
-                "section.trust": "Trust",
-                "section.requests": "Public requests",
-                "section.listings": "Latest listings",
-                "requests.publish": "Post a request",
-                "requests.respond": "Reply",
-                "footer.platform": "Platform",
-                "footer.legal": "Legal notice",
-                "footer.privacy": "Privacy policy",
-                "footer.terms": "Terms of use",
-                "footer.help": "Help",
-                "footer.how": "How it works",
-                "footer.fraud": "Fraud protection",
-                "footer.agent": "Become an agent",
-                "footer.contact": "Contact",
-                "lang.changed": "Language: English",
-                "offline.banner": "Offline mode - Data will sync when network returns",
-                "dataMode.normal": "Normal Mode",
-                "dataMode.eco": "Eco Mode",
-                "trust.title": "Trust Score — Trust comes first",
-                "trust.subtitle": "The Trust Score is a simple indicator to know who you're dealing with on Sozando.",
-                "trust.how.title": "How it works",
-                "trust.how.sale": "Confirmed sale → score increases",
-                "trust.how.agent": "Agent verification → score increases",
-                "trust.how.report": "Valid report → score decreases",
-                "trust.how.delivery": "Successful delivery → score increases",
-                "trust.meaning.title": "What it means",
-                "trust.meaning.high": "Very reliable",
-                "trust.meaning.medium": "Reliable",
-                "trust.meaning.low": "Caution recommended",
-                "trust.tip.title": "Tip",
-                "trust.tip.text": "For important purchases, use a field agent or secure payment.",
-                "agents.title": "Field agents — Human help near you",
-                "agents.subtitle": "Sozando agents are local people who help secure exchanges.",
-                "agents.what.title": "What an agent can do",
-                "agents.what.verify": "Verify a product or listing",
-                "agents.what.handover": "Help with in-person handover",
-                "agents.what.delivery": "Organize local delivery",
-                "agents.what.assist": "Help sellers post a listing",
-                "agents.need.title": "Need an agent?",
-                "agents.need.text": "Click \"Nearby agent\" in a listing or chat.",
-                "agents.need.btn": "Request an agent",
-                "agents.become.title": "Become an agent",
-                "agents.become.text": "Help your neighborhood and earn commissions.",
-                "agents.become.btn": "Apply as agent",
-                "dataLite.title": "Low-data mode — Save your connection",
-                "dataLite.subtitle": "This mode is designed for areas with slow or expensive connections.",
-                "dataLite.what.title": "What changes",
-                "dataLite.what.images": "Lightweight images (HD on demand)",
-                "dataLite.what.fast": "Faster loading",
-                "dataLite.what.less": "Less data used",
-                "dataLite.activate.title": "Activate the mode",
-                "dataLite.activate.text": "Click the button below or use the toggle at the bottom right.",
-                "dataLite.activate.btn": "Activate Eco Mode",
-                "dataLite.tip.title": "Tip",
-                "dataLite.tip.text": "Ideal for limited data plans or low-network areas."
-            },
-            sw: {},
-            kg: {}
-        };
-        
+        const SUPABASE_URL = 'https://zlmcajsqlxrhyazimmcv.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsbWNhanNxbHhyaHlhemltbWN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk5Nzc5NjEsImV4cCI6MjA4NTU1Mzk2MX0.mMajZiKArMAY8KDw_prnU5fMWuytiT3LaPAnUnLBllw';
+        let supabaseClient = null;
+        try {
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        } catch(e) {
+            console.warn('Supabase init error:', e.message);
+        }
+
+        var listings = [
+            { id: 1, title: 'iPhone 13 Pro Max 256GB', price: '850 000 FC', category: 'phones', location: 'Gombe, Kinshasa', quartier: 'Connu a: Gombe, Kintambo', trustScore: 95, isAgent: true, isAvailable: true, whatsapp: '+243812345678', image: 'https://images.unsplash.com/photo-1632661674596-df8be59a8f34?w=400' },
+            { id: 2, title: 'Toyota RAV4 2019', price: '28 500 USD', category: 'vehicles', location: 'Lubumbashi', quartier: 'Connu a: Lubumbashi Centre', trustScore: 92, isAgent: true, isAvailable: true, whatsapp: '+243998765432', image: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=400' },
+            { id: 3, title: 'Appartement 3 chambres', price: '750 USD/mois', category: 'realestate', location: 'Ngaliema, Kinshasa', quartier: 'Connu a: Ngaliema, Binza', trustScore: 88, isAgent: false, isAvailable: false, whatsapp: '+243821111111', image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400' },
+            { id: 4, title: 'MacBook Pro M2 14"', price: '2 200 USD', category: 'electronics', location: 'Goma', quartier: 'Connu a: Goma Centre', trustScore: 90, isAgent: true, isAvailable: true, whatsapp: '+243897654321', image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400' },
+            { id: 5, title: 'Samsung Galaxy S23 Ultra', price: '650 000 FC', category: 'phones', location: 'Masina, Kinshasa', quartier: 'Connu a: Masina, Ndjili', trustScore: 85, isAgent: false, isAvailable: true, whatsapp: '+243975555555', image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400' },
+            { id: 6, title: 'Moto TVS Star 125cc', price: '1 200 USD', category: 'vehicles', location: 'Bukavu', quartier: 'Connu a: Bukavu Centre', trustScore: 78, isAgent: false, isAvailable: true, whatsapp: '+243993333333', image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400' }
+        ];
+
         let currentLang = localStorage.getItem('sozando_lang') || 'fr';
-        
-        function t(key) {
-            return translations[currentLang]?.[key] || translations['fr']?.[key] || key;
-        }
-        
-        function changeLang(lang) {
-            currentLang = lang;
-            localStorage.setItem('sozando_lang', lang);
-            applyTranslations();
-            showToast(t('lang.changed'));
-        }
-        
-        function applyTranslations() {
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                el.textContent = t(key);
-            });
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                el.placeholder = t(key);
-            });
-            document.getElementById('langSelect').value = currentLang;
-        }
-        
-        // ==================== TOAST ====================
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
-        }
-        
-        // ==================== PAGE NAVIGATION ====================
-        let currentPage = 'home';
-        
-        function showPage(page) {
-            // Hide all pages
-            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
-            
-            // Show target page
-            const pageId = 'page' + page.charAt(0).toUpperCase() + page.slice(1);
-            const pageEl = document.getElementById(pageId);
-            if (pageEl) {
-                pageEl.classList.add('active');
-            } else {
-                // Fallback: show "coming soon" modal
-                showToast('Page bientôt disponible');
-                document.getElementById('pageHome').classList.add('active');
+        let dataMode = localStorage.getItem('sozando_datamode') || 'normal';
+
+        const translations = {
+            fr: { 'hero.badge': 'Marketplace de confiance', 'hero.title1': 'Tosomba, Toteka', 'hero.title2': 'na Confiance', 'search.placeholder': 'Luka eloko na soZando...', 'search.button': 'Rechercher', 'cat.all': 'Nyonso', 'features.title': 'Pourquoi soZando?', 'listings.title': 'Annonces recentes', 'listings.viewall': 'Voir tout' },
+            ln: { 'hero.badge': 'Zando ya motema', 'hero.title1': 'Tosomba, Toteka', 'hero.title2': 'na Motema', 'search.placeholder': 'Luka eloko na soZando...', 'search.button': 'Luka', 'cat.all': 'Nyonso', 'features.title': 'Mpo na nini soZando?', 'listings.title': 'Biloko ya sika', 'listings.viewall': 'Tala nyonso' },
+            en: { 'hero.badge': 'Trusted Marketplace', 'hero.title1': 'Buy, Sell', 'hero.title2': 'with Trust', 'search.placeholder': 'Search on soZando...', 'search.button': 'Search', 'cat.all': 'All', 'features.title': 'Why soZando?', 'listings.title': 'Recent listings', 'listings.viewall': 'View all' }
+        };
+
+        function renderListings(filter = 'all') {
+            const grid = document.getElementById('listingsGrid');
+            const filtered = filter === 'all' ? listings : listings.filter(l => l.category === filter);
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><img src="assets/Empty.png" class="empty-state-illustration"><h3 class="empty-state-title">Aucune annonce</h3></div>';
                 return;
             }
-            
-            currentPage = page;
-            
-            // Update nav active states
-            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
-            const navLink = document.getElementById('nav' + page.charAt(0).toUpperCase() + page.slice(1));
-            if (navLink) navLink.classList.add('active');
-            
-            // Scroll to top
-            window.scrollTo(0, 0);
-        }
-        
-        // ==================== MODALS ====================
-        function showModal(modalId) {
-            document.getElementById(modalId).classList.add('show');
-            if (modalId === 'publishModal') {
-                generateVerificationCode();
-            }
-        }
-        
-        function hideModal(modalId) {
-            document.getElementById(modalId).classList.remove('show');
-        }
-        
-        // Close modal on outside click
-        document.querySelectorAll('.modal').forEach(modal => {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    modal.classList.remove('show');
-                }
-            });
-        });
-        
-        // ==================== VERIFICATION CODE ====================
-        function generateVerificationCode() {
-            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-            let code = '';
-            for (let i = 0; i < 6; i++) {
-                code += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            document.getElementById('verificationCode').textContent = code;
-        }
-        
-        // ==================== PRICE SUGGESTION ====================
-        document.getElementById('listingCategory')?.addEventListener('change', function() {
-            const category = this.value;
-            if (category) {
-                document.getElementById('priceSuggestion').style.display = 'block';
-                // Simulate price suggestion based on category
-                const suggestions = {
-                    phones: '300 000 - 600 000 FC',
-                    electronics: '100 000 - 500 000 FC',
-                    vehicles: '5 000 - 50 000 USD',
-                    realestate: '200 - 2 000 USD/mois',
-                    fashion: '10 000 - 100 000 FC',
-                    services: '5 000 - 50 000 FC'
-                };
-                document.getElementById('priceSuggestionText').textContent = suggestions[category] || '---';
-            } else {
-                document.getElementById('priceSuggestion').style.display = 'none';
-            }
-        });
-        
-        // ==================== DATA MODE ====================
-        let dataMode = localStorage.getItem('sozando_dataMode') || 'normal';
-        
-        function toggleDataMode() {
-            dataMode = dataMode === 'normal' ? 'eco' : 'normal';
-            localStorage.setItem('sozando_dataMode', dataMode);
-            updateDataModeUI();
-            showToast(dataMode === 'eco' ? t('dataMode.eco') + ' activé' : t('dataMode.normal') + ' activé');
-        }
-        
-        function updateDataModeUI() {
-            const toggle = document.getElementById('dataModeToggle');
-            const text = document.getElementById('dataModeText');
-            const btn = document.getElementById('dataLiteToggleBtn');
-            
-            if (dataMode === 'eco') {
-                toggle.classList.add('eco');
-                text.textContent = t('dataMode.eco');
-                if (btn) btn.textContent = 'Désactiver Mode Éco';
-                // Apply eco mode to images
-                document.querySelectorAll('.listing-img img').forEach(img => {
-                    img.style.filter = 'grayscale(50%)';
-                });
-            } else {
-                toggle.classList.remove('eco');
-                text.textContent = t('dataMode.normal');
-                if (btn) btn.textContent = 'Activer Mode Éco';
-                document.querySelectorAll('.listing-img img').forEach(img => {
-                    img.style.filter = 'none';
-                });
-            }
-        }
-        
-        // ==================== OFFLINE MODE ====================
-        function updateOfflineStatus() {
-            const banner = document.getElementById('offlineBanner');
-            if (!navigator.onLine) {
-                banner.classList.add('show');
-            } else {
-                banner.classList.remove('show');
-            }
-        }
-        
-        window.addEventListener('online', updateOfflineStatus);
-        window.addEventListener('offline', updateOfflineStatus);
-        
-        // ==================== LISTINGS ====================
-        const sampleListings = [
-            {
-                id: 1,
-                title: 'iPhone 13 Pro Max 256GB',
-                price: '450 000 FC',
-                trustScore: 95,
-                hasAgent: true,
-                available: true,
-                location: 'Kinshasa, Gombe',
-                knownAt: 'Gombe, Kintambo',
-                tags: ['good', 'momo'],
-                whatsapp: '+243812345678',
-                image: 'https://images.unsplash.com/photo-1632661674596-df8be59a8f5b?w=400'
-            },
-            {
-                id: 2,
-                title: 'Toyota RAV4 2020 - Excellent état',
-                price: '28 000 USD',
-                trustScore: 92,
-                hasAgent: true,
-                available: true,
-                location: 'Kinshasa, Lemba',
-                knownAt: 'Lemba, Limete',
-                tags: ['good', 'secure'],
-                whatsapp: '+243998765432',
-                image: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=400'
-            },
-            {
-                id: 3,
-                title: 'Appartement 3 chambres - Ngaliema',
-                price: '800 USD/mois',
-                trustScore: 88,
-                hasAgent: false,
-                available: false,
-                location: 'Kinshasa, Ngaliema',
-                knownAt: 'Ngaliema',
-                tags: ['above'],
-                whatsapp: '+243821111111',
-                image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400'
-            },
-            {
-                id: 4,
-                title: 'MacBook Pro M2 2023 - Neuf',
-                price: '1 200 USD',
-                trustScore: 97,
-                hasAgent: true,
-                available: true,
-                location: 'Kinshasa, Gombe',
-                knownAt: 'Gombe, Kintambo, Ngaliema',
-                tags: ['good', 'secure'],
-                whatsapp: '+243897654321',
-                image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400'
-            },
-            {
-                id: 5,
-                title: 'Samsung Galaxy S23 Ultra',
-                price: '380 000 FC',
-                trustScore: 91,
-                hasAgent: true,
-                available: true,
-                location: 'Lubumbashi, Katuba',
-                knownAt: 'Katuba, Kampemba',
-                tags: ['good', 'momo'],
-                whatsapp: '+243975555555',
-                image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400'
-            },
-            {
-                id: 6,
-                title: 'Moto TVS Star - Bon état',
-                price: '650 USD',
-                trustScore: 85,
-                hasAgent: false,
-                available: true,
-                location: 'Goma',
-                knownAt: 'Goma Centre',
-                tags: ['momo'],
-                whatsapp: '+243993333333',
-                image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=400'
-            }
-        ];
-        
-        function renderListings() {
-            const grid = document.getElementById('listingsGrid');
-            grid.innerHTML = sampleListings.map(listing => `
-                <div class="listing-card" onclick="showListingDetail(${listing.id})">
-                    <div class="listing-img">
-                        <img src="${listing.image}" alt="${listing.title}" loading="lazy">
+            grid.innerHTML = filtered.map(l => `
+                <div class="listing-card" onclick="showDetail(${l.id})">
+                    <div class="listing-image">
+                        <img src="${l.image}" alt="${l.title}" loading="lazy">
                         <div class="listing-badges">
-                            <span class="badge badge-trust">${listing.trustScore}/100</span>
-                            ${listing.hasAgent ? '<span class="badge badge-agent">Agent</span>' : ''}
+                            <span class="badge badge-trust">${l.trustScore}/100</span>
+                            ${l.isAgent ? '<span class="badge badge-agent">Agent</span>' : ''}
                         </div>
-                        <span class="badge-available" style="background: ${listing.available ? 'var(--success)' : 'var(--warning)'}">
-                            ${listing.available ? 'Disponible' : 'Plus tard'}
-                        </span>
+                        <span class="listing-status ${l.isAvailable ? 'status-available' : 'status-later'}">${l.isAvailable ? 'Disponible' : 'Plus tard'}</span>
                     </div>
                     <div class="listing-content">
-                        <h3 class="listing-title">${listing.title}</h3>
-                        <div class="listing-trust">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            ${listing.trustScore}/100 Trust Score
-                            ${listing.hasAgent ? '<span style="color: var(--success); margin-left: 8px;">Agent proche disponible</span>' : ''}
-                        </div>
+                        <h3 class="listing-title">${l.title}</h3>
+                        <div class="listing-trust"><span class="trust-score">${l.trustScore}/100</span><div class="trust-bar"><div class="trust-bar-fill" style="width:${l.trustScore}%"></div></div></div>
+                        <div class="listing-price">${l.price}</div>
+                        <div class="listing-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${l.location}</div>
+                        <div class="listing-quartier">${l.quartier}</div>
                         <div class="listing-actions">
-                            <button class="btn btn-trust" onclick="event.stopPropagation(); openChat(${listing.id})">Discuter</button>
-                            ${listing.whatsapp ? `<button class="btn" style="background: #25D366; color: white;" onclick="event.stopPropagation(); openWhatsApp('${listing.whatsapp}', '${listing.title}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</button>` : ''}
-                            <button class="btn btn-outline" onclick="event.stopPropagation(); showModal('agentRequestModal')">Agent</button>
+                            <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation()">Discuter</button>
+                            <button class="btn btn-whatsapp btn-sm" onclick="event.stopPropagation();openWhatsApp('${l.whatsapp}','${l.title}')">WhatsApp</button>
                         </div>
-                        <div class="listing-price">${listing.price}</div>
-                        <div class="listing-tags">
-                            ${listing.tags.includes('good') ? '<span class="tag tag-good">Bon prix</span>' : ''}
-                            ${listing.tags.includes('above') ? '<span class="tag" style="background: rgba(249, 115, 22, 0.2); color: var(--warning);">Au-dessus du marché</span>' : ''}
-                            ${listing.tags.includes('momo') ? '<span class="tag tag-momo">Mobile Money</span>' : ''}
-                            ${listing.tags.includes('secure') ? '<span class="tag tag-secure">Paiement sécurisé</span>' : ''}
-                        </div>
-                        <div class="listing-location">${listing.location}</div>
-                        <div class="listing-known">Connu à: ${listing.knownAt}</div>
                     </div>
                 </div>
             `).join('');
         }
-        
-        function showListingDetail(id) {
-            const listing = sampleListings.find(l => l.id === id);
-            if (!listing) return;
-            
-            document.getElementById('detailTitle').textContent = listing.title;
-            document.getElementById('detailBody').innerHTML = `
-                <img src="${listing.image}" alt="${listing.title}" style="width: 100%; border-radius: 8px; margin-bottom: 16px;">
-                <div style="display: flex; gap: 8px; margin-bottom: 16px;">
-                    <span class="badge badge-trust" style="font-size: 14px; padding: 8px 12px;">${listing.trustScore}/100 Trust Score</span>
-                    ${listing.hasAgent ? '<span class="badge badge-agent" style="font-size: 14px; padding: 8px 12px;">Agent vérifié</span>' : ''}
-                </div>
-                <div style="font-size: 24px; font-weight: 700; color: var(--accent); margin-bottom: 16px;">${listing.price}</div>
-                <div style="margin-bottom: 16px;">
-                    <div style="font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">Localisation</div>
-                    <div>${listing.location}</div>
-                </div>
-                <div style="margin-bottom: 16px;">
-                    <div style="font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">Connu à</div>
-                    <div>${listing.knownAt}</div>
-                </div>
-                ${listing.tags.includes('secure') ? `
-                <div style="background: rgba(13, 148, 136, 0.1); border: 1px solid var(--trust); border-radius: 8px; padding: 12px; margin-bottom: 16px;">
-                    <div style="font-weight: 600; margin-bottom: 4px;">Paiement sécurisé disponible</div>
-                    <div style="font-size: 13px; color: var(--text-muted);">L'argent est bloqué jusqu'à confirmation de réception.</div>
-                </div>
-                ` : ''}
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <button class="btn btn-trust" style="flex: 1; min-width: 120px;" onclick="hideModal('listingDetailModal'); openChat(${listing.id})">Discuter</button>
-                    ${listing.whatsapp ? `<button class="btn" style="flex: 1; min-width: 120px; background: #25D366; color: white;" onclick="openWhatsApp('${listing.whatsapp}', '${listing.title}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</button>` : ''}
-                    <button class="btn btn-outline" style="flex: 1; min-width: 120px;" onclick="hideModal('listingDetailModal'); showModal('agentRequestModal')">Demander un Agent</button>
-                </div>
-                <div style="margin-top: 16px; text-align: center;">
-                    <a style="color: var(--text-muted); font-size: 13px; cursor: pointer;" onclick="reportListing(${listing.id})">Signaler cette annonce</a>
-                </div>
-            `;
-            showModal('listingDetailModal');
+
+        function showDetail(id) {
+            const l = listings.find(x => x.id === id);
+            if (!l) return;
+            document.getElementById('detailTitle').textContent = l.title;
+            document.getElementById('detailBody').innerHTML = '<img src="'+l.image+'" style="width:100%;height:300px;object-fit:cover;border-radius:12px;margin-bottom:20px"><div style="display:flex;gap:12px;margin-bottom:20px"><span class="badge badge-trust" style="font-size:14px;padding:8px 16px">'+l.trustScore+'/100</span>'+(l.isAgent?'<span class="badge badge-agent" style="font-size:14px;padding:8px 16px">Agent verifie</span>':'')+'</div><div style="font-size:28px;font-weight:800;color:var(--accent-orange);margin-bottom:16px">'+l.price+'</div><div style="color:var(--text-secondary);margin-bottom:8px">'+l.location+'</div><div style="font-size:13px;color:var(--text-muted);margin-bottom:24px">'+l.quartier+'</div><div style="display:flex;gap:12px"><button class="btn btn-primary">Discuter</button><button class="btn btn-whatsapp" onclick="openWhatsApp(\''+l.whatsapp+'\',\''+l.title+'\')">WhatsApp</button><button class="btn btn-secondary">Demander Agent</button></div>';
+            openModal('detail');
         }
-        
-        // ==================== CHAT ====================
-        function openChat(listingId) {
-            const listing = sampleListings.find(l => l.id === listingId);
-            if (!listing) return;
-            
-            document.getElementById('chatSellerName').textContent = 'Vendeur - ' + listing.title;
-            document.getElementById('chatTrustScore').textContent = 'Trust Score: ' + listing.trustScore + '/100';
-            showModal('chatModal');
+
+        function openWhatsApp(phone, title) {
+            window.open('https://wa.me/' + phone.replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent('Bonjour, je suis interesse par: ' + title), '_blank');
         }
-        
-        function openWhatsApp(phone, productTitle) {
-            const message = encodeURIComponent(`Bonjour, je suis intéressé par: ${productTitle}`);
-            const whatsappUrl = `https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=${message}`;
-            window.open(whatsappUrl, '_blank');
-            showToast('Ouverture de WhatsApp...');
+
+        function filterCategory(cat) {
+            document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+            event.target.closest('.category-chip').classList.add('active');
+            renderListings(cat);
         }
-        
-        function insertQuickReply(text) {
-            document.getElementById('chatInput').value = text;
+
+        function scrollToListings() { document.getElementById('listingsSection').scrollIntoView({ behavior: 'smooth' }); }
+
+        function openModal(name) {
+            document.getElementById(name + 'Modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            if (name === 'publish') document.getElementById('verificationCode').textContent = Math.random().toString(36).substring(2, 8).toUpperCase();
         }
-        
-        function sendMessage() {
-            const input = document.getElementById('chatInput');
-            const message = input.value.trim();
-            if (!message) return;
-            
-            const messagesDiv = document.getElementById('chatMessages');
-            messagesDiv.innerHTML += `
-                <div style="display: flex; justify-content: flex-end; margin-bottom: 8px;">
-                    <div style="background: var(--trust); color: white; padding: 10px 14px; border-radius: 16px 16px 4px 16px; max-width: 80%;">
-                        ${message}
-                    </div>
-                </div>
-            `;
-            input.value = '';
-            messagesDiv.scrollTop = messagesDiv.scrollHeight;
-            
-            // Simulate response
-            setTimeout(() => {
-                messagesDiv.innerHTML += `
-                    <div style="display: flex; justify-content: flex-start; margin-bottom: 8px;">
-                        <div style="background: var(--surface); padding: 10px 14px; border-radius: 16px 16px 16px 4px; max-width: 80%;">
-                            Merci pour votre message ! Je vous réponds bientôt.
-                        </div>
-                    </div>
-                `;
-                messagesDiv.scrollTop = messagesDiv.scrollHeight;
-            }, 1000);
+
+        function closeModal(name) {
+            document.getElementById(name + 'Modal').classList.remove('active');
+            document.body.style.overflow = '';
         }
-        
-        function requestDelivery() {
-            showToast('Demande de livraison envoyée');
-        }
-        
-        // ==================== FORMS ====================
-        function requestOTP() {
-            const phone = document.getElementById('loginPhone').value;
-            if (!phone) {
-                showToast('Veuillez entrer votre numéro');
-                return;
-            }
-            document.getElementById('otpGroup').style.display = 'block';
-            document.getElementById('verifyOtpBtn').style.display = 'block';
-            showToast('Code envoyé par SMS');
-        }
-        
-        function verifyOTP() {
-            const otp = document.getElementById('loginOtp').value;
-            if (otp.length !== 6) {
-                showToast('Code invalide');
-                return;
-            }
-            showToast('Connexion réussie');
-            hideModal('loginModal');
-        }
-        
-        async function publishListing() {
-            const title = document.getElementById('listingTitle').value;
-            const category = document.getElementById('listingCategory').value;
-            const price = document.getElementById('listingPrice').value;
-            
-            if (!title || !category || !price) {
-                showToast('Veuillez remplir tous les champs obligatoires');
-                return;
-            }
-            
-            // Save to localStorage for offline support
-            const listing = {
-                id: Date.now(),
-                title,
-                category,
-                price,
-                currency: document.getElementById('listingCurrency').value,
-                country: document.getElementById('listingCountry').value,
-                city: document.getElementById('listingCity').value,
-                quarter: document.getElementById('listingQuarter').value,
-                description: document.getElementById('listingDescription').value,
-                availability: document.getElementById('listingAvailability').value,
-                acceptMomo: document.getElementById('acceptMomo').checked,
-                acceptSecure: document.getElementById('acceptSecure').checked,
-                verificationCode: document.getElementById('verificationCode').textContent,
-                createdAt: new Date().toISOString(),
-                synced: navigator.onLine
-            };
-            
-            // Store locally
-            const pendingListings = JSON.parse(localStorage.getItem('sozando_pendingListings') || '[]');
-            pendingListings.push(listing);
-            localStorage.setItem('sozando_pendingListings', JSON.stringify(pendingListings));
-            
-            showToast('Annonce publiée avec succès');
-            hideModal('publishModal');
-        }
-        
-        function publishRequest() {
-            const what = document.getElementById('requestWhat').value;
-            if (!what) {
-                showToast('Veuillez décrire ce que vous recherchez');
-                return;
-            }
-            showToast('Demande publiée avec succès');
-            hideModal('requestModal');
-        }
-        
-        async function submitAgentApplication() {
-            const name = document.getElementById('agentName').value;
-            const phone = document.getElementById('agentPhone').value;
-            const city = document.getElementById('agentCity').value;
-            
-            if (!name || !phone || !city) {
-                showToast('Veuillez remplir tous les champs obligatoires');
-                return;
-            }
-            
-            const application = {
-                full_name: name,
-                phone,
-                country_code: document.getElementById('agentCountry').value,
-                city,
-                district: document.getElementById('agentDistrict').value,
-                availability: document.getElementById('agentAvailability').value,
-                motivation: document.getElementById('agentMotivation').value,
-                has_whatsapp: document.getElementById('agentWhatsapp').checked,
-                status: 'pending'
-            };
-            
-            // Try Supabase first, fallback to localStorage
-            if (supabaseClient) {
-                try {
-                    const { error } = await supabaseClient.from('agent_applications').insert([application]);
-                    if (error) throw error;
-                    showToast('Candidature envoyée - Statut: En cours');
-                } catch (e) {
-                    console.log('Supabase error, using localStorage:', e);
-                    const apps = JSON.parse(localStorage.getItem('sozando_agentApplications') || '[]');
-                    apps.push({...application, id: Date.now(), created_at: new Date().toISOString()});
-                    localStorage.setItem('sozando_agentApplications', JSON.stringify(apps));
-                    showToast('Candidature enregistrée localement');
-                }
-            } else {
-                const apps = JSON.parse(localStorage.getItem('sozando_agentApplications') || '[]');
-                apps.push({...application, id: Date.now(), created_at: new Date().toISOString()});
-                localStorage.setItem('sozando_agentApplications', JSON.stringify(apps));
-                showToast('Candidature enregistrée localement');
-            }
-            hideModal('agentApplyModal');
-        }
-        
-        async function submitAgentRequest() {
-            const city = document.getElementById('requestCity').value;
-            
-            if (!city) {
-                showToast('Veuillez entrer une ville');
-                return;
-            }
-            
-            const request = {
-                request_type: document.getElementById('requestType').value,
-                country_code: 'CD',
-                city,
-                district: document.getElementById('requestDistrict').value,
-                preferred_time: document.getElementById('requestWhen').value,
-                details: document.getElementById('requestDetails').value,
-                status: 'open'
-            };
-            
-            // Try Supabase first, fallback to localStorage
-            if (supabaseClient) {
-                try {
-                    const { error } = await supabaseClient.from('agent_requests').insert([request]);
-                    if (error) throw error;
-                    showToast('Demande agent envoyée');
-                } catch (e) {
-                    console.log('Supabase error, using localStorage:', e);
-                    const reqs = JSON.parse(localStorage.getItem('sozando_agentRequests') || '[]');
-                    reqs.push({...request, id: Date.now(), created_at: new Date().toISOString()});
-                    localStorage.setItem('sozando_agentRequests', JSON.stringify(reqs));
-                    showToast('Demande enregistrée localement');
-                }
-            } else {
-                const reqs = JSON.parse(localStorage.getItem('sozando_agentRequests') || '[]');
-                reqs.push({...request, id: Date.now(), created_at: new Date().toISOString()});
-                localStorage.setItem('sozando_agentRequests', JSON.stringify(reqs));
-                showToast('Demande enregistrée localement');
-            }
-            hideModal('agentRequestModal');
-        }
-        
-        function reportListing(id) {
-            const reason = prompt('Raison du signalement:');
-            if (reason) {
-                showToast('Signalement envoyé - Merci de nous aider');
-            }
-        }
-        
-        // ==================== FAVORITES ====================
-        function showFavorites() {
-            showToast('Favoris - Bientôt disponible');
-        }
-        
-        function showMessages() {
-            showToast('Messages - Bientôt disponible');
-        }
-        
-        // ==================== INIT ====================
-        document.addEventListener('DOMContentLoaded', function() {
+
+        function changeLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('sozando_lang', lang);
             applyTranslations();
-            updateDataModeUI();
-            updateOfflineStatus();
+        }
+
+        function applyTranslations() {
+            const t = translations[currentLang] || translations.fr;
+            document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (t[k]) el.textContent = t[k]; });
+        }
+
+        function toggleDataMode() {
+            dataMode = dataMode === 'normal' ? 'eco' : 'normal';
+            localStorage.setItem('sozando_datamode', dataMode);
+            document.getElementById('dataModeToggle').classList.toggle('eco', dataMode === 'eco');
+            document.getElementById('dataModeLabel').textContent = dataMode === 'eco' ? 'Mode Eco' : 'Mode Normal';
+        }
+
+        function requestOTP() { alert('Code OTP envoye!'); }
+        function submitListing() { alert('Annonce publiee!'); closeModal('publish'); }
+
+        document.addEventListener('DOMContentLoaded', function() {
             renderListings();
+            applyTranslations();
+            document.getElementById('langSelect').value = currentLang;
+            if (dataMode === 'eco') { document.getElementById('dataModeToggle').classList.add('eco'); document.getElementById('dataModeLabel').textContent = 'Mode Eco'; }
+            if (typeof gsap !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+                gsap.from('.hero-content', { x: -50, opacity: 0, duration: 1 });
+                gsap.from('.hero-visual', { x: 50, opacity: 0, duration: 1, delay: 0.3 });
+            }
         });
+
+        document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', function(e) { if (e.target === this) { this.classList.remove('active'); document.body.style.overflow = ''; } }));
     </script>
 </body>
 </html>
