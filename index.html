@@ -57,7 +57,7 @@
             text-decoration: none;
             cursor: pointer;
         }
-        .brand-icon { width: 44px; height: 50px; }
+        .brand-icon { height: 40px; width: auto; }
         .brand-text { font-size: 28px; font-weight: 800; }
         .so { color: var(--text-primary); }
         .z { color: var(--accent-orange); }
@@ -416,8 +416,7 @@
             gap: 10px;
             margin-bottom: 16px;
         }
-        .footer-brand-logo svg { width: 36px; height: 42px; }
-        .footer-brand-logo span { font-size: 24px; font-weight: 800; }
+        .footer-brand-logo img { height: 36px; width: auto; }
         .footer-brand-desc {
             color: var(--text-secondary);
             font-size: 14px;
@@ -628,11 +627,7 @@
     <header class="header">
         <div class="header-inner">
             <a class="brand" href="/">
-                <svg class="brand-icon" viewBox="0 0 44 50" fill="none">
-                    <path d="M22 0C10 0 0 10 0 22c0 8 4 15 10 20l12 8 12-8c6-5 10-12 10-20C44 10 34 0 22 0z" fill="#F97316"/>
-                    <path d="M14 15h16l-12 10h12l-16 10 4-10H14l4-10z" fill="white"/>
-                </svg>
-                <span class="brand-text"><span class="so">so</span><span class="z">Z</span><span class="ando">ando</span></span>
+                <img src="assets/logo-horizontal-header.png" alt="soZando" class="brand-icon">
             </a>
             <div class="nav-actions">
                 <select class="lang-select" id="langSelect" onchange="changeLang(this.value)">
@@ -771,11 +766,7 @@
         <div class="footer-inner">
             <div class="footer-brand">
                 <div class="footer-brand-logo">
-                    <svg viewBox="0 0 44 50" fill="none">
-                        <path d="M22 0C10 0 0 10 0 22c0 8 4 15 10 20l12 8 12-8c6-5 10-12 10-20C44 10 34 0 22 0z" fill="#F97316"/>
-                        <path d="M14 15h16l-12 10h12l-16 10 4-10H14l4-10z" fill="white"/>
-                    </svg>
-                    <span><span style="color:#F0F6FC">so</span><span style="color:#F97316">Z</span><span style="color:#F0F6FC">ando</span></span>
+                    <img src="assets/logo-white.png" alt="soZando">
                 </div>
                 <p class="footer-brand-desc">Le reseau de confiance pour le commerce africain. Marketplace, agents terrain, paiements securises.</p>
                 <div class="footer-social">
