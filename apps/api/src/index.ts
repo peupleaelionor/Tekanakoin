@@ -45,10 +45,27 @@ app.get("/api/v1/categories", (_req, res) => {
   });
 });
 
-// Webhook endpoint for Stripe
-// TODO: Verify stripe-signature header using stripe.webhooks.constructEvent before processing
-app.post("/api/v1/webhooks/stripe", express.raw({ type: "application/json" }), (_req, res) => {
-  res.json({ received: true });
+// Webhook endpoint for Stripe - uses raw body for signature verification
+app.post("/api/v1/webhooks/stripe", express.raw({ type: "application/json" }), (req, res) => {
+  const sig = req.headers["stripe-signature"];
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+
+  if (!sig || !webhookSecret) {
+    res.status(400).json({ error: "Missing stripe-signature header or webhook secret" });
+    return;
+  }
+
+  try {
+    // Verify the webhook signature to ensure it came from Stripe
+    const { constructWebhookEvent } = require("@sozando/payments");
+    const event = constructWebhookEvent(req.body, sig as string, webhookSecret);
+    console.log(`[Stripe Webhook] Received event: ${event.type}`);
+    res.json({ received: true });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    console.error(`[Stripe Webhook] Signature verification failed: ${message}`);
+    res.status(400).json({ error: "Webhook signature verification failed" });
+  }
 });
 
 app.listen(PORT, () => {

@@ -290,8 +290,8 @@ export const sampleMessages = [
   },
   {
     id: "msg-6",
-    senderId: "other",
-    text: "Est-ce que le prix est négociable ?",
+    senderId: "me",
+    text: "Oui, demain à 14h devant le Grand Hôtel. Ça vous convient ?",
     timestamp: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
   },
 ];

@@ -1,4 +1,5 @@
 import { prisma } from "@sozando/database";
+import { timingSafeEqual, createHash } from "crypto";
 
 export interface AuthUser {
   id: string;
@@ -15,10 +16,24 @@ export interface AuthSession {
   expiresAt: number;
 }
 
-export async function authenticateUser(email: string, passwordHash: string): Promise<AuthUser | null> {
+/**
+ * Hash a password using SHA-256.
+ * In production, replace with bcrypt or argon2 for stronger security.
+ */
+export function hashPassword(password: string): string {
+  return createHash("sha256").update(password).digest("hex");
+}
+
+function secureCompare(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(Buffer.from(a), Buffer.from(b));
+}
+
+export async function authenticateUser(email: string, password: string): Promise<AuthUser | null> {
   const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) return null;
-  if (user.passwordHash !== passwordHash) return null;
+  if (!user || !user.passwordHash) return null;
+  const inputHash = hashPassword(password);
+  if (!secureCompare(user.passwordHash, inputHash)) return null;
   return {
     id: user.id,
     email: user.email,

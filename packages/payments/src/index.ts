@@ -1,17 +1,34 @@
 import Stripe from "stripe";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
-  apiVersion: "2024-06-20",
-});
+function getStripeClient(): Stripe {
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) {
+    throw new Error(
+      "STRIPE_SECRET_KEY environment variable is required. Set it before initializing the payments module."
+    );
+  }
+  return new Stripe(key, {
+    apiVersion: "2024-06-20",
+  });
+}
 
-export { stripe };
+let _stripe: Stripe | null = null;
+
+function getStripe(): Stripe {
+  if (!_stripe) {
+    _stripe = getStripeClient();
+  }
+  return _stripe;
+}
+
+export { getStripe as stripe };
 
 export async function createConnectAccount(params: {
   email: string;
   country: string;
   businessType?: Stripe.AccountCreateParams.BusinessType;
 }): Promise<Stripe.Account> {
-  return stripe.accounts.create({
+  return getStripe().accounts.create({
     type: "express",
     email: params.email,
     country: params.country,
@@ -28,7 +45,7 @@ export async function createConnectAccountLink(
   refreshUrl: string,
   returnUrl: string
 ): Promise<Stripe.AccountLink> {
-  return stripe.accountLinks.create({
+  return getStripe().accountLinks.create({
     account: accountId,
     refresh_url: refreshUrl,
     return_url: returnUrl,
@@ -46,7 +63,7 @@ export async function createCheckoutSession(params: {
   cancelUrl: string;
   metadata?: Record<string, string>;
 }): Promise<Stripe.Checkout.Session> {
-  return stripe.checkout.sessions.create({
+  return getStripe().checkout.sessions.create({
     mode: "payment",
     payment_method_types: ["card"],
     line_items: [
@@ -71,7 +88,7 @@ export async function createPayout(params: {
   currency: string;
   stripeAccountId: string;
 }): Promise<Stripe.Payout> {
-  return stripe.payouts.create(
+  return getStripe().payouts.create(
     { amount: params.amount, currency: params.currency.toLowerCase() },
     { stripeAccount: params.stripeAccountId }
   );
@@ -82,5 +99,5 @@ export function constructWebhookEvent(
   signature: string,
   secret: string
 ): Stripe.Event {
-  return stripe.webhooks.constructEvent(payload, signature, secret);
+  return getStripe().webhooks.constructEvent(payload, signature, secret);
 }
