@@ -86,6 +86,10 @@ jspm_packages/
 
 # Next.js build output
 .next
+out/
+
+# Turbo
+.turbo
 
 # Nuxt.js build / generate output
 .nuxt
@@ -105,3 +109,5 @@ temp/
 *.db
 *.sqlite
 *.sqlite3
+pnpm-lock.yaml
+dist/
