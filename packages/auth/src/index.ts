@@ -18,6 +18,7 @@ export interface AuthSession {
 export async function authenticateUser(email: string, passwordHash: string): Promise<AuthUser | null> {
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user) return null;
+  if (user.passwordHash !== passwordHash) return null;
   return {
     id: user.id,
     email: user.email,
