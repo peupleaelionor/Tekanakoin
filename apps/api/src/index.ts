@@ -46,6 +46,7 @@ app.get("/api/v1/categories", (_req, res) => {
 });
 
 // Webhook endpoint for Stripe
+// TODO: Verify stripe-signature header using stripe.webhooks.constructEvent before processing
 app.post("/api/v1/webhooks/stripe", express.raw({ type: "application/json" }), (_req, res) => {
   res.json({ received: true });
 });
