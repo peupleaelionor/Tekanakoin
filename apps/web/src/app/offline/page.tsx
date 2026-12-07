@@ -12,8 +12,7 @@ export default function OfflinePage() {
         Vous êtes hors ligne
       </h1>
       <p className="mt-2 max-w-md text-sm text-gray-500">
-        Vérifiez votre connexion internet et réessayez. SOZANDO nécessite une
-        connexion pour fonctionner.
+        Les annonces déjà ouvertes restent lisibles. Reconnectez-vous pour publier ou payer sur Mabeleshop.
       </p>
       <button
         onClick={() => window.location.reload()}

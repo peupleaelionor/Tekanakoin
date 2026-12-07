@@ -1,5 +1,5 @@
 -- =====================================================
--- SOZANDO - SCHÉMA SUPABASE COMPLET
+-- MABELESHOP - SCHÉMA SUPABASE COMPLET
 -- Tables + Row Level Security (RLS)
 -- =====================================================
 

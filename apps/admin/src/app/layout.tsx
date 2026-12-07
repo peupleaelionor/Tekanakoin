@@ -4,8 +4,8 @@ import { Sidebar } from "@/components/sidebar";
 import { Bell, Search } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "SOZANDO Admin",
-  description: "Admin dashboard for SOZANDO marketplace",
+  title: "Mabeleshop Admin",
+  description: "Modération de la marketplace agricole Mshop",
 };
 
 export default function RootLayout({
@@ -45,7 +45,7 @@ export default function RootLayout({
                 </div>
                 <div className="hidden sm:block">
                   <p className="text-sm font-medium text-gray-900">Admin User</p>
-                  <p className="text-xs text-gray-500">admin@sozando.com</p>
+                  <p className="text-xs text-gray-500">admin@mabeleshop.com</p>
                 </div>
               </div>
             </div>

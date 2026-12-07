@@ -1,5 +1,5 @@
 {
-  "name": "@sozando/auth",
+  "name": "@mabeleshop/auth",
   "version": "1.0.0",
   "private": true,
   "main": "./src/index.ts",
@@ -9,7 +9,7 @@
     "lint": "echo 'no lint configured'"
   },
   "dependencies": {
-    "@sozando/database": "workspace:*"
+    "@mabeleshop/database": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",

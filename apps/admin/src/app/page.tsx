@@ -46,11 +46,11 @@ const stats = [
 ];
 
 const recentActivity = [
-  { id: 1, user: "Jean Mukendi", action: "Listed a new item", item: "iPhone 14 Pro Max", time: "2 minutes ago" },
-  { id: 2, user: "Marie Kabongo", action: "Completed an order", item: "Samsung Galaxy S24", time: "15 minutes ago" },
-  { id: 3, user: "Patrick Lunda", action: "Reported a listing", item: "Suspicious Electronics", time: "32 minutes ago" },
+  { id: 1, user: "Jean Mukendi", action: "Listed cassava", item: "Manioc séché — 40 sacs", time: "2 minutes ago" },
+  { id: 2, user: "Marie Kabongo", action: "Completed an order", item: "Café Arabica Kivu", time: "15 minutes ago" },
+  { id: 3, user: "Patrick Lunda", action: "Reported a listing", item: "Lot de maïs douteux", time: "32 minutes ago" },
   { id: 4, user: "Sophie Mwamba", action: "Registered as a new user", item: "", time: "1 hour ago" },
-  { id: 5, user: "Claude Tshisekedi", action: "Updated listing", item: "Toyota Land Cruiser 2020", time: "2 hours ago" },
+  { id: 5, user: "Claude Mbuyi", action: "Updated listing", item: "Cacao fermenté Tshopo", time: "2 hours ago" },
 ];
 
 export default function AdminDashboard() {

@@ -1,280 +1,233 @@
+"use client";
+
 import Link from "next/link";
 import {
   Search,
-  Car,
-  Home,
-  Smartphone,
-  Laptop,
-  Shirt,
-  Wrench,
-  Sofa,
-  Package,
+  Leaf,
+  Wheat,
+  Bean,
+  Coffee,
+  Apple,
+  Carrot,
+  Droplets,
+  Sprout,
   Shield,
-  Sparkles,
   Users,
-  ArrowRight,
   MapPin,
+  ArrowRight,
 } from "lucide-react";
 import { ListingCard } from "@/components/listings/listing-card";
-import { sampleListings, categories } from "@/lib/sample-data";
+import { categories, sampleListings } from "@/lib/sample-data";
+import { useLocale } from "@/components/locale-provider";
+import type { TranslationKey } from "@/i18n";
 
 const categoryIcons: Record<string, React.ReactNode> = {
-  Car: <Car className="h-6 w-6" />,
-  Home: <Home className="h-6 w-6" />,
-  Smartphone: <Smartphone className="h-6 w-6" />,
-  Laptop: <Laptop className="h-6 w-6" />,
-  Shirt: <Shirt className="h-6 w-6" />,
-  Wrench: <Wrench className="h-6 w-6" />,
-  Sofa: <Sofa className="h-6 w-6" />,
-  Package: <Package className="h-6 w-6" />,
+  Leaf: <Leaf className="h-6 w-6" />,
+  Wheat: <Wheat className="h-6 w-6" />,
+  Bean: <Bean className="h-6 w-6" />,
+  Coffee: <Coffee className="h-6 w-6" />,
+  Apple: <Apple className="h-6 w-6" />,
+  Carrot: <Carrot className="h-6 w-6" />,
+  Droplets: <Droplets className="h-6 w-6" />,
+  Sprout: <Sprout className="h-6 w-6" />,
 };
 
-const categoryLabels: Record<string, string> = {
-  vehicles: "Véhicules",
-  real_estate: "Immobilier",
-  phones: "Téléphones",
-  electronics: "Électronique",
-  fashion: "Mode",
-  services: "Services",
-  furniture: "Meubles",
-  other: "Autres",
-};
-
-const dotPattern =
-  "bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')]";
+const cities = [
+  "Kinshasa",
+  "Lubumbashi",
+  "Kisangani",
+  "Bukavu",
+  "Goma",
+  "Kikwit",
+  "Matadi",
+];
 
 export default function HomePage() {
+  const { t } = useLocale();
+
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900">
-        <div className={`absolute inset-0 ${dotPattern} opacity-40`} />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36">
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary-700 via-primary-800 to-primary-950">
+        <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_20%_20%,white_0.6px,transparent_0.7px)] [background-size:22px_22px]" />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
-              <span className="flex h-2 w-2 rounded-full bg-accent-400" />
-              Marketplace #1 Afrique &amp; Europe
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white">
+              <span className="h-2 w-2 rounded-full bg-accent-400" />
+              {t("hero.badge")}
             </div>
-            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Achetez et vendez{" "}
-              <span className="text-accent-400">en toute confiance</span>
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+              {t("hero.title")}{" "}
+              <span className="text-accent-300">{t("hero.titleAccent")}</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg text-primary-100">
-              La marketplace moderne qui connecte l&apos;Afrique et l&apos;Europe.
-              RD Congo, France, Congo-Brazzaville et au-delà.
+            <p className="mx-auto mt-5 max-w-2xl text-base text-primary-100 sm:text-lg">
+              {t("hero.subtitle")}
             </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/sell"
-                className="inline-flex h-12 items-center justify-center rounded-xl bg-accent-500 px-8 text-sm font-semibold text-gray-900 shadow-lg shadow-accent-500/25 transition-all hover:bg-accent-400 hover:shadow-xl hover:shadow-accent-500/30"
+                className="inline-flex h-12 items-center justify-center rounded-xl bg-accent-500 px-6 text-sm font-semibold text-gray-900"
               >
-                Commencer à vendre
+                {t("hero.cta.sell")}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
               <Link
                 href="/explore"
-                className="inline-flex h-12 items-center justify-center rounded-xl border-2 border-white/30 bg-white/10 px-8 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20"
+                className="inline-flex h-12 items-center justify-center rounded-xl border border-white/30 bg-white/10 px-6 text-sm font-semibold text-white"
               >
-                Explorer
+                {t("hero.cta.explore")}
               </Link>
             </div>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent" />
       </section>
 
-      {/* Search Bar Section */}
       <section className="relative z-10 -mt-8 mx-auto max-w-3xl px-4">
-        <div className="rounded-2xl border bg-white p-4 shadow-xl shadow-gray-200/50">
+        <form
+          action="/explore"
+          className="rounded-2xl border bg-white p-3 shadow-xl shadow-emerald-900/5 sm:p-4"
+        >
           <div className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
               <input
-                type="text"
-                placeholder="Rechercher un produit, un service..."
-                className="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 pl-11 pr-4 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-primary-500 focus:bg-white focus:ring-2 focus:ring-primary-500/20"
+                name="q"
+                type="search"
+                placeholder={t("search.placeholder")}
+                className="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 pl-11 pr-4 text-base outline-none placeholder:text-gray-400 focus:border-primary-500 focus:bg-white"
               />
             </div>
-            <div className="relative">
+            <div className="relative sm:w-44">
               <MapPin className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
-              <select className="h-12 appearance-none rounded-xl border border-gray-200 bg-gray-50 pl-11 pr-8 text-sm text-gray-600 outline-none transition-colors focus:border-primary-500 focus:bg-white focus:ring-2 focus:ring-primary-500/20">
-                <option>Toutes les villes</option>
-                <option>Kinshasa</option>
-                <option>Brazzaville</option>
-                <option>Paris</option>
-                <option>Lubumbashi</option>
+              <select
+                name="city"
+                className="h-12 w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 pl-11 pr-8 text-sm text-gray-700 outline-none focus:border-primary-500"
+              >
+                <option value="">{t("search.cityAll")}</option>
+                {cities.map((city) => (
+                  <option key={city} value={city}>
+                    {city}
+                  </option>
+                ))}
               </select>
             </div>
-            <button className="h-12 rounded-xl bg-primary-600 px-6 text-sm font-semibold text-white shadow-lg shadow-primary-600/25 transition-all hover:bg-primary-700 hover:shadow-xl">
-              Rechercher
+            <button className="h-12 rounded-xl bg-primary-700 px-6 text-sm font-semibold text-white">
+              {t("search.button")}
             </button>
           </div>
-        </div>
+        </form>
       </section>
 
-      {/* Categories Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
-            Parcourir par catégorie
+            {t("section.categories")}
           </h2>
-          <p className="mt-2 text-gray-500">
-            Trouvez exactement ce que vous cherchez
-          </p>
+          <p className="mt-2 text-gray-500">{t("section.categoriesHint")}</p>
         </div>
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
           {categories.map((cat) => (
             <Link
               key={cat.id}
               href={`/explore?category=${cat.id}`}
-              className="group flex flex-col items-center gap-3 rounded-2xl border border-gray-100 bg-white p-6 transition-all hover:border-primary-200 hover:shadow-md hover:-translate-y-0.5"
+              className="flex min-h-[7.5rem] flex-col items-center justify-center gap-2 rounded-2xl border border-gray-100 bg-white p-3 text-center hover:border-primary-200 hover:shadow-sm"
             >
               <div
-                className={`flex h-14 w-14 items-center justify-center rounded-2xl ${cat.color} transition-transform group-hover:scale-110`}
+                className={`flex h-12 w-12 items-center justify-center rounded-2xl ${cat.color}`}
               >
                 {categoryIcons[cat.icon]}
               </div>
-              <span className="text-sm font-medium text-gray-700">
-                {categoryLabels[cat.id]}
+              <span className="text-sm font-medium text-gray-800">
+                {t(`categories.${cat.id}` as TranslationKey)}
               </span>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* Featured Listings */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
-              Annonces récentes
+              {t("section.recent")}
             </h2>
-            <p className="mt-1 text-gray-500">
-              Découvrez les dernières annonces
-            </p>
+            <p className="mt-1 text-gray-500">{t("section.recentHint")}</p>
           </div>
           <Link
             href="/explore"
-            className="hidden items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700 sm:flex"
+            className="hidden items-center gap-1 text-sm font-medium text-primary-700 sm:flex"
           >
-            Voir tout
+            {t("section.seeAll")}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {sampleListings.slice(0, 8).map((listing) => (
-            <ListingCard
-              key={listing.id}
-              id={listing.id}
-              title={listing.title}
-              price={listing.price}
-              currency={listing.currency}
-              images={listing.images}
-              city={listing.city}
-              district={listing.district}
-              category={listing.category}
-              condition={listing.condition}
-              createdAt={listing.createdAt}
-            />
+            <ListingCard key={listing.id} listing={listing} />
           ))}
         </div>
-        <div className="mt-8 text-center sm:hidden">
+      </section>
+
+      <section className="border-t bg-emerald-50/40">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <h2 className="text-center text-2xl font-bold text-gray-900 sm:text-3xl">
+            {t("features.title")}
+          </h2>
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            <Feature
+              icon={<Shield className="h-6 w-6" />}
+              title={t("features.payments.title")}
+              description={t("features.payments.desc")}
+            />
+            <Feature
+              icon={<Users className="h-6 w-6" />}
+              title={t("features.roles.title")}
+              description={t("features.roles.desc")}
+            />
+            <Feature
+              icon={<MapPin className="h-6 w-6" />}
+              title={t("features.local.title")}
+              description={t("features.local.desc")}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-primary-800 px-6 py-12 text-center sm:px-12">
+          <h2 className="text-2xl font-bold text-white sm:text-3xl">
+            {t("cta.title")}
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-primary-100">
+            {t("cta.subtitle")}
+          </p>
           <Link
-            href="/explore"
-            className="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700"
+            href="/sell"
+            className="mt-6 inline-flex h-12 items-center justify-center rounded-xl bg-white px-6 text-sm font-semibold text-primary-800"
           >
-            Voir toutes les annonces
-            <ArrowRight className="h-4 w-4" />
+            {t("cta.button")}
           </Link>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="border-t bg-gray-50/50">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
-              Pourquoi choisir SOZANDO ?
-            </h2>
-            <p className="mt-2 text-gray-500">
-              Une plateforme conçue pour vous
-            </p>
-          </div>
-          <div className="mt-12 grid gap-8 sm:grid-cols-3">
-            <FeatureCard
-              icon={<Shield className="h-7 w-7" />}
-              title="Paiements sécurisés"
-              description="Transactions protégées avec support Mobile Money, carte bancaire et paiement à la livraison."
-              color="bg-green-50 text-green-600"
-            />
-            <FeatureCard
-              icon={<Sparkles className="h-7 w-7" />}
-              title="Propulsé par l'IA"
-              description="Description automatique, estimation de prix et recherche intelligente pour une expérience optimale."
-              color="bg-purple-50 text-purple-600"
-            />
-            <FeatureCard
-              icon={<Users className="h-7 w-7" />}
-              title="Confiance locale"
-              description="Vérification des vendeurs, avis authentiques et support client réactif dans votre langue."
-              color="bg-blue-50 text-blue-600"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="border-t">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary-600 to-primary-800 px-8 py-16 text-center shadow-2xl sm:px-16">
-            <div className={`absolute inset-0 ${dotPattern} opacity-40`} />
-            <div className="relative">
-              <h2 className="text-3xl font-bold text-white sm:text-4xl">
-                Rejoignez des milliers d&apos;utilisateurs
-              </h2>
-              <p className="mx-auto mt-4 max-w-lg text-lg text-primary-100">
-                Commencez à vendre ou trouvez des bonnes affaires dès
-                aujourd&apos;hui sur SOZANDO.
-              </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <Link
-                  href="/sell"
-                  className="inline-flex h-12 items-center justify-center rounded-xl bg-white px-8 text-sm font-semibold text-primary-700 shadow-lg transition-all hover:bg-gray-50"
-                >
-                  Créer mon compte
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
     </div>
   );
 }
 
-function FeatureCard({
+function Feature({
   icon,
   title,
   description,
-  color,
 }: {
   icon: React.ReactNode;
   title: string;
   description: string;
-  color: string;
 }) {
   return (
-    <div className="group rounded-2xl border border-gray-100 bg-white p-8 transition-all hover:shadow-md">
-      <div
-        className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${color}`}
-      >
+    <div className="rounded-2xl border border-emerald-100 bg-white p-6">
+      <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-50 text-primary-700">
         {icon}
       </div>
-      <h3 className="mt-5 text-lg font-semibold text-gray-900">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-gray-500">
-        {description}
-      </p>
+      <h3 className="mt-4 text-lg font-semibold text-gray-900">{title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-gray-600">{description}</p>
     </div>
   );
 }

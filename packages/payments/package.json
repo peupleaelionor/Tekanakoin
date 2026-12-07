@@ -1,5 +1,5 @@
 {
-  "name": "@sozando/payments",
+  "name": "@mabeleshop/payments",
   "version": "1.0.0",
   "private": true,
   "main": "./src/index.ts",

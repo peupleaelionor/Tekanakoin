@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>soZando - Tosomba, Toteka na Confiance</title>
-    <meta name="description" content="soZando - Le réseau de confiance pour le commerce africain.">
+    <title>Mabeleshop - Tosomba, Toteka na Confiance</title>
+    <meta name="description" content="Mabeleshop - Le réseau de confiance pour le commerce africain.">
     <meta name="theme-color" content="#0D1117">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -627,7 +627,7 @@
     <header class="header">
         <div class="header-inner">
             <a class="brand" href="/">
-                <img src="assets/logo-horizontal-header.png" alt="soZando" class="brand-icon">
+                <img src="assets/logo-horizontal-header.png" alt="Mabeleshop" class="brand-icon">
             </a>
             <div class="nav-actions">
                 <select class="lang-select" id="langSelect" onchange="changeLang(this.value)">
@@ -654,7 +654,7 @@
                         <span data-i18n="hero.title1">Tosomba, Toteka</span><br>
                         <span class="hero-title-gradient" data-i18n="hero.title2">na Confiance</span>
                     </h1>
-                    <p class="hero-subtitle" data-i18n="hero.subtitle">Le premier reseau de commerce africain base sur la confiance. Agents terrain, paiements securises, et commerce en faible connexion.</p>
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">Marketplace agricole pour la RDC. Producteurs, cooperatives et acheteurs.</p>
                     <div class="hero-actions">
                         <button class="btn btn-primary" onclick="openModal('publish')">+ <span data-i18n="hero.cta1">Deposer une annonce</span></button>
                         <button class="btn btn-secondary" onclick="scrollToListings()"><span data-i18n="hero.cta2">Explorer</span></button>
@@ -675,7 +675,7 @@
                     </div>
                 </div>
                 <div class="hero-visual">
-                    <img src="assets/hero-business.png" alt="soZando - Africa's Marketplace" class="hero-illustration" id="heroIllustration">
+                    <img src="assets/hero-business.png" alt="Mabeleshop - marketplace agricole RDC" class="hero-illustration" id="heroIllustration">
                 </div>
             </div>
         </section>
@@ -686,7 +686,7 @@
                 <div class="search-bar">
                     <div class="search-input-wrapper">
                         <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                        <input type="text" class="search-input" id="searchInput" placeholder="Luka eloko na soZando..." data-i18n-placeholder="search.placeholder">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Manioc, cafe, mais..." data-i18n-placeholder="search.placeholder">
                     </div>
                     <button class="btn btn-primary" onclick="search()" data-i18n="search.button">Rechercher</button>
                 </div>
@@ -695,25 +695,25 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                         <span data-i18n="cat.all">Nyonso</span>
                     </button>
-                    <button class="category-chip" onclick="filterCategory('vehicles')">
+                    <button class="category-chip" onclick="filterCategory('manioc')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14v-5l-2-4H7l-2 4v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
-                        <span data-i18n="cat.vehicles">Mituka</span>
+                        <span data-i18n="cat.manioc">Manioc</span>
                     </button>
-                    <button class="category-chip" onclick="filterCategory('realestate')">
+                    <button class="category-chip" onclick="filterCategory('mais')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-                        <span data-i18n="cat.realestate">Ndako</span>
+                        <span data-i18n="cat.mais">Masangu</span>
                     </button>
-                    <button class="category-chip" onclick="filterCategory('phones')">
+                    <button class="category-chip" onclick="filterCategory('cacao')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
-                        <span data-i18n="cat.phones">Telefone</span>
+                        <span data-i18n="cat.cacao">Kakao</span>
                     </button>
-                    <button class="category-chip" onclick="filterCategory('electronics')">
+                    <button class="category-chip" onclick="filterCategory('cafe')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                        <span data-i18n="cat.electronics">Electronique</span>
+                        <span data-i18n="cat.cafe">Kafe</span>
                     </button>
-                    <button class="category-chip" onclick="filterCategory('fashion')">
+                    <button class="category-chip" onclick="filterCategory('fruits')">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                        <span data-i18n="cat.fashion">Bilamba</span>
+                        <span data-i18n="cat.fruits">Mbuma</span>
                     </button>
                 </div>
             </div>
@@ -722,7 +722,7 @@
         <!-- Features Section -->
         <section class="features-section">
             <div class="section-header">
-                <h2 class="section-title" data-i18n="features.title">Pourquoi soZando?</h2>
+                <h2 class="section-title" data-i18n="features.title">Pourquoi Mshop ?</h2>
                 <p class="section-subtitle" data-i18n="features.subtitle">Une plateforme construite pour l'Afrique, par l'Afrique</p>
             </div>
             <div class="features-grid">
@@ -744,7 +744,7 @@
                 <div class="feature-card">
                     <img src="assets/offline-mode.png" alt="Offline" class="feature-card-illustration">
                     <h3 class="feature-card-title">Mode Faible Data</h3>
-                    <p class="feature-card-desc">Continuez a utiliser soZando meme avec une connexion instable.</p>
+                    <p class="feature-card-desc">Continuez a utiliser Mabeleshop meme avec une connexion instable.</p>
                 </div>
             </div>
         </section>
@@ -766,7 +766,7 @@
         <div class="footer-inner">
             <div class="footer-brand">
                 <div class="footer-brand-logo">
-                    <img src="assets/logo-white.png" alt="soZando">
+                    <img src="assets/logo-white.png" alt="Mabeleshop">
                 </div>
                 <p class="footer-brand-desc">Le reseau de confiance pour le commerce africain. Marketplace, agents terrain, paiements securises.</p>
                 <div class="footer-social">
@@ -804,8 +804,8 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p class="footer-disclaimer">soZando est une plateforme independante, non affiliee a Leboncoin, Facebook Marketplace ou toute autre marketplace.</p>
-            <p>&copy; 2025 soZando. Tous droits reserves.</p>
+            <p class="footer-disclaimer">Mabeleshop est une plateforme independante, non affiliee a Leboncoin, Facebook Marketplace ou toute autre marketplace.</p>
+            <p>&copy; 2025 Mabeleshop. Tous droits reserves.</p>
         </div>
     </footer>
 
@@ -872,18 +872,18 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">Titre de l'annonce</label>
-                    <input type="text" class="form-input" id="publishTitle" placeholder="Ex: iPhone 13 Pro Max 256GB">
+                    <input type="text" class="form-input" id="publishTitle" placeholder="Ex: Manioc seche, 40 sacs">
                 </div>
                 <div class="form-row">
                     <div class="form-group">
                         <label class="form-label">Categorie</label>
                         <select class="form-select" id="publishCategory">
                             <option value="">Choisir...</option>
-                            <option value="phones">Telephones</option>
-                            <option value="vehicles">Vehicules</option>
-                            <option value="realestate">Immobilier</option>
-                            <option value="electronics">Electronique</option>
-                            <option value="fashion">Mode</option>
+                            <option value="manioc">Manioc</option>
+                            <option value="mais">Mais</option>
+                            <option value="cacao">Cacao</option>
+                            <option value="cafe">Cafe</option>
+                            <option value="fruits">Fruits</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -943,21 +943,21 @@
         }
 
         var listings = [
-            { id: 1, title: 'iPhone 13 Pro Max 256GB', price: '850 000 FC', category: 'phones', location: 'Gombe, Kinshasa', quartier: 'Connu a: Gombe, Kintambo', trustScore: 95, isAgent: true, isAvailable: true, whatsapp: '+243812345678', image: 'https://images.unsplash.com/photo-1632661674596-df8be59a8f34?w=400' },
-            { id: 2, title: 'Toyota RAV4 2019', price: '28 500 USD', category: 'vehicles', location: 'Lubumbashi', quartier: 'Connu a: Lubumbashi Centre', trustScore: 92, isAgent: true, isAvailable: true, whatsapp: '+243998765432', image: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=400' },
-            { id: 3, title: 'Appartement 3 chambres', price: '750 USD/mois', category: 'realestate', location: 'Ngaliema, Kinshasa', quartier: 'Connu a: Ngaliema, Binza', trustScore: 88, isAgent: false, isAvailable: false, whatsapp: '+243821111111', image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400' },
-            { id: 4, title: 'MacBook Pro M2 14"', price: '2 200 USD', category: 'electronics', location: 'Goma', quartier: 'Connu a: Goma Centre', trustScore: 90, isAgent: true, isAvailable: true, whatsapp: '+243897654321', image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400' },
-            { id: 5, title: 'Samsung Galaxy S23 Ultra', price: '650 000 FC', category: 'phones', location: 'Masina, Kinshasa', quartier: 'Connu a: Masina, Ndjili', trustScore: 85, isAgent: false, isAvailable: true, whatsapp: '+243975555555', image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400' },
-            { id: 6, title: 'Moto TVS Star 125cc', price: '1 200 USD', category: 'vehicles', location: 'Bukavu', quartier: 'Connu a: Bukavu Centre', trustScore: 78, isAgent: false, isAvailable: true, whatsapp: '+243993333333', image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400' }
+            { id: 1, title: 'Cossettes de manioc sechees', price: '1 800 FC/kg', category: 'manioc', location: 'Mbanza-Ngungu', quartier: 'Kongo-Central', trustScore: 95, isAgent: true, isAvailable: true, whatsapp: '+243812345678', image: 'https://images.unsplash.com/photo-1595855759920-86582396756a?w=400' },
+            { id: 2, title: 'Mais jaune — 12 tonnes', price: '320 USD/t', category: 'mais', location: 'Lubumbashi', quartier: 'Haut-Katanga', trustScore: 92, isAgent: true, isAvailable: true, whatsapp: '+243998765432', image: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400' },
+            { id: 3, title: 'Cacao fermente grade export', price: '2 200 USD/t', category: 'cacao', location: 'Kisangani', quartier: 'Tshopo', trustScore: 90, isAgent: true, isAvailable: true, whatsapp: '+243821111111', image: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=400' },
+            { id: 4, title: 'Cafe Arabica Kivu', price: '4,5 USD/kg', category: 'cafe', location: 'Bukavu', quartier: 'Sud-Kivu', trustScore: 94, isAgent: true, isAvailable: true, whatsapp: '+243897654321', image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400' },
+            { id: 5, title: 'Regimes de plantain', price: '18 USD', category: 'fruits', location: 'Kinshasa', quartier: 'Mont-Ngafula', trustScore: 86, isAgent: false, isAvailable: true, whatsapp: '+243975555555', image: 'https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=400' },
+            { id: 6, title: 'Huile de palme rouge', price: '1,6 USD/L', category: 'huile', location: 'Kikwit', quartier: 'Kwilu', trustScore: 84, isAgent: false, isAvailable: true, whatsapp: '+243993333333', image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400' }
         ];
 
-        let currentLang = localStorage.getItem('sozando_lang') || 'fr';
-        let dataMode = localStorage.getItem('sozando_datamode') || 'normal';
+        let currentLang = localStorage.getItem('mabeleshop_lang') || 'fr';
+        let dataMode = localStorage.getItem('mabeleshop_datamode') || 'normal';
 
         const translations = {
-            fr: { 'hero.badge': 'Marketplace de confiance', 'hero.title1': 'Tosomba, Toteka', 'hero.title2': 'na Confiance', 'search.placeholder': 'Luka eloko na soZando...', 'search.button': 'Rechercher', 'cat.all': 'Nyonso', 'features.title': 'Pourquoi soZando?', 'listings.title': 'Annonces recentes', 'listings.viewall': 'Voir tout' },
-            ln: { 'hero.badge': 'Zando ya motema', 'hero.title1': 'Tosomba, Toteka', 'hero.title2': 'na Motema', 'search.placeholder': 'Luka eloko na soZando...', 'search.button': 'Luka', 'cat.all': 'Nyonso', 'features.title': 'Mpo na nini soZando?', 'listings.title': 'Biloko ya sika', 'listings.viewall': 'Tala nyonso' },
-            en: { 'hero.badge': 'Trusted Marketplace', 'hero.title1': 'Buy, Sell', 'hero.title2': 'with Trust', 'search.placeholder': 'Search on soZando...', 'search.button': 'Search', 'cat.all': 'All', 'features.title': 'Why soZando?', 'listings.title': 'Recent listings', 'listings.viewall': 'View all' }
+            fr: { 'hero.badge': 'Marketplace agricole RDC', 'hero.title1': 'Connecter les producteurs', 'hero.title2': 'congolais', 'search.placeholder': 'Manioc, cafe, mais...', 'search.button': 'Rechercher', 'cat.all': 'Nyonso', 'features.title': 'Pourquoi Mshop ?', 'listings.title': 'Annonces recentes', 'listings.viewall': 'Voir tout' },
+            ln: { 'hero.badge': 'Zando ya motema', 'hero.title1': 'Connecter les producteurs', 'hero.title2': 'na Motema', 'search.placeholder': 'Manioc, cafe, mais...', 'search.button': 'Luka', 'cat.all': 'Nyonso', 'features.title': 'Mpo na nini Mabeleshop?', 'listings.title': 'Biloko ya sika', 'listings.viewall': 'Tala nyonso' },
+            en: { 'hero.badge': 'Trusted Marketplace', 'hero.title1': 'Buy, Sell', 'hero.title2': 'with Trust', 'search.placeholder': 'Cassava, coffee, maize...', 'search.button': 'Search', 'cat.all': 'All', 'features.title': 'Why Mabeleshop?', 'listings.title': 'Recent listings', 'listings.viewall': 'View all' }
         };
 
         function renderListings(filter = 'all') {
@@ -1025,7 +1025,7 @@
 
         function changeLang(lang) {
             currentLang = lang;
-            localStorage.setItem('sozando_lang', lang);
+            localStorage.setItem('mabeleshop_lang', lang);
             applyTranslations();
         }
 
@@ -1036,7 +1036,7 @@
 
         function toggleDataMode() {
             dataMode = dataMode === 'normal' ? 'eco' : 'normal';
-            localStorage.setItem('sozando_datamode', dataMode);
+            localStorage.setItem('mabeleshop_datamode', dataMode);
             document.getElementById('dataModeToggle').classList.toggle('eco', dataMode === 'eco');
             document.getElementById('dataModeLabel').textContent = dataMode === 'eco' ? 'Mode Eco' : 'Mode Normal';
         }

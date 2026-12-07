@@ -1,4 +1,16 @@
 import Stripe from "stripe";
+import {
+  MOBILE_MONEY_PROVIDERS,
+  createMobileMoneyIntent,
+  normalizeDrcPhone,
+} from "./mobile-money";
+
+export {
+  MOBILE_MONEY_PROVIDERS,
+  createMobileMoneyIntent,
+  normalizeDrcPhone,
+};
+export type { MobileMoneyIntent, MobileMoneyProvider } from "./mobile-money";
 
 function getStripeClient(): Stripe {
   const key = process.env.STRIPE_SECRET_KEY;

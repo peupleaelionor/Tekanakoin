@@ -63,7 +63,7 @@ export function Sidebar() {
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
           {!collapsed && (
             <Link href="/" className="text-xl font-bold tracking-tight text-white">
-              SOZANDO
+              Mabeleshop
             </Link>
           )}
           <button
@@ -109,7 +109,7 @@ export function Sidebar() {
         {/* Footer */}
         <div className="border-t border-white/10 p-4">
           {!collapsed && (
-            <p className="text-xs text-slate-500">© 2024 SOZANDO Admin</p>
+            <p className="text-xs text-slate-500">© {new Date().getFullYear()} Mshop</p>
           )}
         </div>
       </aside>

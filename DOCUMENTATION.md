@@ -1,8 +1,8 @@
-# SOZANDO - Documentation des 12 Systèmes Intelligents
+# MABELESHOP - Documentation des 12 Systèmes Intelligents
 
 ## Vue d'ensemble
 
-Le site web soZando intègre les 12 Systèmes Intelligents conçus pour créer une plateforme de commerce digital fiable et adaptée aux réalités africaines.
+Le site web Mabeleshop intègre les 12 Systèmes Intelligents conçus pour créer une plateforme de commerce digital fiable et adaptée aux réalités africaines.
 
 ---
 
@@ -11,7 +11,7 @@ Le site web soZando intègre les 12 Systèmes Intelligents conçus pour créer u
 **But** : Réduire les faux vendeurs en 30 secondes.
 
 **Fonctionnement** :
-- À la première annonce, soZando génère un code unique à 6 caractères (ex: TKK678)
+- À la première annonce, Mabeleshop génère un code unique à 6 caractères (ex: TKK678)
 - Le vendeur doit prendre une photo de son produit avec ce code affiché
 - Les bots et arnaqueurs sont éliminés
 - Les vrais vendeurs obtiennent le badge "Vendeur vérifié"
@@ -203,8 +203,8 @@ Le site web soZando intègre les 12 Systèmes Intelligents conçus pour créer u
 | Fichier | Description |
 |---------|-------------|
 | `index.html` | Site web complet avec les 12 systèmes |
-| `Logo.png` | Logo soZando principal |
-| `Logo2.png` | Logo soZando alternatif |
+| `Logo.png` | Logo Mabeleshop principal |
+| `Logo2.png` | Logo Mabeleshop alternatif |
 | `vercel.json` | Configuration pour déploiement Vercel |
 | `DOCUMENTATION.md` | Ce fichier |
 
@@ -215,14 +215,14 @@ Le site web soZando intègre les 12 Systèmes Intelligents conçus pour créer u
 ### Vercel
 
 ```bash
-cd /home/ubuntu/sozando-brain
+cd /home/ubuntu/mabeleshop-brain
 vercel --prod
 ```
 
 ### Serveur HTTP simple
 
 ```bash
-cd /home/ubuntu/sozando-brain
+cd /home/ubuntu/mabeleshop-brain
 python3 -m http.server 8002
 ```
 
@@ -230,7 +230,7 @@ python3 -m http.server 8002
 
 ## Backend Railway
 
-**URL** : https://sozando-backend-production.up.railway.app
+**URL** : https://mabeleshop-backend-production.up.railway.app
 
 Le site est configuré pour se connecter au backend Railway. Les routes API sont définies dans la variable `API_URL`.
 
@@ -249,4 +249,4 @@ Le site est configuré pour se connecter au backend Railway. Les routes API sont
 
 ## Contact
 
-Pour toute question technique, contactez l'équipe soZando.
+Pour toute question technique, contactez l'équipe Mabeleshop.

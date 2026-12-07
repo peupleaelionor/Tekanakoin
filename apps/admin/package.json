@@ -1,5 +1,5 @@
 {
-  "name": "@sozando/admin",
+  "name": "@mabeleshop/admin",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -9,9 +9,9 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@sozando/database": "workspace:*",
-    "@sozando/ui": "workspace:*",
-    "@sozando/auth": "workspace:*",
+    "@mabeleshop/database": "workspace:*",
+    "@mabeleshop/ui": "workspace:*",
+    "@mabeleshop/auth": "workspace:*",
     "@tanstack/react-query": "^5.51.0",
     "lucide-react": "^0.400.0",
     "next": "15.3.9",

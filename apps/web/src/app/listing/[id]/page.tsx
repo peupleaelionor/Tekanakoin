@@ -5,35 +5,17 @@ import {
   Heart,
   Share2,
   MessageSquare,
-  ShoppingBag,
   Star,
-  Shield,
   ChevronLeft,
   ChevronRight,
   Clock,
   Flag,
 } from "lucide-react";
-import { sampleListings } from "@/lib/sample-data";
+import { sampleListings, categoryLabels, qualityLabels, sellerTypeLabels, unitLabels } from "@/lib/sample-data";
 import { formatPrice, timeAgo } from "@/lib/utils";
 import { ListingCard } from "@/components/listings/listing-card";
+import { MobileMoneyPanel } from "@/components/payments/mobile-money-panel";
 
-const conditionLabels: Record<string, string> = {
-  new: "Neuf",
-  like_new: "Comme neuf",
-  good: "Bon état",
-  fair: "État correct",
-};
-
-const categoryLabels: Record<string, string> = {
-  vehicles: "Véhicules",
-  real_estate: "Immobilier",
-  phones: "Téléphones",
-  electronics: "Électronique",
-  fashion: "Mode",
-  services: "Services",
-  furniture: "Meubles",
-  other: "Autres",
-};
 
 export default async function ListingDetailPage({
   params,
@@ -45,6 +27,7 @@ export default async function ListingDetailPage({
   const similarListings = sampleListings
     .filter((l) => l.id !== listing.id && l.category === listing.category)
     .slice(0, 4);
+  const unit = unitLabels[listing.unit] || listing.unit;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
@@ -123,8 +106,11 @@ export default async function ListingDetailPage({
                   <span className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
                     {categoryLabels[listing.category] || listing.category}
                   </span>
-                  <span className="rounded-lg bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-700">
-                    {conditionLabels[listing.condition] || listing.condition}
+                  <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800">
+                    {sellerTypeLabels[listing.sellerType]}
+                  </span>
+                  <span className="rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800">
+                    {qualityLabels[listing.condition]}
                   </span>
                   <span className="flex items-center gap-1 text-sm text-gray-500">
                     <Clock className="h-3.5 w-3.5" />
@@ -144,11 +130,15 @@ export default async function ListingDetailPage({
 
             <div className="mt-4 flex items-center gap-2 text-sm text-gray-500">
               <MapPin className="h-4 w-4" />
-              {listing.district}, {listing.city}
+              {listing.district}, {listing.city} · {listing.province}
             </div>
+            <p className="mt-3 text-sm text-gray-600">
+              {listing.quantity} {unit} disponibles
+            </p>
 
             <p className="mt-4 text-3xl font-bold text-gray-900">
               {formatPrice(listing.price, listing.currency)}
+              <span className="text-base font-medium text-gray-500"> / {unit}</span>
             </p>
           </div>
 
@@ -174,30 +164,27 @@ export default async function ListingDetailPage({
           {/* Price Card - Mobile visible, desktop sticky */}
           <div className="sticky top-24 space-y-6">
             {/* Action Buttons */}
-            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <p className="text-2xl font-bold text-gray-900">
-                {formatPrice(listing.price, listing.currency)}
-              </p>
-              <div className="mt-5 space-y-3">
-                <button className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white shadow-lg shadow-primary-600/25 transition-all hover:bg-primary-700 hover:shadow-xl">
-                  <MessageSquare className="h-4 w-4" />
-                  Contacter le vendeur
-                </button>
-                <button className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent-500 text-sm font-semibold text-gray-900 shadow-lg shadow-accent-500/25 transition-all hover:bg-accent-400 hover:shadow-xl">
-                  <ShoppingBag className="h-4 w-4" />
-                  Acheter
-                </button>
-              </div>
-              <div className="mt-4 flex items-center justify-center gap-1.5 text-xs text-gray-400">
-                <Shield className="h-3.5 w-3.5" />
-                Transaction sécurisée par SOZANDO
-              </div>
-            </div>
+            <MobileMoneyPanel
+              amount={listing.price}
+              currency={listing.currency}
+              listingId={listing.id}
+              quantity={listing.quantity}
+              unitLabel={unit}
+            />
+            <a
+              href="/messages"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-800"
+            >
+              <MessageSquare className="h-4 w-4" />
+              Contacter {sellerTypeLabels[listing.sellerType].toLowerCase()}
+            </a>
 
             {/* Seller Card */}
             {listing.seller && (
               <div className="rounded-2xl border border-gray-200 bg-white p-6">
-                <h3 className="text-sm font-semibold text-gray-900">Vendeur</h3>
+                <h3 className="text-sm font-semibold text-gray-900">
+                  {sellerTypeLabels[listing.sellerType]}
+                </h3>
                 <div className="mt-4 flex items-center gap-3">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 text-lg font-semibold text-primary-700">
                     {listing.seller.name.charAt(0)}
@@ -238,10 +225,10 @@ export default async function ListingDetailPage({
                 Conseils de sécurité
               </h4>
               <ul className="mt-2 space-y-1.5 text-xs text-amber-700">
-                <li>• Rencontrez le vendeur dans un lieu public</li>
-                <li>• Vérifiez l&apos;article avant de payer</li>
-                <li>• Utilisez le paiement sécurisé SOZANDO</li>
-                <li>• Ne partagez pas vos informations bancaires</li>
+                <li>• Vérifiez la quantité avant l'enlèvement</li>
+                <li>• Confirmez la qualité sur place</li>
+                <li>• Le mobile money n'est pas encore débité</li>
+                <li>• Ne partagez jamais votre code PIN</li>
               </ul>
             </div>
           </div>
@@ -256,19 +243,7 @@ export default async function ListingDetailPage({
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {similarListings.map((l) => (
-              <ListingCard
-                key={l.id}
-                id={l.id}
-                title={l.title}
-                price={l.price}
-                currency={l.currency}
-                images={l.images}
-                city={l.city}
-                district={l.district}
-                category={l.category}
-                condition={l.condition}
-                createdAt={l.createdAt}
-              />
+              <ListingCard key={l.id} listing={l} />
             ))}
           </div>
         </section>

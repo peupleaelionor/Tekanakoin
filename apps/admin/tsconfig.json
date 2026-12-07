@@ -16,9 +16,9 @@
     "plugins": [{ "name": "next" }],
     "paths": {
       "@/*": ["./src/*"],
-      "@sozando/ui": ["../../packages/ui/src"],
-      "@sozando/database": ["../../packages/database/src"],
-      "@sozando/auth": ["../../packages/auth/src"]
+      "@mabeleshop/ui": ["../../packages/ui/src"],
+      "@mabeleshop/database": ["../../packages/database/src"],
+      "@mabeleshop/auth": ["../../packages/auth/src"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

@@ -14,7 +14,7 @@
     "jsx": "preserve",
     "incremental": true,
     "paths": {
-      "@sozando/*": ["./packages/*/src"]
+      "@mabeleshop/*": ["./packages/*/src"]
     }
   },
   "exclude": ["node_modules"]

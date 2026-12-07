@@ -77,7 +77,7 @@ export async function generateListingDescription(params: {
   const messages: AIMessage[] = [
     {
       role: "system",
-      content: `You are an AI assistant for the SOZANDO marketplace. Generate compelling product listings in ${lang === "fr" ? "French" : lang === "ln" ? "Lingala" : "English"}. Be concise and professional.`,
+      content: `You are an AI assistant for Mabeleshop, an agricultural marketplace for the DRC. Generate concise listing descriptions in ${lang === "fr" ? "French" : lang === "ln" ? "Lingala" : "English"} for farm lots (crop, quantity, unit, province, quality).`,
     },
     {
       role: "user",
@@ -102,7 +102,7 @@ export async function estimatePrice(params: {
   const messages: AIMessage[] = [
     {
       role: "system",
-      content: "You are a price estimation AI for the SOZANDO marketplace in Africa and Europe. Return JSON with: estimatedPrice (number), currency (string), confidence (0-1), reasoning (string).",
+      content: "You are a price estimation AI for Mabeleshop, an agricultural marketplace in the DRC. Return JSON with: estimatedPrice (number, per unit), currency (CDF or USD), confidence (0-1), reasoning (string).",
     },
     {
       role: "user",

@@ -1,294 +1,358 @@
 "use client";
 
-import { useState } from "react";
-import { Upload, Sparkles, DollarSign, ChevronDown } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ChevronDown, Upload } from "lucide-react";
+import {
+  categoryLabels,
+  paymentMethodLabels,
+  provinces,
+  qualityLabels,
+  sellerTypeLabels,
+  unitLabels,
+} from "@/lib/sample-data";
 
-const categoriesOptions = [
-  { value: "", label: "Sélectionner une catégorie" },
-  { value: "vehicles", label: "Véhicules" },
-  { value: "real_estate", label: "Immobilier" },
-  { value: "phones", label: "Téléphones" },
-  { value: "electronics", label: "Électronique" },
-  { value: "fashion", label: "Mode" },
-  { value: "services", label: "Services" },
-  { value: "furniture", label: "Meubles" },
-  { value: "other", label: "Autres" },
-];
-
-const conditionOptions = [
-  { value: "", label: "Sélectionner l'état" },
-  { value: "new", label: "Neuf" },
-  { value: "like_new", label: "Comme neuf" },
-  { value: "good", label: "Bon état" },
-  { value: "fair", label: "État correct" },
-];
-
-const currencyOptions = [
-  { value: "USD", label: "USD ($)" },
-  { value: "EUR", label: "EUR (€)" },
-  { value: "CDF", label: "CDF (FC)" },
-];
-
-const countryOptions = [
-  { value: "", label: "Sélectionner un pays" },
-  { value: "CD", label: "RD Congo" },
-  { value: "CG", label: "Congo-Brazzaville" },
-  { value: "FR", label: "France" },
-];
+const roles = ["producer", "cooperative", "buyer"] as const;
 
 export default function SellPage() {
+  const [role, setRole] = useState<(typeof roles)[number]>("producer");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("");
-  const [condition, setCondition] = useState("");
+  const [category, setCategory] = useState("manioc");
+  const [quality, setQuality] = useState("dried");
+  const [quantity, setQuantity] = useState("10");
+  const [unit, setUnit] = useState("sac");
   const [price, setPrice] = useState("");
-  const [currency, setCurrency] = useState("USD");
+  const [currency, setCurrency] = useState("CDF");
+  const [province, setProvince] = useState("Kinshasa");
   const [city, setCity] = useState("");
   const [district, setDistrict] = useState("");
-  const [country, setCountry] = useState("");
+  const [payments, setPayments] = useState<string[]>(["airtel_money", "cash"]);
+  const [photos, setPhotos] = useState<string[]>([]);
+  const [sent, setSent] = useState(false);
+
+  const preview = useMemo(
+    () =>
+      photos.length
+        ? photos
+        : [],
+    [photos]
+  );
+
+  function togglePayment(id: string) {
+    setPayments((current) =>
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id]
+    );
+  }
+
+  function onPhotos(files: FileList | null) {
+    if (!files) return;
+    const next = Array.from(files)
+      .slice(0, 6)
+      .map((file) => URL.createObjectURL(file));
+    setPhotos(next);
+  }
+
+  if (sent) {
+    return (
+      <div className="mx-auto max-w-xl px-4 py-16 text-center">
+        <div className="rounded-3xl border border-primary-100 bg-primary-50 p-8">
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary-700">
+            Annonce préparée
+          </p>
+          <h1 className="mt-2 text-2xl font-bold text-gray-900">{title}</h1>
+          <p className="mt-3 text-sm leading-relaxed text-gray-600">
+            {sellerTypeLabels[role]} · {quantity} {unitLabels[unit]} ·{" "}
+            {categoryLabels[category]} · {city || province}. Le paiement{" "}
+            {payments
+              .map((id) => paymentMethodLabels[id])
+              .filter(Boolean)
+              .join(", ") || "à convenir"}{" "}
+            est noté. La publication en ligne sera branchée sur la base ensuite.
+          </p>
+          <button
+            type="button"
+            onClick={() => setSent(false)}
+            className="mt-6 h-12 rounded-xl bg-primary-700 px-6 text-sm font-semibold text-white"
+          >
+            Modifier l'annonce
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Page Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Publier une annonce</h1>
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+      <div className="mb-6">
+        <p className="text-sm font-medium text-primary-700">Mabeleshop</p>
+        <h1 className="mt-1 text-3xl font-bold text-gray-900">
+          Publier un lot agricole
+        </h1>
         <p className="mt-1 text-gray-500">
-          Remplissez les informations pour créer votre annonce
+          Quantité, province et moyen de paiement. Pensé pour le téléphone.
         </p>
       </div>
 
-      <div className="space-y-8">
-        {/* Image Upload */}
-        <section className="rounded-2xl border border-gray-200 bg-white p-6">
-          <h2 className="text-lg font-semibold text-gray-900">Photos</h2>
-          <p className="mt-1 text-sm text-gray-500">
-            Ajoutez jusqu&apos;à 10 photos de votre article
+      <div className="space-y-6">
+        <section className="rounded-2xl border border-gray-200 bg-white p-5">
+          <h2 className="text-base font-semibold text-gray-900">Vous êtes</h2>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {roles.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setRole(item)}
+                className={`min-h-12 rounded-xl border px-2 text-sm font-semibold ${
+                  role === item
+                    ? "border-primary-700 bg-primary-50 text-primary-800"
+                    : "border-gray-200 text-gray-600"
+                }`}
+              >
+                {sellerTypeLabels[item]}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-gray-500">
+            {role === "buyer"
+              ? "Décrivez le lot que vous cherchez."
+              : "Décrivez ce que vous mettez en vente."}
           </p>
-          <div className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-5">
-            <button className="flex aspect-square flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 transition-colors hover:border-primary-400 hover:bg-primary-50">
-              <Upload className="h-6 w-6 text-gray-400" />
-              <span className="mt-1 text-xs text-gray-500">Ajouter</span>
-            </button>
-            {[...Array(4)].map((_, i) => (
-              <div
-                key={i}
-                className="aspect-square rounded-2xl border border-gray-200 bg-gray-50"
+        </section>
+
+        <section className="rounded-2xl border border-gray-200 bg-white p-5">
+          <h2 className="text-base font-semibold text-gray-900">Photos</h2>
+          <p className="mt-1 text-sm text-gray-500">
+            Jusqu'à 6 photos du lot, du sac ou du champ.
+          </p>
+          <label className="mt-4 flex min-h-28 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center">
+            <Upload className="h-6 w-6 text-gray-400" />
+            <span className="mt-2 text-sm text-gray-600">
+              Touchez pour ajouter des photos
+            </span>
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              className="sr-only"
+              onChange={(event) => onPhotos(event.target.files)}
+            />
+          </label>
+          {preview.length > 0 && (
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {preview.map((src) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt=""
+                  className="aspect-square rounded-xl object-cover"
+                />
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5">
+          <h2 className="text-base font-semibold text-gray-900">Le lot</h2>
+          <Field label="Titre">
+            <input
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+              placeholder={
+                role === "buyer"
+                  ? "ex: Recherche 10 tonnes de maïs jaune"
+                  : "ex: Manioc séché, 40 sacs"
+              }
+              className={inputClass}
+            />
+          </Field>
+          <Field label="Description">
+            <textarea
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+              rows={4}
+              placeholder="Origine, séchage, calendrier d'enlèvement…"
+              className="w-full rounded-xl border border-gray-200 px-4 py-3 text-base outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20"
+            />
+          </Field>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Culture">
+              <Select value={category} onChange={setCategory}>
+                {Object.entries(categoryLabels).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            <Field label="Qualité">
+              <Select value={quality} onChange={setQuality}>
+                {Object.entries(qualityLabels).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-gray-200 bg-white p-5">
+          <h2 className="text-base font-semibold text-gray-900">
+            Quantité et prix
+          </h2>
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <Field label="Quantité">
+              <input
+                inputMode="decimal"
+                value={quantity}
+                onChange={(event) => setQuantity(event.target.value)}
+                className={inputClass}
               />
+            </Field>
+            <Field label="Unité">
+              <Select value={unit} onChange={setUnit}>
+                {Object.entries(unitLabels).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          </div>
+          <div className="mt-4 flex gap-3">
+            <Field label="Prix par unité">
+              <input
+                inputMode="decimal"
+                value={price}
+                onChange={(event) => setPrice(event.target.value)}
+                placeholder="0"
+                className={inputClass}
+              />
+            </Field>
+            <div className="w-28">
+              <Field label="Devise">
+                <Select value={currency} onChange={setCurrency}>
+                  <option value="CDF">CDF</option>
+                  <option value="USD">USD</option>
+                </Select>
+              </Field>
+            </div>
+          </div>
+        </section>
+
+        <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5">
+          <h2 className="text-base font-semibold text-gray-900">
+            Où se trouve le lot
+          </h2>
+          <Field label="Province">
+            <Select value={province} onChange={setProvince}>
+              {provinces.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Ville">
+              <input
+                value={city}
+                onChange={(event) => setCity(event.target.value)}
+                placeholder="ex: Kikwit"
+                className={inputClass}
+              />
+            </Field>
+            <Field label="Commune ou quartier">
+              <input
+                value={district}
+                onChange={(event) => setDistrict(event.target.value)}
+                placeholder="ex: Lukemi"
+                className={inputClass}
+              />
+            </Field>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-gray-200 bg-white p-5">
+          <h2 className="text-base font-semibold text-gray-900">
+            Paiement accepté
+          </h2>
+          <p className="mt-1 text-sm text-gray-500">
+            Airtel Money, Orange Money et M-Pesa sont préparés. Aucun débit
+            tant que l'opérateur n'est pas connecté.
+          </p>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+            {Object.entries(paymentMethodLabels).map(([id, label]) => (
+              <label
+                key={id}
+                className="flex min-h-12 items-center gap-3 rounded-xl border border-gray-200 px-3 text-sm font-medium text-gray-800"
+              >
+                <input
+                  type="checkbox"
+                  checked={payments.includes(id)}
+                  onChange={() => togglePayment(id)}
+                  className="h-5 w-5 accent-green-800"
+                />
+                {label}
+              </label>
             ))}
           </div>
         </section>
 
-        {/* Basic Info */}
-        <section className="rounded-2xl border border-gray-200 bg-white p-6">
-          <h2 className="text-lg font-semibold text-gray-900">
-            Informations de base
-          </h2>
-
-          <div className="mt-6 space-y-5">
-            {/* Title */}
-            <div>
-              <label
-                htmlFor="title"
-                className="mb-1.5 block text-sm font-medium text-gray-700"
-              >
-                Titre de l&apos;annonce
-              </label>
-              <input
-                id="title"
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="ex: iPhone 13 Pro Max 256GB"
-                className="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20"
-              />
-            </div>
-
-            {/* Description */}
-            <div>
-              <div className="mb-1.5 flex items-center justify-between">
-                <label
-                  htmlFor="description"
-                  className="block text-sm font-medium text-gray-700"
-                >
-                  Description
-                </label>
-                <button className="inline-flex items-center gap-1 rounded-lg bg-purple-50 px-2.5 py-1 text-xs font-medium text-purple-700 transition-colors hover:bg-purple-100">
-                  <Sparkles className="h-3 w-3" />
-                  Générer avec l&apos;IA
-                </button>
-              </div>
-              <textarea
-                id="description"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Décrivez votre article en détail..."
-                rows={5}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20"
-              />
-            </div>
-
-            {/* Category & Condition */}
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="category"
-                  className="mb-1.5 block text-sm font-medium text-gray-700"
-                >
-                  Catégorie
-                </label>
-                <div className="relative">
-                  <select
-                    id="category"
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    className="h-11 w-full appearance-none rounded-xl border border-gray-200 bg-white px-4 pr-10 text-sm text-gray-700 outline-none transition-colors focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20"
-                  >
-                    {categoriesOptions.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-                </div>
-              </div>
-              <div>
-                <label
-                  htmlFor="condition"
-                  className="mb-1.5 block text-sm font-medium text-gray-700"
-                >
-                  État
-                </label>
-                <div className="relative">
-                  <select
-                    id="condition"
-                    value={condition}
-                    onChange={(e) => setCondition(e.target.value)}
-                    className="h-11 w-full appearance-none rounded-xl border border-gray-200 bg-white px-4 pr-10 text-sm text-gray-700 outline-none transition-colors focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20"
-                  >
-                    {conditionOptions.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Price */}
-        <section className="rounded-2xl border border-gray-200 bg-white p-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-gray-900">Prix</h2>
-            <button className="inline-flex items-center gap-1 rounded-lg bg-purple-50 px-2.5 py-1 text-xs font-medium text-purple-700 transition-colors hover:bg-purple-100">
-              <DollarSign className="h-3 w-3" />
-              Estimer avec l&apos;IA
-            </button>
-          </div>
-          <div className="mt-4 flex gap-3">
-            <div className="relative flex-1">
-              <input
-                type="number"
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-                placeholder="0"
-                className="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20"
-              />
-            </div>
-            <div className="relative">
-              <select
-                value={currency}
-                onChange={(e) => setCurrency(e.target.value)}
-                className="h-11 appearance-none rounded-xl border border-gray-200 bg-white px-4 pr-10 text-sm font-medium text-gray-700 outline-none transition-colors focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20"
-              >
-                {currencyOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-            </div>
-          </div>
-        </section>
-
-        {/* Location */}
-        <section className="rounded-2xl border border-gray-200 bg-white p-6">
-          <h2 className="text-lg font-semibold text-gray-900">Localisation</h2>
-          <div className="mt-4 space-y-5">
-            <div>
-              <label
-                htmlFor="country"
-                className="mb-1.5 block text-sm font-medium text-gray-700"
-              >
-                Pays
-              </label>
-              <div className="relative">
-                <select
-                  id="country"
-                  value={country}
-                  onChange={(e) => setCountry(e.target.value)}
-                  className="h-11 w-full appearance-none rounded-xl border border-gray-200 bg-white px-4 pr-10 text-sm text-gray-700 outline-none transition-colors focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20"
-                >
-                  {countryOptions.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-              </div>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="city"
-                  className="mb-1.5 block text-sm font-medium text-gray-700"
-                >
-                  Ville
-                </label>
-                <input
-                  id="city"
-                  type="text"
-                  value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                  placeholder="ex: Kinshasa"
-                  className="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="district"
-                  className="mb-1.5 block text-sm font-medium text-gray-700"
-                >
-                  Commune / Quartier
-                </label>
-                <input
-                  id="district"
-                  type="text"
-                  value={district}
-                  onChange={(e) => setDistrict(e.target.value)}
-                  placeholder="ex: Gombe"
-                  className="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Submit */}
-        <div className="flex gap-4">
-          <button className="h-12 flex-1 rounded-xl bg-primary-600 text-sm font-semibold text-white shadow-lg shadow-primary-600/25 transition-all hover:bg-primary-700 hover:shadow-xl">
-            Publier l&apos;annonce
-          </button>
-          <button className="h-12 rounded-xl border border-gray-200 bg-white px-6 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">
-            Brouillon
-          </button>
-        </div>
+        <button
+          type="button"
+          disabled={!title.trim() || !price.trim() || !city.trim()}
+          onClick={() => setSent(true)}
+          className="h-12 w-full rounded-xl bg-primary-700 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-gray-300"
+        >
+          {role === "buyer" ? "Publier la demande" : "Publier l'offre"}
+        </button>
       </div>
+    </div>
+  );
+}
+
+const inputClass =
+  "h-12 w-full rounded-xl border border-gray-200 px-4 text-base outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20";
+
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="block flex-1">
+      <span className="mb-1.5 block text-sm font-medium text-gray-700">
+        {label}
+      </span>
+      {children}
+    </label>
+  );
+}
+
+function Select({
+  value,
+  onChange,
+  children,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="relative">
+      <select
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className={`${inputClass} appearance-none pr-10`}
+      >
+        {children}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
     </div>
   );
 }
