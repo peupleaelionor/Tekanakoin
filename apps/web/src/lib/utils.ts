@@ -13,10 +13,11 @@ export function formatPrice(price: number, currency: string): string {
     XAF: { locale: "fr-CM", code: "XAF" },
   };
   const config = currencyMap[currency] || { locale: "en-US", code: currency };
+  const whole = currency === "CDF" || Number.isInteger(price);
   return new Intl.NumberFormat(config.locale, {
     style: "currency",
     currency: config.code,
-    maximumFractionDigits: 0,
+    maximumFractionDigits: whole ? 0 : 2,
   }).format(price);
 }
 
