@@ -16,15 +16,15 @@
     "plugins": [{ "name": "next" }],
     "paths": {
       "@/*": ["./src/*"],
-      "@sozando/ui": ["../../packages/ui/src"],
-      "@sozando/database": ["../../packages/database/src"],
-      "@sozando/auth": ["../../packages/auth/src"],
-      "@sozando/search": ["../../packages/search/src"],
-      "@sozando/payments": ["../../packages/payments/src"],
-      "@sozando/ai": ["../../packages/ai/src"],
-      "@sozando/chat": ["../../packages/chat/src"],
-      "@sozando/analytics": ["../../packages/analytics/src"],
-      "@sozando/notifications": ["../../packages/notifications/src"]
+      "@mabeleshop/ui": ["../../packages/ui/src"],
+      "@mabeleshop/database": ["../../packages/database/src"],
+      "@mabeleshop/auth": ["../../packages/auth/src"],
+      "@mabeleshop/search": ["../../packages/search/src"],
+      "@mabeleshop/payments": ["../../packages/payments/src"],
+      "@mabeleshop/ai": ["../../packages/ai/src"],
+      "@mabeleshop/chat": ["../../packages/chat/src"],
+      "@mabeleshop/analytics": ["../../packages/analytics/src"],
+      "@mabeleshop/notifications": ["../../packages/notifications/src"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

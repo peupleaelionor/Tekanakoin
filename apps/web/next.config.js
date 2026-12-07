@@ -1,15 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: [
-    "@sozando/ui",
-    "@sozando/database",
-    "@sozando/auth",
-    "@sozando/search",
-    "@sozando/payments",
-    "@sozando/ai",
-    "@sozando/chat",
-    "@sozando/analytics",
-    "@sozando/notifications",
+    "@mabeleshop/ui",
+    "@mabeleshop/database",
+    "@mabeleshop/auth",
+    "@mabeleshop/search",
+    "@mabeleshop/payments",
+    "@mabeleshop/ai",
+    "@mabeleshop/chat",
+    "@mabeleshop/analytics",
+    "@mabeleshop/notifications",
   ],
   images: {
     remotePatterns: [

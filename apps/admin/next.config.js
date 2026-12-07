@@ -1,9 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: [
-    "@sozando/ui",
-    "@sozando/database",
-    "@sozando/auth",
+    "@mabeleshop/ui",
+    "@mabeleshop/database",
+    "@mabeleshop/auth",
   ],
   experimental: {
     optimizePackageImports: ["lucide-react"],

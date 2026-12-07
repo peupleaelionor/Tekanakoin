@@ -12,8 +12,8 @@ const statusColors: Record<ListingStatus, string> = {
 const listings = [
   {
     id: "1",
-    image: "📱",
-    title: "iPhone 14 Pro Max 256GB",
+    image: "🌿",
+    title: "Manioc séché — 40 sacs",
     seller: "Jean Mukendi",
     price: "$850",
     status: "Active" as ListingStatus,
@@ -21,8 +21,8 @@ const listings = [
   },
   {
     id: "2",
-    image: "🚗",
-    title: "Toyota Land Cruiser 2020",
+    image: "🌽",
+    title: "Maïs jaune — 12 tonnes",
     seller: "Patrick Lunda",
     price: "$35,000",
     status: "Active" as ListingStatus,
@@ -30,8 +30,8 @@ const listings = [
   },
   {
     id: "3",
-    image: "🏠",
-    title: "3BR Apartment in Gombe",
+    image: "🍫",
+    title: "Cacao fermenté grade export",
     seller: "Marie Kabongo",
     price: "$1,200/mo",
     status: "Draft" as ListingStatus,
@@ -39,8 +39,8 @@ const listings = [
   },
   {
     id: "4",
-    image: "💻",
-    title: "MacBook Pro M3 2023",
+    image: "☕",
+    title: "Café Arabica Kivu 600 kg",
     seller: "Claude Tshisekedi",
     price: "$1,450",
     status: "Sold" as ListingStatus,
@@ -48,8 +48,8 @@ const listings = [
   },
   {
     id: "5",
-    image: "👗",
-    title: "Designer Dress Collection",
+    image: "🍍",
+    title: "Ananas pain de sucre",
     seller: "Sophie Mwamba",
     price: "$250",
     status: "Hidden" as ListingStatus,
@@ -57,8 +57,8 @@ const listings = [
   },
   {
     id: "6",
-    image: "🪑",
-    title: "Modern Office Desk Set",
+    image: "🛢️",
+    title: "Huile de palme rouge",
     seller: "Albert Ngoy",
     price: "$380",
     status: "Active" as ListingStatus,
@@ -95,11 +95,11 @@ export default function ListingsPage() {
         </select>
         <select className="h-10 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
           <option value="">All Categories</option>
-          <option value="vehicles">Vehicles</option>
-          <option value="real-estate">Real Estate</option>
-          <option value="phones">Phones</option>
-          <option value="electronics">Electronics</option>
-          <option value="fashion">Fashion</option>
+          <option value="manioc">Manioc</option>
+          <option value="mais">Maïs</option>
+          <option value="cacao">Cacao</option>
+          <option value="cafe">Café</option>
+          <option value="fruits">Fruits</option>
         </select>
       </div>
 

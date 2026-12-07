@@ -5,27 +5,29 @@ import { Footer } from "@/components/layout/footer";
 import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {
-  title: "SOZANDO - Marketplace for Africa & Europe",
+  title: "Mabeleshop — Marketplace agricole pour la RDC",
   description:
-    "The modern marketplace connecting Africa and Europe. Buy and sell with confidence in DR Congo, France, Congo-Brazzaville, and beyond.",
+    "Mshop connecte les producteurs congolais, les coopératives et les acheteurs. Manioc, maïs, cacao, café, fruits et légumes. Lancé depuis la France.",
   keywords: [
-    "marketplace",
-    "Africa",
-    "Europe",
-    "Congo",
-    "France",
-    "buy",
-    "sell",
-    "SOZANDO",
+    "Mabeleshop",
+    "Mshop",
+    "marketplace agricole",
+    "RDC",
+    "producteurs congolais",
+    "manioc",
+    "cacao",
+    "café",
+    "mobile money",
   ],
   manifest: "/manifest.json",
+  applicationName: "Mabeleshop",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#2563eb",
+  themeColor: "#166534",
 };
 
 export default function RootLayout({

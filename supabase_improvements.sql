@@ -1,5 +1,5 @@
 -- =====================================================
--- SOZANDO - AMÉLIORATIONS SUPABASE (A + B)
+-- MABELESHOP - AMÉLIORATIONS SUPABASE (A + B)
 -- Exécutez ce fichier dans le SQL Editor de Supabase
 -- =====================================================
 

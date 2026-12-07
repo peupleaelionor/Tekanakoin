@@ -13,7 +13,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "paths": {
-      "@sozando/*": ["../../packages/*/src"]
+      "@mabeleshop/*": ["../../packages/*/src"]
     }
   },
   "include": ["src/**/*"],

@@ -29,14 +29,14 @@ const reports = [
   {
     id: "3",
     reporter: "Sophie Mwamba",
-    reportedItem: "iPhone 13 Listing #4521",
-    reason: "Misleading photos — product doesn't match",
+    reportedItem: "Manioc listing #4521",
+    reason: "Poids annoncé différent du lot",
     status: "Reviewed" as ReportStatus,
     date: "2024-01-13",
   },
   {
     id: "4",
-    reporter: "Claude Tshisekedi",
+    reporter: "Claude Mbuyi",
     reportedItem: "User: SpamBot99",
     reason: "Spamming multiple listings with same content",
     status: "Action Taken" as ReportStatus,
@@ -45,7 +45,7 @@ const reports = [
   {
     id: "5",
     reporter: "Albert Ngoy",
-    reportedItem: "Furniture Listing #7823",
+    reportedItem: "Huile de palme #7823",
     reason: "Inappropriate content in description",
     status: "Dismissed" as ReportStatus,
     date: "2024-01-11",
@@ -53,8 +53,8 @@ const reports = [
   {
     id: "6",
     reporter: "Jean Mukendi",
-    reportedItem: "Car Listing #3201",
-    reason: "Stolen vehicle — plates match police report",
+    reportedItem: "Maïs listing #3201",
+    reason: "Quantité gonflée par rapport au stock",
     status: "Pending" as ReportStatus,
     date: "2024-01-10",
   },
