@@ -28,7 +28,11 @@ export default function SellPage() {
   const [district, setDistrict] = useState("");
   const [payments, setPayments] = useState<string[]>(["airtel_money", "cash"]);
   const [photos, setPhotos] = useState<string[]>([]);
+  const [files, setFiles] = useState<File[]>([]);
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState("");
+  const [formError, setFormError] = useState("");
 
   const preview = useMemo(
     () =>
@@ -46,12 +50,58 @@ export default function SellPage() {
     );
   }
 
-  function onPhotos(files: FileList | null) {
-    if (!files) return;
-    const next = Array.from(files)
-      .slice(0, 6)
-      .map((file) => URL.createObjectURL(file));
-    setPhotos(next);
+  function onPhotos(list: FileList | null) {
+    if (!list) return;
+    const next = Array.from(list).slice(0, 6);
+    setFiles(next);
+    setPhotos(next.map((file) => URL.createObjectURL(file)));
+  }
+
+  async function publish() {
+    setBusy(true);
+    setFormError("");
+    const images: string[] = [];
+    for (const file of files) {
+      const body = new FormData();
+      body.append("file", file);
+      const response = await fetch("/api/upload", { method: "POST", body });
+      const data = await response.json().catch(() => null);
+      if (response.ok && data?.url) images.push(data.url);
+    }
+    const response = await fetch("/api/listings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title,
+        description,
+        category,
+        quality,
+        quantity: Number(quantity),
+        unit,
+        price: Number(price),
+        currency,
+        province,
+        city,
+        district,
+        sellerType: role,
+        paymentMethods: payments,
+        images,
+      }),
+    });
+    const data = await response.json().catch(() => null);
+    setBusy(false);
+    if (!response.ok || !data?.ok) {
+      setFormError(data?.error || "Publication impossible.");
+      return;
+    }
+    setNote(
+      data.source === "database"
+        ? "Annonce enregistrée."
+        : images.length < files.length
+          ? "Annonce visible ici. Ajoutez DATABASE_URL pour la garder, et Cloudinary pour les photos."
+          : "Annonce visible ici. Ajoutez DATABASE_URL pour la garder après redémarrage."
+    );
+    setSent(true);
   }
 
   if (sent) {
@@ -69,7 +119,7 @@ export default function SellPage() {
               .map((id) => paymentMethodLabels[id])
               .filter(Boolean)
               .join(", ") || "à convenir"}{" "}
-            est noté. La publication en ligne sera branchée sur la base ensuite.
+            est noté. {note}
           </p>
           <button
             type="button"
@@ -293,7 +343,7 @@ export default function SellPage() {
                   type="checkbox"
                   checked={payments.includes(id)}
                   onChange={() => togglePayment(id)}
-                  className="h-5 w-5 accent-green-800"
+                  className="h-5 w-5 accent-[#0A4D8C]"
                 />
                 {label}
               </label>
@@ -301,13 +351,14 @@ export default function SellPage() {
           </div>
         </section>
 
+        {formError ? <p className="text-sm text-price">{formError}</p> : null}
         <button
           type="button"
-          disabled={!title.trim() || !price.trim() || !city.trim()}
-          onClick={() => setSent(true)}
-          className="h-12 w-full rounded-xl bg-primary-700 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-gray-300"
+          disabled={!title.trim() || !price.trim() || !city.trim() || busy}
+          onClick={publish}
+          className="h-12 w-full rounded-xl bg-primary-600 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-gray-300"
         >
-          {role === "buyer" ? "Publier la demande" : "Publier l'offre"}
+          {busy ? "Publication…" : role === "buyer" ? "Publier la demande" : "Publier l'offre"}
         </button>
       </div>
     </div>

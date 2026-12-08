@@ -1,9 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: [
-    "@mabeleshop/ui",
-    "@mabeleshop/database",
-    "@mabeleshop/auth",
+    "@tekanakoin/ui",
+    "@tekanakoin/database",
+    "@tekanakoin/auth",
   ],
   experimental: {
     optimizePackageImports: ["lucide-react"],

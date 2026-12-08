@@ -45,7 +45,7 @@ export default function RootLayout({
                 </div>
                 <div className="hidden sm:block">
                   <p className="text-sm font-medium text-gray-900">Admin User</p>
-                  <p className="text-xs text-gray-500">admin@mabeleshop.com</p>
+                  <p className="text-xs text-gray-500">admin@tekanakoin.com</p>
                 </div>
               </div>
             </div>

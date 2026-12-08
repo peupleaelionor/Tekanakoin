@@ -14,7 +14,7 @@
     "jsx": "preserve",
     "incremental": true,
     "paths": {
-      "@mabeleshop/*": ["./packages/*/src"]
+      "@tekanakoin/*": ["./packages/*/src"]
     }
   },
   "exclude": ["node_modules"]

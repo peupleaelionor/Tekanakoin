@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { CategoryBar } from "@/components/layout/category-bar";
 import { ListingCard } from "@/components/listings/listing-card";
@@ -8,6 +8,7 @@ import {
   categories,
   categoryLabels,
   sampleListings,
+  type Listing,
 } from "@/lib/sample-data";
 
 export default function HomePage() {
@@ -20,7 +21,18 @@ export default function HomePage() {
 
 function Feed() {
   const [tab, setTab] = useState<"all" | "offer" | "demand">("all");
-  const listings = sampleListings.filter((listing) => {
+  const [loaded, setLoaded] = useState<Listing[]>(sampleListings);
+
+  useEffect(() => {
+    fetch("/api/listings")
+      .then((response) => response.json())
+      .then((data) => {
+        if (Array.isArray(data.listings)) setLoaded(data.listings);
+      })
+      .catch(() => setLoaded(sampleListings));
+  }, []);
+
+  const listings = loaded.filter((listing) => {
     if (tab === "demand") return listing.sellerType === "buyer";
     if (tab === "offer") return listing.sellerType !== "buyer";
     return true;

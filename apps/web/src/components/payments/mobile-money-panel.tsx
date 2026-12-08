@@ -5,7 +5,6 @@ import { Shield, Smartphone } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
 import {
   MOBILE_MONEY_PROVIDERS,
-  createMobileMoneyIntent,
   type MobileMoneyIntent,
 } from "@/lib/mobile-money";
 
@@ -29,20 +28,25 @@ export function MobileMoneyPanel({
 
   const total = amount * quantity;
 
-  function submit() {
-    const result = createMobileMoneyIntent({
-      provider,
-      phone,
-      amount: total,
-      currency,
-      listingId,
+  async function submit() {
+    setError("");
+    const response = await fetch("/api/payments/mobile-money", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        provider,
+        phone,
+        amount: total,
+        currency,
+        listingId,
+      }),
     });
-    if (!result.ok) {
-      setError(result.error);
+    const result = await response.json().catch(() => null);
+    if (!response.ok || !result?.ok) {
       setIntent(null);
+      setError(result?.error || "Paiement impossible pour le moment.");
       return;
     }
-    setError("");
     setIntent(result.intent);
   }
 
@@ -53,7 +57,7 @@ export function MobileMoneyPanel({
           <p className="text-xs font-medium uppercase tracking-wide text-primary-700">
             Mobile money
           </p>
-          <p className="mt-1 text-2xl font-bold text-gray-900">
+          <p className="mt-1 text-2xl font-bold text-price">
             {formatPrice(amount, currency)}
             <span className="text-sm font-medium text-gray-500">
               {" "}

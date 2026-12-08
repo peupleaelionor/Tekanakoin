@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "pnpm --filter @mabeleshop/web build",
+    "build": "pnpm --filter @tekanakoin/web build",
     "build:all": "turbo build",
     "dev": "turbo dev",
     "lint": "turbo lint",
