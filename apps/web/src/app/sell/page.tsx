@@ -134,6 +134,7 @@ export default function SellPage() {
   }
 
   return (
+    <div className="bg-canvas">
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <div className="mb-6">
         <p className="text-sm font-medium text-primary-700">Tekanakoin</p>
@@ -361,6 +362,7 @@ export default function SellPage() {
           {busy ? "Publication…" : role === "buyer" ? "Publier la demande" : "Publier l'offre"}
         </button>
       </div>
+    </div>
     </div>
   );
 }

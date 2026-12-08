@@ -31,19 +31,19 @@ export function ListingCard({ listing }: { listing: Listing }) {
           <img
             src={listing.images[0]}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="absolute inset-0 bg-[linear-gradient(145deg,#E8F1FA_0%,#fff_55%,#FFF4EC_100%)]" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[linear-gradient(145deg,#E8F1FA_0%,#fff_55%,#FFF4EC_100%)] px-3 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-primary-600">
+              {categoryLabels[listing.category] || listing.category}
+            </p>
+            <p className="mt-1 text-sm font-medium text-ink">
+              {listing.quantity} {unit}
+            </p>
+          </div>
         )}
-        <div className="relative flex h-full flex-col items-center justify-center px-3 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-primary-600">
-            {categoryLabels[listing.category] || listing.category}
-          </p>
-          <p className="mt-1 text-sm font-medium text-ink">
-            {listing.quantity} {unit}
-          </p>
-        </div>
         {badge ? (
           <span className="absolute left-2 top-2 rounded bg-highlight px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink">
             {badge}
