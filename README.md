@@ -1,4 +1,4 @@
-# Mabeleshop (Mshop)
+# Tekanakoin
 
 Marketplace agricole pour la RDC. Producteurs, coopératives et acheteurs — manioc, maïs, cacao, café, fruits, légumes. Lancé depuis la France.
 

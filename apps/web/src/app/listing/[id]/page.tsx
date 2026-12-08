@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowLeft,
   MapPin,
   Heart,
   Share2,
@@ -32,13 +31,20 @@ export default async function ListingDetailPage({
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Back Button */}
-      <Link
-        href="/explore"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-900"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Retour aux annonces
-      </Link>
+      <nav className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-gray-500">
+        <Link href="/" className="hover:underline">
+          Accueil
+        </Link>
+        <span>/</span>
+        <Link
+          href={`/explore?category=${listing.category}`}
+          className="hover:underline"
+        >
+          {categoryLabels[listing.category] || listing.category}
+        </Link>
+        <span>/</span>
+        <span className="line-clamp-1 text-gray-800">{listing.title}</span>
+      </nav>
 
       <div className="grid gap-8 lg:grid-cols-3">
         {/* Left Column - Images & Details */}

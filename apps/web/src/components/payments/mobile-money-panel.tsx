@@ -135,7 +135,7 @@ export function MobileMoneyPanel({
 
       <div className="mt-4 flex items-center justify-center gap-1.5 text-xs text-gray-400">
         <Shield className="h-3.5 w-3.5" />
-        Parcours Mabeleshop · pas encore débité
+        Parcours Tekanakoin · pas encore débité
       </div>
     </div>
   );

@@ -11,7 +11,7 @@ export const translations = {
     "hero.title": "Connecter les producteurs congolais",
     "hero.titleAccent": "aux acheteurs",
     "hero.subtitle":
-      "Mabeleshop relie producteurs, coopératives et acheteurs. Manioc, maïs, cacao, café, fruits et légumes — lancé depuis la France, ancré en RDC.",
+      "Tekanakoin relie producteurs, coopératives et acheteurs. Manioc, maïs, cacao, café, fruits et légumes — lancé depuis la France, ancré en RDC.",
     "hero.cta.sell": "Publier une offre",
     "hero.cta.explore": "Voir le marché",
     "search.placeholder": "Manioc, café Kivu, maïs, cacao…",
@@ -34,7 +34,7 @@ export const translations = {
     "role.buyer": "Acheteur",
     "listing.contact": "Contacter",
     "listing.pay": "Payer par mobile money",
-    "features.title": "Pourquoi Mabeleshop ?",
+    "features.title": "Pourquoi Tekanakoin ?",
     "features.payments.title": "Mobile money",
     "features.payments.desc":
       "Airtel Money, Orange Money et M-Pesa sont préparés dans le parcours d'achat. La connexion opérateur arrive ensuite.",
@@ -46,7 +46,7 @@ export const translations = {
       "Provinces, villes et quantités agricoles. Français par défaut, lingala en préparation.",
     "cta.title": "Vous produisez ou vous achetez en RDC ?",
     "cta.subtitle":
-      "Publiez un lot ou une demande. Mshop est pensé pour le mobile, même avec une connexion lente.",
+      "Publiez un lot ou une demande. Tekanakoin est pensé pour le mobile, même avec une connexion lente.",
     "cta.button": "Créer une annonce",
     "footer.about": "À propos",
     "footer.help": "Aide",
@@ -70,7 +70,7 @@ export const translations = {
     "hero.title": "Connecting Congolese producers",
     "hero.titleAccent": "with buyers",
     "hero.subtitle":
-      "Mabeleshop links producers, cooperatives and buyers. Cassava, maize, cocoa, coffee, fruit and vegetables — launched from France, rooted in the DRC.",
+      "Tekanakoin links producers, cooperatives and buyers. Cassava, maize, cocoa, coffee, fruit and vegetables — launched from France, rooted in the DRC.",
     "hero.cta.sell": "Post an offer",
     "hero.cta.explore": "Browse the market",
     "search.placeholder": "Cassava, Kivu coffee, maize, cocoa…",
@@ -93,7 +93,7 @@ export const translations = {
     "role.buyer": "Buyer",
     "listing.contact": "Contact",
     "listing.pay": "Pay with mobile money",
-    "features.title": "Why Mabeleshop?",
+    "features.title": "Why Tekanakoin?",
     "features.payments.title": "Mobile money",
     "features.payments.desc":
       "Airtel Money, Orange Money and M-Pesa are built into the checkout flow. Operator connection comes next.",
@@ -105,7 +105,7 @@ export const translations = {
       "Provinces, cities and farm quantities. French by default, Lingala in preparation.",
     "cta.title": "Growing or buying in the DRC?",
     "cta.subtitle":
-      "Post a lot or a request. Mshop is built for mobile, even on a slow connection.",
+      "Post a lot or a request. Tekanakoin is built for mobile, even on a slow connection.",
     "cta.button": "Create a listing",
     "footer.about": "About",
     "footer.help": "Help",
@@ -129,7 +129,7 @@ export const translations = {
     "hero.title": "Kokangisa balona bilanga",
     "hero.titleAccent": "na basombi",
     "hero.subtitle":
-      "Mabeleshop ekangisi balona, ba coopérative na basombi. Manioc, masangu, kakao, kafe, mbuma na ndunda — ebandi na France, ezali na Congo.",
+      "Tekanakoin ekangisi balona, ba coopérative na basombi. Manioc, masangu, kakao, kafe, mbuma na ndunda — ebandi na France, ezali na Congo.",
     "hero.cta.sell": "Kobimisa offre",
     "hero.cta.explore": "Tala zando",
     "search.placeholder": "Manioc, kafe ya Kivu, masangu, kakao…",
@@ -152,7 +152,7 @@ export const translations = {
     "role.buyer": "Mosombi",
     "listing.contact": "Benga",
     "listing.pay": "Futa na mobile money",
-    "features.title": "Mpo na nini Mabeleshop?",
+    "features.title": "Mpo na nini Tekanakoin?",
     "features.payments.title": "Mobile money",
     "features.payments.desc":
       "Airtel Money, Orange Money na M-Pesa ezali na nzela ya kofuta. Connexion ya opérateur ekoya.",
@@ -164,7 +164,7 @@ export const translations = {
       "Provinces, mboka na quantité. Français liboso, lingala ezali kobongwana.",
     "cta.title": "Ozali kolona to kosomba na RDC?",
     "cta.subtitle":
-      "Bimisa lot to demande. Mshop esalemi mpo na téléphone.",
+      "Bimisa lot to demande. Tekanakoin esalemi mpo na téléphone.",
     "cta.button": "Kobimisa annonce",
     "footer.about": "Mpo na biso",
     "footer.help": "Lisalisi",

@@ -1,5 +1,5 @@
 -- =====================================================
--- MABELESHOP - SCHÉMA SUPABASE COMPLET
+-- TEKANAKOIN - SCHÉMA SUPABASE COMPLET
 -- Tables + Row Level Security (RLS)
 -- =====================================================
 

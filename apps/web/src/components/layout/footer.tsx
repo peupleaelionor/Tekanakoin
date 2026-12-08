@@ -19,7 +19,7 @@ export function Footer() {
                 M
               </div>
               <span className="text-xl font-bold tracking-tight text-gray-900">
-                Mabeleshop
+                Tekanakoin
               </span>
             </Link>
             <p className="mt-3 text-sm text-gray-500">{t("footer.tagline")}</p>
@@ -55,7 +55,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-gray-900">Mshop</h3>
+            <h3 className="text-sm font-semibold text-gray-900">Tekanakoin</h3>
             <ul className="mt-4 space-y-3">
               <FooterLink href="/explore">{t("footer.about")}</FooterLink>
               <FooterLink href="/sell">{t("footer.help")}</FooterLink>
@@ -77,7 +77,7 @@ export function Footer() {
 
         <div className="mt-12 border-t pt-8">
           <p className="text-center text-sm text-gray-400">
-            © {new Date().getFullYear()} Mabeleshop (Mshop). Producteurs
+            © {new Date().getFullYear()} Tekanakoin. Producteurs
             congolais, acheteurs locaux et export.
           </p>
         </div>

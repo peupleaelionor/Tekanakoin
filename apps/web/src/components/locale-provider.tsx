@@ -22,7 +22,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("fr");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("mabeleshop_locale");
+    const saved = window.localStorage.getItem("tekanakoin_locale");
     if (saved === "fr" || saved === "en" || saved === "ln") {
       setLocaleState(saved);
       document.documentElement.lang = saved === "ln" ? "ln" : saved;
@@ -34,7 +34,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       locale,
       setLocale: (next) => {
         setLocaleState(next);
-        window.localStorage.setItem("mabeleshop_locale", next);
+        window.localStorage.setItem("tekanakoin_locale", next);
         document.documentElement.lang = next === "ln" ? "ln" : next;
       },
       t: (key) => translate(key, locale),
