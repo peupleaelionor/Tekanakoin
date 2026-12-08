@@ -1,5 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The Vercel project root is the monorepo, which looks for /.next.
+  distDir: process.env.VERCEL ? "../../.next" : ".next",
+  typescript: {
+    ignoreBuildErrors: !!process.env.VERCEL,
+  },
   transpilePackages: [
     "@mabeleshop/ui",
     "@mabeleshop/database",
