@@ -2,15 +2,15 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { BottomNav } from "@/components/layout/bottom-nav";
 import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {
-  title: "Mabeleshop — Marketplace agricole pour la RDC",
+  title: "Tekanakoin — Marketplace agricole pour la RDC",
   description:
-    "Mshop connecte les producteurs congolais, les coopératives et les acheteurs. Manioc, maïs, cacao, café, fruits et légumes. Lancé depuis la France.",
+    "Tekanakoin connecte les producteurs congolais, les coopératives et les acheteurs. Manioc, maïs, cacao, café, fruits et légumes. Lancé depuis la France.",
   keywords: [
-    "Mabeleshop",
-    "Mshop",
+    "Tekanakoin",
     "marketplace agricole",
     "RDC",
     "producteurs congolais",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "mobile money",
   ],
   manifest: "/manifest.json",
-  applicationName: "Mabeleshop",
+  applicationName: "Tekanakoin",
 };
 
 export const viewport: Viewport = {
@@ -41,8 +41,9 @@ export default function RootLayout({
         <Providers>
           <div className="relative flex min-h-screen flex-col">
             <Header />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 pb-20 md:pb-0">{children}</main>
             <Footer />
+            <BottomNav />
           </div>
         </Providers>
       </body>

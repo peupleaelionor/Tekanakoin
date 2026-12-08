@@ -2,182 +2,101 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  Search,
-  Menu,
-  X,
-  MessageSquare,
-  PlusCircle,
-  User,
-  Bell,
-} from "lucide-react";
-import { useLocale } from "@/components/locale-provider";
+import { MapPin, MessageSquare, Search, User } from "lucide-react";
+
+const cities = ["", "Kinshasa", "Lubumbashi", "Kisangani", "Bukavu", "Goma", "Kikwit", "Matadi"];
 
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const { t } = useLocale();
+  const [city, setCity] = useState("");
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur-lg">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-700 text-sm font-bold text-white">
-            M
-          </div>
-          <span className="text-lg font-bold tracking-tight text-gray-900 sm:hidden">
-            Mshop
+    <header className="sticky top-0 z-50 border-b bg-white">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-3 sm:px-4">
+        <Link href="/" className="flex shrink-0 items-center gap-2">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-700 text-base font-bold text-white">
+            T
           </span>
-          <span className="hidden text-xl font-bold tracking-tight text-gray-900 sm:block">
-            Mabeleshop
+          <span className="text-[15px] font-bold tracking-tight text-gray-900 sm:text-lg">
+            Tekanakoin
           </span>
         </Link>
 
-        {/* Desktop Search */}
-        <div className="hidden flex-1 max-w-xl mx-8 md:block">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+        <form action="/explore" className="hidden min-w-0 flex-1 items-center gap-2 md:flex">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
             <input
-              type="text"
-              placeholder="Manioc, café, maïs…"
-              className="h-10 w-full rounded-full border border-gray-200 bg-gray-50 pl-10 pr-4 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-primary-500 focus:bg-white focus:ring-2 focus:ring-primary-500/20"
+              name="q"
+              type="search"
+              placeholder="Que recherchez-vous ?"
+              className="h-11 w-full rounded-lg border border-gray-300 bg-white pl-10 pr-3 text-sm outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20"
             />
           </div>
-        </div>
+          <div className="relative w-40 shrink-0">
+            <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+            <select
+              name="city"
+              value={city}
+              onChange={(event) => setCity(event.target.value)}
+              className="h-11 w-full appearance-none rounded-lg border border-gray-300 bg-white pl-9 pr-3 text-sm text-gray-700 outline-none focus:border-primary-600"
+            >
+              <option value="">Toute la RDC</option>
+              {cities.filter(Boolean).map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </form>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-1 md:flex">
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <Link
-            href="/explore"
-            className="rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+            href="/messages"
+            aria-label="Messages"
+            className="relative rounded-lg p-2 text-gray-600 hover:bg-gray-100"
           >
-            {t("nav.explore")}
+            <MessageSquare className="h-5 w-5" />
+            <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-primary-600" />
           </Link>
           <Link
             href="/sell"
-            className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-          >
-            <PlusCircle className="h-4 w-4" />
-            {t("nav.sell")}
-          </Link>
-          <Link
-            href="/messages"
-            className="relative rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-            aria-label="Messages"
-          >
-            <MessageSquare className="h-5 w-5" />
-            <span className="absolute -top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary-600 text-[10px] font-bold text-white">
-              3
-            </span>
-          </Link>
-          <Link
-            href="/notifications"
-            className="relative rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
-            aria-label="Notifications"
-          >
-            <Bell className="h-5 w-5" />
-          </Link>
-          <button
-            className="ml-2 flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
-            aria-label="User menu"
+            aria-label="Compte"
+            className="hidden rounded-lg p-2 text-gray-600 hover:bg-gray-100 sm:inline-flex"
           >
             <User className="h-5 w-5" />
-          </button>
-        </nav>
-
-        {/* Mobile Actions */}
-        <div className="flex items-center gap-2 md:hidden">
-          <button
-            onClick={() => setSearchOpen(!searchOpen)}
-            className="rounded-lg p-2 text-gray-600 hover:bg-gray-100"
-            aria-label="Search"
-          >
-            <Search className="h-5 w-5" />
-          </button>
-          <Link
-            href="/messages"
-            className="relative rounded-lg p-2 text-gray-600 hover:bg-gray-100"
-            aria-label="Messages"
-          >
-            <MessageSquare className="h-5 w-5" />
-            <span className="absolute -top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary-600 text-[10px] font-bold text-white">
-              3
-            </span>
           </Link>
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="rounded-lg p-2 text-gray-600 hover:bg-gray-100"
-            aria-label="Menu"
+          <Link
+            href="/sell"
+            className="inline-flex h-10 items-center rounded-lg bg-primary-700 px-3 text-sm font-semibold text-white sm:h-11 sm:px-4"
           >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
-          </button>
+            Déposer
+            <span className="hidden sm:inline">&nbsp;une annonce</span>
+          </Link>
         </div>
       </div>
 
-      {/* Mobile Search Expanded */}
-      {searchOpen && (
-        <div className="border-t px-4 py-3 md:hidden">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-            <input
-              type="text"
-              placeholder="Manioc, café, maïs…"
-              className="h-10 w-full rounded-full border border-gray-200 bg-gray-50 pl-10 pr-4 text-sm outline-none placeholder:text-gray-400 focus:border-primary-500 focus:bg-white focus:ring-2 focus:ring-primary-500/20"
-              autoFocus
-            />
-          </div>
+      <form action="/explore" className="flex gap-2 border-t px-3 py-2 md:hidden">
+        <div className="relative min-w-0 flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <input
+            name="q"
+            type="search"
+            placeholder="Que recherchez-vous ?"
+            className="h-11 w-full rounded-lg border border-gray-300 bg-gray-50 pl-10 pr-3 text-base outline-none focus:border-primary-600 focus:bg-white"
+          />
         </div>
-      )}
-
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="border-t bg-white md:hidden">
-          <nav className="flex flex-col px-4 py-3">
-            <Link
-              href="/explore"
-              className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <Search className="h-5 w-5 text-gray-400" />
-              {t("nav.explore")}
-            </Link>
-            <Link
-              href="/sell"
-              className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <PlusCircle className="h-5 w-5 text-gray-400" />
-              {t("nav.sell")}
-            </Link>
-            <Link
-              href="/messages"
-              className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <MessageSquare className="h-5 w-5 text-gray-400" />
-              {t("nav.messages")}
-            </Link>
-            <Link
-              href="/notifications"
-              className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <Bell className="h-5 w-5 text-gray-400" />
-              {t("nav.notifications")}
-            </Link>
-            <hr className="my-2" />
-            <button className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50">
-              <User className="h-5 w-5 text-gray-400" />
-              {t("nav.account")}
-            </button>
-          </nav>
-        </div>
-      )}
+        <select
+          name="city"
+          className="h-11 w-[38%] rounded-lg border border-gray-300 bg-gray-50 px-2 text-sm text-gray-700"
+        >
+          <option value="">RDC</option>
+          {cities.filter(Boolean).map((name) => (
+            <option key={name} value={name}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </form>
     </header>
   );
 }

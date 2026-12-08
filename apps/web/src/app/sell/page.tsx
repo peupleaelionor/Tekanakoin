@@ -86,9 +86,9 @@ export default function SellPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <div className="mb-6">
-        <p className="text-sm font-medium text-primary-700">Mabeleshop</p>
-        <h1 className="mt-1 text-3xl font-bold text-gray-900">
-          Publier un lot agricole
+        <p className="text-sm font-medium text-primary-700">Tekanakoin</p>
+        <h1 className="mt-1 text-2xl font-semibold text-gray-900">
+          Déposer une annonce
         </h1>
         <p className="mt-1 text-gray-500">
           Quantité, province et moyen de paiement. Pensé pour le téléphone.

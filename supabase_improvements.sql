@@ -1,5 +1,5 @@
 -- =====================================================
--- MABELESHOP - AMÉLIORATIONS SUPABASE (A + B)
+-- TEKANAKOIN - AMÉLIORATIONS SUPABASE (A + B)
 -- Exécutez ce fichier dans le SQL Editor de Supabase
 -- =====================================================
 

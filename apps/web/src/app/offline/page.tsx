@@ -12,7 +12,7 @@ export default function OfflinePage() {
         Vous êtes hors ligne
       </h1>
       <p className="mt-2 max-w-md text-sm text-gray-500">
-        Les annonces déjà ouvertes restent lisibles. Reconnectez-vous pour publier ou payer sur Mabeleshop.
+        Les annonces déjà ouvertes restent lisibles. Reconnectez-vous pour publier ou payer sur Tekanakoin.
       </p>
       <button
         onClick={() => window.location.reload()}

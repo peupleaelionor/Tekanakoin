@@ -10,7 +10,7 @@ app.use(express.json());
 
 // Health check
 app.get("/health", (_req, res) => {
-  res.json({ status: "ok", service: "mabeleshop-api", timestamp: new Date().toISOString() });
+  res.json({ status: "ok", service: "tekanakoin-api", timestamp: new Date().toISOString() });
 });
 
 // API routes placeholders
@@ -85,5 +85,5 @@ app.post("/api/v1/webhooks/stripe", express.raw({ type: "application/json" }), (
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 Mabeleshop API running on port ${PORT}`);
+  console.log(`🚀 Tekanakoin API running on port ${PORT}`);
 });

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X, ChevronDown } from "lucide-react";
 import { ListingCard } from "@/components/listings/listing-card";
+import { CategoryBar } from "@/components/layout/category-bar";
 import { categoryLabels, sampleListings } from "@/lib/sample-data";
 
 const categories = [
@@ -84,12 +85,13 @@ export default function ExplorePage() {
     });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Page Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Marché agricole</h1>
-        <p className="mt-1 text-gray-500">
-          Offres de producteurs, coopératives et demandes d'acheteurs en RDC
+    <div className="bg-gray-50">
+      <CategoryBar />
+      <div className="mx-auto max-w-6xl px-3 py-4 sm:px-4 sm:py-6">
+      <div className="mb-4">
+        <h1 className="text-lg font-semibold text-gray-900">Recherche</h1>
+        <p className="text-sm text-gray-500">
+          Offres et demandes agricoles en RDC
         </p>
       </div>
 
@@ -197,7 +199,7 @@ export default function ExplorePage() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
               {filteredListings.map((listing) => (
                 <ListingCard key={listing.id} listing={listing} />
               ))}
@@ -205,6 +207,7 @@ export default function ExplorePage() {
           )}
         </div>
       </div>
+    </div>
     </div>
   );
 }

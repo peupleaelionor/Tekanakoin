@@ -4,8 +4,8 @@ import { Sidebar } from "@/components/sidebar";
 import { Bell, Search } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Mabeleshop Admin",
-  description: "Modération de la marketplace agricole Mshop",
+  title: "Tekanakoin Admin",
+  description: "Modération de la marketplace agricole Tekanakoin",
 };
 
 export default function RootLayout({
