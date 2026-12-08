@@ -3,6 +3,7 @@ const nextConfig = {
   // Static files in `out/`. Vercel can publish them from the repo root
   // or from apps/web, without a Next.js server or a Prisma build.
   output: "export",
+  trailingSlash: true,
   eslint: { ignoreDuringBuilds: true },
   transpilePackages: [
     "@mabeleshop/ui",

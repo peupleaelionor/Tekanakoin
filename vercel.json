@@ -1,7 +1,7 @@
 {
   "version": 2,
   "framework": null,
-  "installCommand": "pnpm install",
+  "installCommand": "sh scripts/vercel-install.sh || sh ../../scripts/vercel-install.sh",
   "buildCommand": "pnpm --filter \"@mabeleshop/web\" build",
-  "outputDirectory": "apps/web/out"
+  "outputDirectory": "out"
 }
