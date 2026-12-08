@@ -97,16 +97,18 @@ export default async function ListingDetailPage({
           </div>
 
           {/* Thumbnail Strip */}
-          <div className="mt-4 flex gap-3 overflow-x-auto">
-            {[0, 1, 2, 3].map((i) => (
+          <div className="mt-3 flex gap-2 overflow-x-auto">
+            {(listing.images.length ? listing.images : [""]).slice(0, 4).map((src, i) => (
               <div
-                key={i}
-                className={`h-20 w-20 flex-shrink-0 rounded-xl bg-gray-100 ${
-                  i === 0
-                    ? "ring-2 ring-primary-500 ring-offset-2"
-                    : ""
+                key={src || i}
+                className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-canvas ${
+                  i === 0 ? "ring-2 ring-primary-600 ring-offset-2" : "border border-line"
                 }`}
-              />
+              >
+                {src.startsWith("http") ? (
+                  <img src={src} alt="" className="h-full w-full object-cover" />
+                ) : null}
+              </div>
             ))}
           </div>
 

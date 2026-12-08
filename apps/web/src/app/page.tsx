@@ -2,6 +2,15 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
+import {
+  Apple,
+  Carrot,
+  Coffee,
+  Droplets,
+  Leaf,
+  Sprout,
+  Wheat,
+} from "lucide-react";
 import { CategoryBar } from "@/components/layout/category-bar";
 import { ListingCard } from "@/components/listings/listing-card";
 import {
@@ -10,6 +19,17 @@ import {
   sampleListings,
   type Listing,
 } from "@/lib/sample-data";
+
+const categoryIcons = {
+  manioc: Leaf,
+  mais: Wheat,
+  cacao: Coffee,
+  cafe: Coffee,
+  fruits: Apple,
+  legumes: Carrot,
+  huile_palme: Droplets,
+  intrants: Sprout,
+} as const;
 
 export default function HomePage() {
   return (
@@ -44,24 +64,29 @@ function Feed() {
       <div className="mx-auto max-w-6xl px-3 py-5 sm:px-4 sm:py-8">
         <section>
           <div className="mb-3 flex items-end justify-between">
-            <h2 className="text-base font-semibold text-ink">Catégories</h2>
+            <h2 className="text-base font-semibold text-ink">Parcourir</h2>
             <Link href="/explore" className="text-sm font-medium text-primary-600">
               Tout voir
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
-            {categories.map((cat) => (
-              <Link
-                key={cat.id}
-                href={`/explore?category=${cat.id}`}
-                className="flex min-h-16 flex-col justify-center rounded-xl border border-line bg-white px-3 py-2.5 hover:border-primary-300"
-              >
-                <span className="mb-1 h-1 w-6 rounded-full bg-highlight" />
-                <span className="text-sm font-medium text-ink">
-                  {categoryLabels[cat.id]}
-                </span>
-              </Link>
-            ))}
+          <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
+            {categories.map((cat) => {
+              const Icon = categoryIcons[cat.id];
+              return (
+                <Link
+                  key={cat.id}
+                  href={`/explore?category=${cat.id}`}
+                  className="flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-2xl border border-line bg-white px-1 py-2 text-center hover:border-primary-300"
+                >
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span className="text-[11px] font-medium leading-tight text-ink sm:text-xs">
+                    {categoryLabels[cat.id]}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </section>
 

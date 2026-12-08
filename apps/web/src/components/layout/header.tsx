@@ -10,7 +10,7 @@ export function Header() {
   const [city, setCity] = useState("");
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-white">
+    <header className="sticky top-0 z-50 border-b border-line bg-white shadow-[0_1px_0_rgba(17,24,39,0.04)]">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-3 sm:px-4">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <span className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-primary-600 text-base font-bold text-white">
@@ -88,7 +88,7 @@ export function Header() {
         </div>
         <select
           name="city"
-          className="h-11 w-[38%] rounded-lg border border-gray-300 bg-gray-50 px-2 text-sm text-gray-700"
+          className="h-12 w-[34%] rounded-xl border border-line bg-white px-2 text-sm text-ink"
         >
           <option value="">RDC</option>
           {cities.filter(Boolean).map((name) => (
