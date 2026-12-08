@@ -18,7 +18,7 @@ export function CategoryBar() {
   ];
 
   return (
-    <div className="border-b bg-white">
+    <div className="border-b border-line bg-white">
       <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-2.5 [scrollbar-width:none]">
         {items.map((item) => {
           const href =
@@ -34,8 +34,8 @@ export function CategoryBar() {
               href={href}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ${
                 on
-                  ? "bg-primary-700 text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  ? "bg-primary-600 text-white"
+                  : "bg-canvas text-ink hover:bg-primary-50"
               }`}
             >
               {item.label}
