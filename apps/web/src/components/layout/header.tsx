@@ -13,10 +13,11 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b bg-white">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-3 sm:px-4">
         <Link href="/" className="flex shrink-0 items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-700 text-base font-bold text-white">
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-primary-600 text-base font-bold text-white">
             T
+            <span className="absolute -bottom-0.5 left-1 right-1 h-1 rounded-full bg-highlight" />
           </span>
-          <span className="text-[15px] font-bold tracking-tight text-gray-900 sm:text-lg">
+          <span className="text-[15px] font-bold tracking-tight text-ink sm:text-lg">
             Tekanakoin
           </span>
         </Link>
@@ -28,7 +29,7 @@ export function Header() {
               name="q"
               type="search"
               placeholder="Que recherchez-vous ?"
-              className="h-11 w-full rounded-lg border border-gray-300 bg-white pl-10 pr-3 text-sm outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20"
+              className="h-12 w-full rounded-xl border border-line bg-canvas pl-10 pr-3 text-sm text-ink outline-none focus:border-primary-600 focus:bg-white focus:ring-2 focus:ring-primary-600/20"
             />
           </div>
           <div className="relative w-40 shrink-0">
@@ -37,7 +38,7 @@ export function Header() {
               name="city"
               value={city}
               onChange={(event) => setCity(event.target.value)}
-              className="h-11 w-full appearance-none rounded-lg border border-gray-300 bg-white pl-9 pr-3 text-sm text-gray-700 outline-none focus:border-primary-600"
+              className="h-12 w-full appearance-none rounded-xl border border-line bg-canvas pl-9 pr-3 text-sm text-ink outline-none focus:border-primary-600 focus:bg-white"
             >
               <option value="">Toute la RDC</option>
               {cities.filter(Boolean).map((name) => (
@@ -67,7 +68,7 @@ export function Header() {
           </Link>
           <Link
             href="/sell"
-            className="inline-flex h-10 items-center rounded-lg bg-primary-700 px-3 text-sm font-semibold text-white sm:h-11 sm:px-4"
+            className="inline-flex h-11 items-center rounded-xl bg-primary-600 px-3 text-sm font-semibold text-white sm:h-12 sm:px-4"
           >
             Déposer
             <span className="hidden sm:inline">&nbsp;une annonce</span>
@@ -82,7 +83,7 @@ export function Header() {
             name="q"
             type="search"
             placeholder="Que recherchez-vous ?"
-            className="h-11 w-full rounded-lg border border-gray-300 bg-gray-50 pl-10 pr-3 text-base outline-none focus:border-primary-600 focus:bg-white"
+            className="h-12 w-full rounded-xl border border-line bg-white pl-10 pr-3 text-base text-ink outline-none focus:border-primary-600"
           />
         </div>
         <select

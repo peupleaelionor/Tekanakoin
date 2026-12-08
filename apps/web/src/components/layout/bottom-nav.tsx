@@ -16,7 +16,7 @@ export function BottomNav() {
           href="/sell"
           className="-mt-5 flex flex-col items-center gap-0.5 text-[11px] font-semibold text-primary-800"
         >
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-700 text-white shadow-lg shadow-primary-700/30">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-price text-white shadow-lg shadow-price/30">
             <Plus className="h-6 w-6" />
           </span>
           Déposer

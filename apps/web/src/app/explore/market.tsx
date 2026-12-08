@@ -85,14 +85,17 @@ export default function ExplorePage() {
     });
 
   return (
-    <div className="bg-gray-50">
+    <div className="bg-canvas">
       <CategoryBar />
-      <div className="mx-auto max-w-6xl px-3 py-4 sm:px-4 sm:py-6">
-      <div className="mb-4">
-        <h1 className="text-lg font-semibold text-gray-900">Recherche</h1>
-        <p className="text-sm text-gray-500">
-          Offres et demandes agricoles en RDC
-        </p>
+      <div className="mx-auto max-w-6xl px-3 py-5 sm:px-4 sm:py-6">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-semibold text-ink">Recherche</h1>
+          <p className="text-sm text-gray-500">
+            {filteredListings.length} annonce
+            {filteredListings.length !== 1 ? "s" : ""} · RDC
+          </p>
+        </div>
       </div>
 
       {/* Search & Filter Bar */}
@@ -135,6 +138,7 @@ export default function ExplorePage() {
       <div className="flex gap-8">
         {/* Filter Sidebar - Desktop */}
         <aside className="hidden w-64 shrink-0 md:block">
+          <div className="sticky top-28 rounded-xl border border-line bg-white p-4">
           <FilterPanel
             selectedCategory={selectedCategory}
             setSelectedCategory={setSelectedCategory}
@@ -143,6 +147,7 @@ export default function ExplorePage() {
             selectedCity={selectedCity}
             setSelectedCity={setSelectedCity}
           />
+          </div>
         </aside>
 
         {/* Mobile Filter Drawer */}
@@ -182,9 +187,8 @@ export default function ExplorePage() {
 
         {/* Results Grid */}
         <div className="flex-1">
-          <p className="mb-4 text-sm text-gray-500">
-            {filteredListings.length} annonce
-            {filteredListings.length !== 1 ? "s" : ""} trouvée
+          <p className="mb-4 text-sm text-gray-500 lg:hidden">
+            {filteredListings.length} résultat
             {filteredListings.length !== 1 ? "s" : ""}
           </p>
 

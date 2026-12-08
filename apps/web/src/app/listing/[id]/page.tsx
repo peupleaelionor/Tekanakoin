@@ -32,7 +32,7 @@ export default async function ListingDetailPage({
   const unit = unitLabels[listing.unit] || listing.unit;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
       {/* Back Button */}
       <nav className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-gray-500">
         <Link href="/" className="hover:underline">
@@ -53,7 +53,7 @@ export default async function ListingDetailPage({
         {/* Left Column - Images & Details */}
         <div className="lg:col-span-2">
           {/* Image Gallery */}
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-[linear-gradient(145deg,#E8F1FA,#fff_50%,#FFF4EC)]">
             <div className="flex h-full items-center justify-center text-gray-300">
               <svg
                 className="h-20 w-20"
@@ -115,10 +115,10 @@ export default async function ListingDetailPage({
                   <span className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
                     {categoryLabels[listing.category] || listing.category}
                   </span>
-                  <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800">
+                  <span className="rounded-lg bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-700">
                     {sellerTypeLabels[listing.sellerType]}
                   </span>
-                  <span className="rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800">
+                  <span className="rounded-lg bg-highlight/30 px-2.5 py-1 text-xs font-medium text-ink">
                     {qualityLabels[listing.condition]}
                   </span>
                   <span className="flex items-center gap-1 text-sm text-gray-500">
@@ -145,7 +145,7 @@ export default async function ListingDetailPage({
               {listing.quantity} {unit} disponibles
             </p>
 
-            <p className="mt-4 text-3xl font-bold text-gray-900">
+            <p className="mt-5 text-3xl font-bold text-price">
               {formatPrice(listing.price, listing.currency)}
               <span className="text-base font-medium text-gray-500"> / {unit}</span>
             </p>
@@ -182,7 +182,7 @@ export default async function ListingDetailPage({
             />
             <a
               href="/messages"
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-800"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white"
             >
               <MessageSquare className="h-4 w-4" />
               Contacter {sellerTypeLabels[listing.sellerType].toLowerCase()}
