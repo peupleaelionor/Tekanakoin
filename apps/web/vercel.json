@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "sh scripts/vercel-install.sh || sh ../../scripts/vercel-install.sh",
-  "buildCommand": "cd ../.. && pnpm --filter \"@mabeleshop/web\" build || pnpm --filter \"@mabeleshop/web\" build",
+  "installCommand": "sh ../../scripts/vercel-install.sh || sh scripts/vercel-install.sh",
+  "buildCommand": "cd ../.. && npx --yes pnpm@10.32.1 --filter @mabeleshop/web build",
   "outputDirectory": "out"
 }

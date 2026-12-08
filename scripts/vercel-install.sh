@@ -1,5 +1,4 @@
 #!/bin/sh
-set -eu
 dir="$PWD"
 while [ "$dir" != "/" ] && [ ! -f "$dir/pnpm-workspace.yaml" ]; do
   dir=$(dirname "$dir")
@@ -8,11 +7,6 @@ if [ ! -f "$dir/pnpm-workspace.yaml" ]; then
   echo "pnpm-workspace.yaml introuvable depuis $PWD" >&2
   exit 1
 fi
-cd "$dir"
+cd "$dir" || exit 1
 echo "Install workspace: $dir"
-if corepack enable && corepack prepare pnpm@10.32.1 --activate; then
-  pnpm install --frozen-lockfile
-else
-  npm install -g pnpm@10.32.1
-  pnpm install --frozen-lockfile
-fi
+npx --yes pnpm@10.32.1 install --frozen-lockfile || npx --yes pnpm@10.32.1 install
