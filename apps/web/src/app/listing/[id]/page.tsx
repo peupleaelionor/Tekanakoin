@@ -15,6 +15,9 @@ import { formatPrice, timeAgo } from "@/lib/utils";
 import { ListingCard } from "@/components/listings/listing-card";
 import { MobileMoneyPanel } from "@/components/payments/mobile-money-panel";
 
+export function generateStaticParams() {
+  return sampleListings.map((listing) => ({ id: listing.id }));
+}
 
 export default async function ListingDetailPage({
   params,
