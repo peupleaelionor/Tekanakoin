@@ -1,7 +1,7 @@
 {
   "version": 2,
   "framework": "nextjs",
-  "buildCommand": "pnpm turbo build --filter=@mabeleshop/web",
+  "buildCommand": "pnpm --filter @mabeleshop/web build",
   "outputDirectory": "apps/web/.next",
   "installCommand": "pnpm install"
 }
