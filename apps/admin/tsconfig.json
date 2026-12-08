@@ -16,9 +16,9 @@
     "plugins": [{ "name": "next" }],
     "paths": {
       "@/*": ["./src/*"],
-      "@mabeleshop/ui": ["../../packages/ui/src"],
-      "@mabeleshop/database": ["../../packages/database/src"],
-      "@mabeleshop/auth": ["../../packages/auth/src"]
+      "@tekanakoin/ui": ["../../packages/ui/src"],
+      "@tekanakoin/database": ["../../packages/database/src"],
+      "@tekanakoin/auth": ["../../packages/auth/src"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

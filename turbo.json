@@ -5,7 +5,7 @@
       "dependsOn": ["^build"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
-    "@mabeleshop/web#build": {
+    "@tekanakoin/web#build": {
       "dependsOn": [],
       "outputs": [".next/**", "!.next/cache/**"]
     },

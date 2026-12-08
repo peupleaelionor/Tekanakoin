@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import {
   MapPin,
   Heart,
@@ -10,14 +11,13 @@ import {
   Clock,
   Flag,
 } from "lucide-react";
-import { sampleListings, categoryLabels, qualityLabels, sellerTypeLabels, unitLabels } from "@/lib/sample-data";
+import { categoryLabels, qualityLabels, sellerTypeLabels, unitLabels } from "@/lib/sample-data";
+import { getListing, searchListings } from "@/lib/listings-repo";
 import { formatPrice, timeAgo } from "@/lib/utils";
 import { ListingCard } from "@/components/listings/listing-card";
 import { MobileMoneyPanel } from "@/components/payments/mobile-money-panel";
 
-export function generateStaticParams() {
-  return sampleListings.map((listing) => ({ id: listing.id }));
-}
+export const dynamic = "force-dynamic";
 
 export default async function ListingDetailPage({
   params,
@@ -25,9 +25,11 @@ export default async function ListingDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const listing = sampleListings.find((l) => l.id === id) || sampleListings[0];
-  const similarListings = sampleListings
-    .filter((l) => l.id !== listing.id && l.category === listing.category)
+  const listing = await getListing(id);
+  if (!listing) notFound();
+  const similar = await searchListings({ category: listing.category });
+  const similarListings = similar.listings
+    .filter((item) => item.id !== listing.id)
     .slice(0, 4);
   const unit = unitLabels[listing.unit] || listing.unit;
 
@@ -54,6 +56,9 @@ export default async function ListingDetailPage({
         <div className="lg:col-span-2">
           {/* Image Gallery */}
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-[linear-gradient(145deg,#E8F1FA,#fff_50%,#FFF4EC)]">
+            {listing.images[0]?.startsWith("http") ? (
+              <img src={listing.images[0]} alt="" className="h-full w-full object-cover" />
+            ) : (
             <div className="flex h-full items-center justify-center text-gray-300">
               <svg
                 className="h-20 w-20"
@@ -69,6 +74,7 @@ export default async function ListingDetailPage({
                 />
               </svg>
             </div>
+            )}
             {/* Gallery Controls */}
             <button className="absolute left-4 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-sm backdrop-blur-sm hover:bg-white">
               <ChevronLeft className="h-5 w-5 text-gray-700" />

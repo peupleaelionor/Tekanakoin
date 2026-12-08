@@ -1,23 +1,21 @@
 /** @type {import('next').NextConfig} */
+const path = require("path");
+
 const nextConfig = {
-  // Static files in `out/`. Vercel can publish them from the repo root
-  // or from apps/web, without a Next.js server or a Prisma build.
-  output: "export",
-  trailingSlash: true,
+  outputFileTracingRoot: path.join(__dirname, "../.."),
   eslint: { ignoreDuringBuilds: true },
   transpilePackages: [
-    "@mabeleshop/ui",
-    "@mabeleshop/database",
-    "@mabeleshop/auth",
-    "@mabeleshop/search",
-    "@mabeleshop/payments",
-    "@mabeleshop/ai",
-    "@mabeleshop/chat",
-    "@mabeleshop/analytics",
-    "@mabeleshop/notifications",
+    "@tekanakoin/ui",
+    "@tekanakoin/database",
+    "@tekanakoin/auth",
+    "@tekanakoin/search",
+    "@tekanakoin/payments",
+    "@tekanakoin/ai",
+    "@tekanakoin/chat",
+    "@tekanakoin/analytics",
+    "@tekanakoin/notifications",
   ],
   images: {
-    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },
       { protocol: "https", hostname: "images.unsplash.com" },

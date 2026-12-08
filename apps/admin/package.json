@@ -1,5 +1,5 @@
 {
-  "name": "@mabeleshop/admin",
+  "name": "@tekanakoin/admin",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -9,9 +9,9 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@mabeleshop/database": "workspace:*",
-    "@mabeleshop/ui": "workspace:*",
-    "@mabeleshop/auth": "workspace:*",
+    "@tekanakoin/database": "workspace:*",
+    "@tekanakoin/ui": "workspace:*",
+    "@tekanakoin/auth": "workspace:*",
     "@tanstack/react-query": "^5.51.0",
     "lucide-react": "^0.400.0",
     "next": "15.3.9",

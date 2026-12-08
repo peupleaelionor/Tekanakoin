@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X, ChevronDown } from "lucide-react";
 import { ListingCard } from "@/components/listings/listing-card";
 import { CategoryBar } from "@/components/layout/category-bar";
-import { categoryLabels, sampleListings } from "@/lib/sample-data";
+import { categoryLabels, sampleListings, type Listing } from "@/lib/sample-data";
 
 const categories = [
   { value: "all", label: "Toutes les cultures" },
@@ -46,6 +46,7 @@ export default function ExplorePage() {
   const [selectedCity, setSelectedCity] = useState("all");
   const [sortBy, setSortBy] = useState("newest");
   const [searchQuery, setSearchQuery] = useState("");
+  const [listings, setListings] = useState<Listing[]>(sampleListings);
 
   useEffect(() => {
     const category = searchParams.get("category");
@@ -56,33 +57,25 @@ export default function ExplorePage() {
     if (q) setSearchQuery(q);
   }, [searchParams]);
 
-  const filteredListings = sampleListings
-    .filter((listing) => {
-      if (
-        selectedCategory !== "all" &&
-        listing.category !== selectedCategory
-      )
-        return false;
-      if (
-        selectedCondition !== "all" &&
-        listing.condition !== selectedCondition
-      )
-        return false;
-      if (selectedCity !== "all" && listing.city !== selectedCity) return false;
-      if (
-        searchQuery &&
-        !listing.title.toLowerCase().includes(searchQuery.toLowerCase())
-      )
-        return false;
-      return true;
-    })
-    .sort((a, b) => {
-      if (sortBy === "price_asc") return a.price - b.price;
-      if (sortBy === "price_desc") return b.price - a.price;
-      return (
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-      );
-    });
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (selectedCategory !== "all") params.set("category", selectedCategory);
+    if (selectedCondition !== "all") params.set("condition", selectedCondition);
+    if (selectedCity !== "all") params.set("city", selectedCity);
+    if (searchQuery.trim()) params.set("q", searchQuery.trim());
+    if (sortBy) params.set("sort", sortBy);
+    const timer = setTimeout(() => {
+      fetch(`/api/listings?${params.toString()}`)
+        .then((response) => response.json())
+        .then((data) => {
+          if (Array.isArray(data.listings)) setListings(data.listings);
+        })
+        .catch(() => setListings(sampleListings));
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [selectedCategory, selectedCondition, selectedCity, searchQuery, sortBy]);
+
+  const filteredListings = listings;
 
   return (
     <div className="bg-canvas">

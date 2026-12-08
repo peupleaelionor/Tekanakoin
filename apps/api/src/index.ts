@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import { createMobileMoneyIntent } from "@mabeleshop/payments";
+import { createMobileMoneyIntent } from "@tekanakoin/payments";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -73,7 +73,7 @@ app.post("/api/v1/webhooks/stripe", express.raw({ type: "application/json" }), (
 
   try {
     // Verify the webhook signature to ensure it came from Stripe
-    const { constructWebhookEvent } = require("@mabeleshop/payments");
+    const { constructWebhookEvent } = require("@tekanakoin/payments");
     const event = constructWebhookEvent(req.body, sig as string, webhookSecret);
     console.log(`[Stripe Webhook] Received event: ${event.type}`);
     res.json({ received: true });

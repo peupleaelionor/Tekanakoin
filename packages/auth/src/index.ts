@@ -1,4 +1,4 @@
-import { prisma } from "@mabeleshop/database";
+import { prisma } from "@tekanakoin/database";
 import { timingSafeEqual, createHash } from "crypto";
 
 export interface AuthUser {

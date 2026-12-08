@@ -16,15 +16,15 @@
     "plugins": [{ "name": "next" }],
     "paths": {
       "@/*": ["./src/*"],
-      "@mabeleshop/ui": ["../../packages/ui/src"],
-      "@mabeleshop/database": ["../../packages/database/src"],
-      "@mabeleshop/auth": ["../../packages/auth/src"],
-      "@mabeleshop/search": ["../../packages/search/src"],
-      "@mabeleshop/payments": ["../../packages/payments/src"],
-      "@mabeleshop/ai": ["../../packages/ai/src"],
-      "@mabeleshop/chat": ["../../packages/chat/src"],
-      "@mabeleshop/analytics": ["../../packages/analytics/src"],
-      "@mabeleshop/notifications": ["../../packages/notifications/src"]
+      "@tekanakoin/ui": ["../../packages/ui/src"],
+      "@tekanakoin/database": ["../../packages/database/src"],
+      "@tekanakoin/auth": ["../../packages/auth/src"],
+      "@tekanakoin/search": ["../../packages/search/src"],
+      "@tekanakoin/payments": ["../../packages/payments/src"],
+      "@tekanakoin/ai": ["../../packages/ai/src"],
+      "@tekanakoin/chat": ["../../packages/chat/src"],
+      "@tekanakoin/analytics": ["../../packages/analytics/src"],
+      "@tekanakoin/notifications": ["../../packages/notifications/src"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

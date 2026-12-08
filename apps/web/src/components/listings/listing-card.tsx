@@ -27,7 +27,15 @@ export function ListingCard({ listing }: { listing: Listing }) {
       className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white transition-shadow hover:shadow-md"
     >
       <div className="relative aspect-[4/3] bg-[#F7F8FA]">
-        <div className="absolute inset-0 bg-[linear-gradient(145deg,#E8F1FA_0%,#fff_55%,#FFF4EC_100%)]" />
+        {listing.images[0]?.startsWith("http") ? (
+          <img
+            src={listing.images[0]}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <div className="absolute inset-0 bg-[linear-gradient(145deg,#E8F1FA_0%,#fff_55%,#FFF4EC_100%)]" />
+        )}
         <div className="relative flex h-full flex-col items-center justify-center px-3 text-center">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-primary-600">
             {categoryLabels[listing.category] || listing.category}

@@ -22,10 +22,10 @@ packages/    → ui, auth, paiements (Stripe + mobile money), ia, chat…
 
 ```bash
 pnpm install
-pnpm --filter @mabeleshop/web dev
+pnpm --filter @tekanakoin/web dev
 ```
 
-Vercel build : `pnpm turbo build --filter=@mabeleshop/web`.
+Vercel build : `pnpm turbo build --filter=@tekanakoin/web`.
 
 ## Reste à brancher
 
