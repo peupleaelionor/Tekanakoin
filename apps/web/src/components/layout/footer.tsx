@@ -57,10 +57,10 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-semibold text-gray-900">Tekanakoin</h3>
             <ul className="mt-4 space-y-3">
-              <FooterLink href="/explore">{t("footer.about")}</FooterLink>
-              <FooterLink href="/sell">{t("footer.help")}</FooterLink>
-              <FooterLink href="/explore">{t("footer.terms")}</FooterLink>
-              <FooterLink href="/explore">{t("footer.privacy")}</FooterLink>
+              <FooterLink href="/a-propos">{t("footer.about")}</FooterLink>
+              <FooterLink href="/aide">{t("footer.help")}</FooterLink>
+              <FooterLink href="/conditions">{t("footer.terms")}</FooterLink>
+              <FooterLink href="/confidentialite">{t("footer.privacy")}</FooterLink>
             </ul>
           </div>
 
@@ -77,7 +77,7 @@ export function Footer() {
 
         <div className="mt-12 border-t pt-8">
           <p className="text-center text-sm text-gray-400">
-            © {new Date().getFullYear()} Tekanakoin. Petites annonces pour toute la RDC.
+            © {new Date().getFullYear()} Tekanakoin, par MabeleGroup.
           </p>
         </div>
       </div>

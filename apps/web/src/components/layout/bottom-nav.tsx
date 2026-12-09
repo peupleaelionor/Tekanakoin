@@ -21,7 +21,7 @@ export function BottomNav() {
           </span>
           Déposer
         </Link>
-        <NavItem href="/sell" label="Compte" icon={User} active={false} />
+        <NavItem href="/compte" label="Compte" icon={User} active={path.startsWith("/compte")} />
       </div>
     </nav>
   );

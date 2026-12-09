@@ -2,19 +2,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   MapPin,
-  Heart,
-  Share2,
   MessageSquare,
   Star,
   ChevronLeft,
   ChevronRight,
   Clock,
-  Flag,
 } from "lucide-react";
 import { categoryLabels, placeFor, qualityLabels, sellerTypeLabels, unitLabels } from "@/lib/sample-data";
 import { getListing, searchListings } from "@/lib/listings-repo";
 import { formatPrice, timeAgo } from "@/lib/utils";
 import { ListingCard } from "@/components/listings/listing-card";
+import { ListingActions } from "@/components/listings/listing-actions";
+import { ReportButton } from "@/components/listings/report-button";
 import { MobileMoneyPanel } from "@/components/payments/mobile-money-panel";
 
 export const dynamic = "force-dynamic";
@@ -141,14 +140,7 @@ export default async function ListingDetailPage({
                   </span>
                 </div>
               </div>
-              <div className="flex gap-2">
-                <button className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-500 transition-colors hover:bg-gray-50">
-                  <Heart className="h-5 w-5" />
-                </button>
-                <button className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-500 transition-colors hover:bg-gray-50">
-                  <Share2 className="h-5 w-5" />
-                </button>
-              </div>
+              <ListingActions listingId={listing.id} title={listing.title} />
             </div>
 
             <div className="mt-4 flex items-center gap-2 text-sm text-gray-500">
@@ -192,10 +184,7 @@ export default async function ListingDetailPage({
 
           {/* Report */}
           <div className="mt-4 flex justify-end">
-            <button className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-600">
-              <Flag className="h-3 w-3" />
-              Signaler cette annonce
-            </button>
+            <ReportButton listingId={listing.id} />
           </div>
         </div>
 
@@ -223,7 +212,7 @@ export default async function ListingDetailPage({
               </button>
             ) : (
               <a
-                href="/messages"
+                href={`/messages?listing=${listing.id}&titre=${encodeURIComponent(listing.title)}&vendeur=${encodeURIComponent(listing.seller?.name || "Vendeur")}`}
                 className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white"
               >
                 <MessageSquare className="h-4 w-4" />
@@ -265,9 +254,16 @@ export default async function ListingDetailPage({
                     </div>
                   </div>
                 </div>
-                <button className="mt-4 flex h-10 w-full items-center justify-center rounded-xl border border-gray-200 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">
-                  Voir le profil
-                </button>
+                {listing.isDemo ? (
+                  <p className="mt-4 text-center text-xs text-gray-400">Annonce d'exemple, sans contact.</p>
+                ) : (
+                <Link
+                  href={`/messages?listing=${listing.id}&titre=${encodeURIComponent(listing.title)}&vendeur=${encodeURIComponent(listing.seller.name)}`}
+                  className="mt-4 flex h-10 w-full items-center justify-center rounded-xl border border-gray-200 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+                >
+                  Écrire
+                </Link>
+                )}
               </div>
             )}
 

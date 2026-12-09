@@ -56,10 +56,9 @@ export function Header() {
             className="relative rounded-lg p-2 text-gray-600 hover:bg-gray-100"
           >
             <MessageSquare className="h-5 w-5" />
-            <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-primary-600" />
           </Link>
           <Link
-            href="/sell"
+            href="/compte"
             aria-label="Compte"
             className="hidden rounded-lg p-2 text-gray-600 hover:bg-gray-100 sm:inline-flex"
           >
