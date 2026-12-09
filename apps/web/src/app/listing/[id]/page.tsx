@@ -123,6 +123,11 @@ export default async function ListingDetailPage({
                   <span className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
                     {categoryLabels[listing.category] || listing.category}
                   </span>
+                  {listing.isDemo ? (
+                    <span className="rounded-lg bg-highlight px-2.5 py-1 text-xs font-bold text-ink">
+                      Exemple
+                    </span>
+                  ) : null}
                   <span className="rounded-lg bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-700">
                     {sellerTypeLabels[listing.sellerType]}
                   </span>
@@ -181,6 +186,7 @@ export default async function ListingDetailPage({
           {/* Price Card - Mobile visible, desktop sticky */}
           <div className="sticky top-24 space-y-6">
             {/* Action Buttons */}
+            {listing.isDemo ? null : (
             <MobileMoneyPanel
               amount={listing.price}
               currency={listing.currency}
@@ -188,13 +194,24 @@ export default async function ListingDetailPage({
               quantity={listing.quantity}
               unitLabel={unit}
             />
-            <a
-              href="/messages"
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white"
-            >
-              <MessageSquare className="h-4 w-4" />
-              Contacter {sellerTypeLabels[listing.sellerType].toLowerCase()}
-            </a>
+            )}
+            {listing.isDemo ? (
+              <button
+                type="button"
+                disabled
+                className="flex h-12 w-full cursor-not-allowed items-center justify-center rounded-xl bg-gray-200 text-sm font-semibold text-gray-500"
+              >
+                Annonce d'exemple
+              </button>
+            ) : (
+              <a
+                href="/messages"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white"
+              >
+                <MessageSquare className="h-4 w-4" />
+                Contacter {sellerTypeLabels[listing.sellerType].toLowerCase()}
+              </a>
+            )}
 
             {/* Seller Card */}
             {listing.seller && (

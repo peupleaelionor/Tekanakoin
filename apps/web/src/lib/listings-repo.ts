@@ -56,6 +56,11 @@ function match(listing: Listing, query: ListingQuery) {
   return true;
 }
 
+function visible(items: Listing[]) {
+  if (process.env.SHOW_DEMO === "false") return items.filter((item) => !item.isDemo);
+  return items;
+}
+
 function sortList(items: Listing[], sort?: string) {
   const copy = [...items];
   if (sort === "price_asc") copy.sort((a, b) => a.price - b.price);
@@ -132,7 +137,7 @@ export async function searchListings(query: ListingQuery) {
       console.error("searchListings", error);
     }
   }
-  const all = [...memory().listings, ...sampleListings];
+  const all = visible([...memory().listings, ...sampleListings]);
   return {
     listings: sortList(all.filter((item) => match(item, query)), query.sort),
     source: "memory" as const,
@@ -152,11 +157,12 @@ export async function getListing(id: string) {
       console.error("getListing", error);
     }
   }
-  return (
+  const found =
     memory().listings.find((item) => item.id === id) ||
     sampleListings.find((item) => item.id === id) ||
-    null
-  );
+    null;
+  if (found?.isDemo && process.env.SHOW_DEMO === "false") return null;
+  return found;
 }
 
 export async function createListing(input: NewListingInput) {
