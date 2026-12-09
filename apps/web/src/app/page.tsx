@@ -61,11 +61,32 @@ function Feed() {
     if (tab === "offer") return listing.sellerType !== "buyer";
     return true;
   });
+  const kinshasa = loaded.filter((listing) => listing.city === "Kinshasa").length;
 
   return (
     <div className="bg-canvas">
       <CategoryBar />
       <div className="mx-auto max-w-6xl px-3 py-5 sm:px-4 sm:py-8">
+        <section className="mb-6 rounded-2xl bg-primary-600 px-4 py-5 text-white sm:px-6">
+          <p className="text-xs font-semibold uppercase tracking-wide text-highlight">
+            Fait pour tout le Congo
+          </p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight">
+            Vendez. Achetez. Entre Congolais.
+          </h1>
+          <p className="mt-1 text-sm text-white/80">Gratuit, en moins d'une minute.</p>
+          <p className="mt-3 text-sm">
+            {kinshasa >= 10
+              ? `${kinshasa} annonces à Kinshasa`
+              : "Soyez parmi les premiers à publier à Kinshasa."}
+          </p>
+          <Link
+            href="/sell"
+            className="mt-4 inline-flex h-12 items-center rounded-xl bg-price px-4 text-sm font-semibold text-white"
+          >
+            Déposer une annonce
+          </Link>
+        </section>
         <section>
           <div className="mb-3 flex items-end justify-between">
             <h2 className="text-base font-semibold text-ink">Parcourir</h2>
