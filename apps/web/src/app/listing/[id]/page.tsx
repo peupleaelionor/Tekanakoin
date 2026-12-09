@@ -11,7 +11,7 @@ import {
   Clock,
   Flag,
 } from "lucide-react";
-import { categoryLabels, qualityLabels, sellerTypeLabels, unitLabels } from "@/lib/sample-data";
+import { categoryLabels, placeFor, qualityLabels, sellerTypeLabels, unitLabels } from "@/lib/sample-data";
 import { getListing, searchListings } from "@/lib/listings-repo";
 import { formatPrice, timeAgo } from "@/lib/utils";
 import { ListingCard } from "@/components/listings/listing-card";
@@ -32,6 +32,7 @@ export default async function ListingDetailPage({
     .filter((item) => item.id !== listing.id)
     .slice(0, 4);
   const unit = unitLabels[listing.unit] || listing.unit;
+  const place = placeFor(listing.city);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
@@ -164,6 +165,23 @@ export default async function ListingDetailPage({
             </p>
           </div>
 
+          <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6">
+            <h2 className="text-lg font-semibold text-gray-900">Lieu</h2>
+            <p className="mt-1 text-sm text-gray-500">
+              {listing.district ? `${listing.district}, ` : ""}
+              {listing.city}, {listing.province}. Le point indique la ville, pas l'adresse.
+            </p>
+            {place ? (
+              <iframe
+                title="Carte approximative"
+                className="mt-4 h-48 w-full rounded-xl border border-line"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                src={`https://www.openstreetmap.org/export/embed.html?bbox=${place.lng - 0.18}%2C${place.lat - 0.12}%2C${place.lng + 0.18}%2C${place.lat + 0.12}&layer=mapnik&marker=${place.lat}%2C${place.lng}`}
+              />
+            ) : null}
+          </div>
+
           {/* Description */}
           <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6">
             <h2 className="text-lg font-semibold text-gray-900">Description</h2>
@@ -259,9 +277,9 @@ export default async function ListingDetailPage({
                 Conseils de sécurité
               </h4>
               <ul className="mt-2 space-y-1.5 text-xs text-amber-700">
-                <li>• Rencontrez-vous dans un lieu public</li>
-                <li>• Vérifiez l'article ou le service avant de payer</li>
-                <li>• Le mobile money n'est pas encore débité</li>
+                <li>• Payez sur place, après avoir vu le bien</li>
+                <li>• Ne versez jamais d'acompte à un inconnu</li>
+                <li>• Rendez-vous dans un lieu public, de jour</li>
                 <li>• Ne partagez jamais votre code PIN</li>
               </ul>
             </div>

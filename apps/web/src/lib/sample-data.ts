@@ -101,19 +101,66 @@ export const paymentMethodLabels: Record<string, string> = {
 export const provinces = [
   "Kinshasa",
   "Kongo-Central",
+  "Kwango",
   "Kwilu",
+  "Mai-Ndombe",
   "Équateur",
+  "Mongala",
+  "Nord-Ubangi",
+  "Sud-Ubangi",
+  "Tshuapa",
   "Tshopo",
+  "Bas-Uele",
+  "Haut-Uele",
+  "Ituri",
   "Nord-Kivu",
   "Sud-Kivu",
-  "Haut-Katanga",
-  "Lualaba",
-  "Kasaï",
-  "Kasaï-Oriental",
-  "Ituri",
-  "Tanganyika",
   "Maniema",
+  "Sankuru",
+  "Kasaï",
+  "Kasaï-Central",
+  "Kasaï-Oriental",
+  "Lomami",
+  "Haut-Lomami",
+  "Lualaba",
+  "Haut-Katanga",
+  "Tanganyika",
 ] as const;
+
+/** Ville principale de chaque province. Le point est la ville, jamais l'adresse. */
+export const places = [
+  { name: "Kinshasa", province: "Kinshasa", lat: -4.321, lng: 15.312 },
+  { name: "Matadi", province: "Kongo-Central", lat: -5.817, lng: 13.45 },
+  { name: "Kenge", province: "Kwango", lat: -4.829, lng: 17.042 },
+  { name: "Kikwit", province: "Kwilu", lat: -5.041, lng: 18.816 },
+  { name: "Inongo", province: "Mai-Ndombe", lat: -1.95, lng: 18.267 },
+  { name: "Mbandaka", province: "Équateur", lat: 0.048, lng: 18.26 },
+  { name: "Lisala", province: "Mongala", lat: 2.15, lng: 21.517 },
+  { name: "Gbadolite", province: "Nord-Ubangi", lat: 4.283, lng: 21.017 },
+  { name: "Gemena", province: "Sud-Ubangi", lat: 3.256, lng: 19.772 },
+  { name: "Boende", province: "Tshuapa", lat: -0.217, lng: 20.867 },
+  { name: "Kisangani", province: "Tshopo", lat: 0.515, lng: 25.191 },
+  { name: "Buta", province: "Bas-Uele", lat: 2.817, lng: 24.733 },
+  { name: "Isiro", province: "Haut-Uele", lat: 2.774, lng: 27.616 },
+  { name: "Bunia", province: "Ituri", lat: 1.559, lng: 30.252 },
+  { name: "Goma", province: "Nord-Kivu", lat: -1.679, lng: 29.223 },
+  { name: "Bukavu", province: "Sud-Kivu", lat: -2.508, lng: 28.848 },
+  { name: "Kindu", province: "Maniema", lat: -2.95, lng: 25.95 },
+  { name: "Lusambo", province: "Sankuru", lat: -4.967, lng: 23.433 },
+  { name: "Tshikapa", province: "Kasaï", lat: -6.416, lng: 20.8 },
+  { name: "Kananga", province: "Kasaï-Central", lat: -5.896, lng: 22.417 },
+  { name: "Mbuji-Mayi", province: "Kasaï-Oriental", lat: -6.137, lng: 23.59 },
+  { name: "Kabinda", province: "Lomami", lat: -6.133, lng: 24.483 },
+  { name: "Kamina", province: "Haut-Lomami", lat: -8.735, lng: 24.998 },
+  { name: "Kolwezi", province: "Lualaba", lat: -10.715, lng: 25.473 },
+  { name: "Lubumbashi", province: "Haut-Katanga", lat: -11.665, lng: 27.479 },
+  { name: "Kalemie", province: "Tanganyika", lat: -5.933, lng: 29.2 },
+] as const;
+
+export function placeFor(name: string) {
+  const key = name.trim().toLowerCase();
+  return places.find((place) => place.name.toLowerCase() === key);
+}
 
 export const categories = [
   { id: "mode", icon: "Shirt" },
