@@ -73,7 +73,9 @@ export function ListingCard({ listing }: { listing: Listing }) {
         </h3>
         <p className="text-lg font-bold leading-none text-price">
           {formatPrice(listing.price, listing.currency)}
-          <span className="ml-1 text-xs font-medium text-gray-500">/ {unit}</span>
+          {unit !== "annonce" ? (
+            <span className="ml-1 text-xs font-medium text-gray-500">/ {unit}</span>
+          ) : null}
         </p>
         <p className="mt-auto flex items-center gap-1 pt-1 text-xs text-gray-500">
           <MapPin className="h-3.5 w-3.5 shrink-0" />

@@ -6,17 +6,16 @@ import { BottomNav } from "@/components/layout/bottom-nav";
 import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {
-  title: "Tekanakoin — Marketplace agricole pour la RDC",
+  title: "Tekanakoin — Petites annonces en RDC",
   description:
-    "Tekanakoin connecte les producteurs congolais, les coopératives et les acheteurs. Manioc, maïs, cacao, café, fruits et légumes. Lancé depuis la France.",
+    "Tekanakoin est la plateforme d'annonces pour la RDC. Mode, téléphones, véhicules, immobilier, emploi, services et agricole. Particuliers et professionnels.",
   keywords: [
     "Tekanakoin",
-    "marketplace agricole",
+    "petites annonces",
     "RDC",
-    "producteurs congolais",
-    "manioc",
-    "cacao",
-    "café",
+    "Kinshasa",
+    "emploi",
+    "immobilier",
     "mobile money",
   ],
   manifest: "/manifest.json",

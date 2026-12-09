@@ -91,7 +91,7 @@ function fromRow(row: {
     description: row.description,
     price: Number(row.price),
     currency: row.currency,
-    category: row.agriCategory || "manioc",
+    category: row.agriCategory || "autres",
     condition: (row.quality || "fresh") as Quality,
     quantity: Number(row.quantity || 1),
     unit: row.unit || "kg",

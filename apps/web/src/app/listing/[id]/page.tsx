@@ -242,8 +242,8 @@ export default async function ListingDetailPage({
                 Conseils de sécurité
               </h4>
               <ul className="mt-2 space-y-1.5 text-xs text-amber-700">
-                <li>• Vérifiez la quantité avant l'enlèvement</li>
-                <li>• Confirmez la qualité sur place</li>
+                <li>• Rencontrez-vous dans un lieu public</li>
+                <li>• Vérifiez l'article ou le service avant de payer</li>
                 <li>• Le mobile money n'est pas encore débité</li>
                 <li>• Ne partagez jamais votre code PIN</li>
               </ul>
