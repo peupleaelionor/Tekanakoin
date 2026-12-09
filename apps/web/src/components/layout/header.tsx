@@ -4,7 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { MapPin, MessageSquare, Search, User } from "lucide-react";
 
-const cities = ["", "Kinshasa", "Lubumbashi", "Kisangani", "Bukavu", "Goma", "Kikwit", "Matadi"];
+import { places } from "@/lib/sample-data";
+
+const cities = ["", ...places.map((place) => place.name)];
 
 export function Header() {
   const [city, setCity] = useState("");

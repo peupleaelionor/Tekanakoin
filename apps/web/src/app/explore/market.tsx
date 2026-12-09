@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X, ChevronDown } from "lucide-react";
 import { ListingCard } from "@/components/listings/listing-card";
 import { CategoryBar } from "@/components/layout/category-bar";
-import { categoryLabels, sampleListings, type Listing } from "@/lib/sample-data";
+import { categoryLabels, places, sampleListings, type Listing } from "@/lib/sample-data";
 
 const categories = [
   { value: "all", label: "Toutes les catégories" },
@@ -23,14 +23,7 @@ const conditions = [
 
 const cities = [
   { value: "all", label: "Toutes les villes" },
-  { value: "Kinshasa", label: "Kinshasa" },
-  { value: "Lubumbashi", label: "Lubumbashi" },
-  { value: "Kisangani", label: "Kisangani" },
-  { value: "Bukavu", label: "Bukavu" },
-  { value: "Goma", label: "Goma" },
-  { value: "Kikwit", label: "Kikwit" },
-  { value: "Mbanza-Ngungu", label: "Mbanza-Ngungu" },
-  { value: "Boma", label: "Boma" },
+  ...places.map((place) => ({ value: place.name, label: place.name })),
 ];
 
 const sortOptions = [
