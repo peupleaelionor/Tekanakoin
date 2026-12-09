@@ -15,10 +15,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-line bg-white shadow-[0_1px_0_rgba(17,24,39,0.04)]">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-3 sm:px-4">
         <Link href="/" className="flex shrink-0 items-center gap-2">
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-primary-600 text-base font-bold text-white">
-            T
-            <span className="absolute -bottom-0.5 left-1 right-1 h-1 rounded-full bg-highlight" />
-          </span>
+          <img src="/icon.svg" alt="" className="h-9 w-9" />
           <span className="text-[15px] font-bold tracking-tight text-ink sm:text-lg">
             Tekanakoin
           </span>
