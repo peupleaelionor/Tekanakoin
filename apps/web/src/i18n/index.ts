@@ -52,7 +52,7 @@ export const translations = {
     "footer.help": "Aide",
     "footer.terms": "Conditions",
     "footer.privacy": "Confidentialité",
-    "footer.tagline": "Marketplace agricole pour la RDC",
+    "footer.tagline": "Petites annonces pour toute la RDC",
     "footer.market": "Marché",
     "section.categories": "Cultures",
     "section.categoriesHint": "Les filières les plus demandées",

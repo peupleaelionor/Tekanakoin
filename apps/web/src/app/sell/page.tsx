@@ -11,16 +11,16 @@ import {
   unitLabels,
 } from "@/lib/sample-data";
 
-const roles = ["producer", "cooperative", "buyer"] as const;
+const roles = ["individual", "pro", "buyer"] as const;
 
 export default function SellPage() {
-  const [role, setRole] = useState<(typeof roles)[number]>("producer");
+  const [role, setRole] = useState<(typeof roles)[number]>("individual");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("manioc");
-  const [quality, setQuality] = useState("dried");
-  const [quantity, setQuantity] = useState("10");
-  const [unit, setUnit] = useState("sac");
+  const [category, setCategory] = useState("mode");
+  const [quality, setQuality] = useState("good");
+  const [quantity, setQuantity] = useState("1");
+  const [unit, setUnit] = useState("piece");
   const [price, setPrice] = useState("");
   const [currency, setCurrency] = useState("CDF");
   const [province, setProvince] = useState("Kinshasa");
@@ -34,13 +34,10 @@ export default function SellPage() {
   const [note, setNote] = useState("");
   const [formError, setFormError] = useState("");
 
-  const preview = useMemo(
-    () =>
-      photos.length
-        ? photos
-        : [],
-    [photos]
-  );
+  const preview = useMemo(() => photos, [photos]);
+  const showQuantity = !["emploi", "immobilier", "services", "vehicules"].includes(category);
+  const priceLabel =
+    category === "emploi" ? "Salaire" : category === "immobilier" ? "Loyer" : "Prix";
 
   function togglePayment(id: string) {
     setPayments((current) =>
@@ -113,8 +110,9 @@ export default function SellPage() {
           </p>
           <h1 className="mt-2 text-2xl font-bold text-gray-900">{title}</h1>
           <p className="mt-3 text-sm leading-relaxed text-gray-600">
-            {sellerTypeLabels[role]} · {quantity} {unitLabels[unit]} ·{" "}
-            {categoryLabels[category]} · {city || province}. Le paiement{" "}
+            {sellerTypeLabels[role]} · {categoryLabels[category]} · {city || province}.{" "}
+            {showQuantity ? `${quantity} ${unitLabels[unit] || unit}. ` : ""}
+            Le paiement{" "}
             {payments
               .map((id) => paymentMethodLabels[id])
               .filter(Boolean)
@@ -142,7 +140,7 @@ export default function SellPage() {
           Déposer une annonce
         </h1>
         <p className="mt-1 text-gray-500">
-          Quantité, province et moyen de paiement. Pensé pour le téléphone.
+          Un objet, un service, un local ou un emploi. En quelques minutes.
         </p>
       </div>
 
@@ -167,15 +165,15 @@ export default function SellPage() {
           </div>
           <p className="mt-2 text-xs text-gray-500">
             {role === "buyer"
-              ? "Décrivez le lot que vous cherchez."
-              : "Décrivez ce que vous mettez en vente."}
+              ? "Décrivez ce que vous cherchez."
+              : "Décrivez ce que vous proposez."}
           </p>
         </section>
 
         <section className="rounded-2xl border border-gray-200 bg-white p-5">
           <h2 className="text-base font-semibold text-gray-900">Photos</h2>
           <p className="mt-1 text-sm text-gray-500">
-            Jusqu'à 6 photos du lot, du sac ou du champ.
+            Jusqu'à 6 photos. Un téléphone, une paire de chaussures, un local.
           </p>
           <label className="mt-4 flex min-h-28 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center">
             <Upload className="h-6 w-6 text-gray-400" />
@@ -205,15 +203,15 @@ export default function SellPage() {
         </section>
 
         <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5">
-          <h2 className="text-base font-semibold text-gray-900">Le lot</h2>
+          <h2 className="text-base font-semibold text-gray-900">L'annonce</h2>
           <Field label="Titre">
             <input
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               placeholder={
                 role === "buyer"
-                  ? "ex: Recherche 10 tonnes de maïs jaune"
-                  : "ex: Manioc séché, 40 sacs"
+                  ? "ex: Recherche un appartement à Gombe"
+                  : "ex: iPhone 13, 128 Go"
               }
               className={inputClass}
             />
@@ -223,12 +221,12 @@ export default function SellPage() {
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               rows={4}
-              placeholder="Origine, séchage, calendrier d'enlèvement…"
+              placeholder="État, disponibilité, quartier, ce qui est inclus…"
               className="w-full rounded-xl border border-gray-200 px-4 py-3 text-base outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20"
             />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Culture">
+            <Field label="Catégorie">
               <Select value={category} onChange={setCategory}>
                 {Object.entries(categoryLabels).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -237,7 +235,7 @@ export default function SellPage() {
                 ))}
               </Select>
             </Field>
-            <Field label="Qualité">
+            <Field label="État">
               <Select value={quality} onChange={setQuality}>
                 {Object.entries(qualityLabels).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -250,9 +248,8 @@ export default function SellPage() {
         </section>
 
         <section className="rounded-2xl border border-gray-200 bg-white p-5">
-          <h2 className="text-base font-semibold text-gray-900">
-            Quantité et prix
-          </h2>
+          <h2 className="text-base font-semibold text-gray-900">{priceLabel}</h2>
+          {showQuantity ? (
           <div className="mt-4 grid grid-cols-2 gap-3">
             <Field label="Quantité">
               <input
@@ -272,8 +269,9 @@ export default function SellPage() {
               </Select>
             </Field>
           </div>
+          ) : null}
           <div className="mt-4 flex gap-3">
-            <Field label="Prix par unité">
+            <Field label={priceLabel}>
               <input
                 inputMode="decimal"
                 value={price}

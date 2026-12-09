@@ -8,16 +8,17 @@ import { CategoryBar } from "@/components/layout/category-bar";
 import { categoryLabels, sampleListings, type Listing } from "@/lib/sample-data";
 
 const categories = [
-  { value: "all", label: "Toutes les cultures" },
+  { value: "all", label: "Toutes les catégories" },
   ...Object.entries(categoryLabels).map(([value, label]) => ({ value, label })),
 ];
 
 const conditions = [
-  { value: "all", label: "Toute qualité" },
-  { value: "fresh", label: "Récolte fraîche" },
-  { value: "dried", label: "Séché" },
-  { value: "export", label: "Grade export" },
-  { value: "processed", label: "Transformé" },
+  { value: "all", label: "Tout état" },
+  { value: "new", label: "Neuf" },
+  { value: "good", label: "Bon état" },
+  { value: "fair", label: "Satisfaisant" },
+  { value: "for_parts", label: "Pour pièces" },
+  { value: "offer", label: "Offre" },
 ];
 
 const cities = [
@@ -86,7 +87,7 @@ export default function ExplorePage() {
           <h1 className="text-xl font-semibold text-ink">Recherche</h1>
           <p className="text-sm text-gray-500">
             {filteredListings.length} annonce
-            {filteredListings.length !== 1 ? "s" : ""} · RDC
+            {filteredListings.length !== 1 ? "s" : ""} · partout en RDC
           </p>
         </div>
       </div>
@@ -248,7 +249,7 @@ function FilterPanel({
 
       {/* Condition */}
       <div>
-        <h4 className="mb-3 text-sm font-semibold text-gray-900">Qualité</h4>
+        <h4 className="mb-3 text-sm font-semibold text-gray-900">État</h4>
         <div className="space-y-1">
           {conditions.map((cond) => (
             <button

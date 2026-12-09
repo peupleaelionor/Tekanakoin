@@ -48,9 +48,11 @@ export function Footer() {
             <ul className="mt-4 space-y-3">
               <FooterLink href="/explore">{t("nav.explore")}</FooterLink>
               <FooterLink href="/sell">{t("nav.sell")}</FooterLink>
-              <FooterLink href="/explore?category=manioc">Manioc</FooterLink>
-              <FooterLink href="/explore?category=cafe">Café</FooterLink>
-              <FooterLink href="/explore?category=cacao">Cacao</FooterLink>
+              <FooterLink href="/explore?category=mode">Mode</FooterLink>
+              <FooterLink href="/explore?category=hightech">Téléphones</FooterLink>
+              <FooterLink href="/explore?category=immobilier">Immobilier</FooterLink>
+              <FooterLink href="/explore?category=emploi">Emploi</FooterLink>
+              <FooterLink href="/explore?category=agricole">Agricole</FooterLink>
             </ul>
           </div>
 

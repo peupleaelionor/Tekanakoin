@@ -3,32 +3,36 @@
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Apple,
-  Carrot,
-  Coffee,
-  Droplets,
-  Leaf,
-  Sprout,
+  Briefcase,
+  Car,
+  Dumbbell,
+  Home,
+  LayoutGrid,
+  Shirt,
+  Smartphone,
+  Sofa,
   Wheat,
+  Wrench,
 } from "lucide-react";
 import { CategoryBar } from "@/components/layout/category-bar";
 import { ListingCard } from "@/components/listings/listing-card";
 import {
   categories,
-  categoryLabels,
   sampleListings,
   type Listing,
 } from "@/lib/sample-data";
 
 const categoryIcons = {
-  manioc: Leaf,
-  mais: Wheat,
-  cacao: Coffee,
-  cafe: Coffee,
-  fruits: Apple,
-  legumes: Carrot,
-  huile_palme: Droplets,
-  intrants: Sprout,
+  mode: Shirt,
+  hightech: Smartphone,
+  vehicules: Car,
+  immobilier: Home,
+  emploi: Briefcase,
+  services: Wrench,
+  maison: Sofa,
+  agricole: Wheat,
+  loisirs: Dumbbell,
+  autres: LayoutGrid,
 } as const;
 
 export default function HomePage() {
@@ -69,7 +73,7 @@ function Feed() {
               Tout voir
             </Link>
           </div>
-          <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
+          <div className="grid grid-cols-5 gap-2 sm:grid-cols-5 lg:grid-cols-10">
             {categories.map((cat) => {
               const Icon = categoryIcons[cat.id];
               return (
@@ -82,7 +86,18 @@ function Feed() {
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="text-[11px] font-medium leading-tight text-ink sm:text-xs">
-                    {categoryLabels[cat.id]}
+                    {({
+                      mode: "Mode",
+                      hightech: "High-Tech",
+                      vehicules: "Véhicules",
+                      immobilier: "Immo",
+                      emploi: "Emploi",
+                      services: "Services",
+                      maison: "Maison",
+                      agricole: "Agricole",
+                      loisirs: "Loisirs",
+                      autres: "Autres",
+                    } as Record<string, string>)[cat.id]}
                   </span>
                 </Link>
               );
@@ -95,7 +110,7 @@ function Feed() {
             <div>
               <h1 className="text-xl font-semibold text-ink">Annonces récentes</h1>
               <p className="mt-0.5 text-sm text-gray-500">
-                {listings.length} annonces · producteurs congolais
+                {listings.length} annonces · particuliers et professionnels
               </p>
             </div>
             <div className="inline-flex w-fit rounded-full border border-line bg-white p-1 text-sm">

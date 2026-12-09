@@ -1,11 +1,11 @@
 {
-  "name": "Tekanakoin — marketplace agricole RDC",
+  "name": "Tekanakoin — petites annonces RDC",
   "short_name": "Tekanakoin",
-  "description": "Connecter les producteurs congolais aux acheteurs",
+  "description": "Annonces pour particuliers et professionnels en RDC",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7faf7",
-  "theme_color": "#166534",
+  "background_color": "#F7F8FA",
+  "theme_color": "#0A4D8C",
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
