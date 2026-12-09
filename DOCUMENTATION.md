@@ -203,8 +203,7 @@ Le site web Tekanakoin intègre les 12 Systèmes Intelligents conçus pour crée
 | Fichier | Description |
 |---------|-------------|
 | `index.html` | Site web complet avec les 12 systèmes |
-| `Logo.png` | Logo Tekanakoin principal |
-| `Logo2.png` | Logo Tekanakoin alternatif |
+| `apps/web/public/icon.svg` | Marque Tekanakoin |
 | `vercel.json` | Configuration pour déploiement Vercel |
 | `DOCUMENTATION.md` | Ce fichier |
 

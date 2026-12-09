@@ -20,6 +20,13 @@ export const metadata: Metadata = {
   ],
   manifest: "/manifest.json",
   applicationName: "Tekanakoin",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/apple-touch-icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {
