@@ -1,5 +1,5 @@
 {
   "framework": "nextjs",
   "installCommand": "cd ../.. && npx --yes pnpm@10.32.1 install --frozen-lockfile",
-  "buildCommand": "pnpm exec next build"
+  "buildCommand": "cd ../.. && npx --yes pnpm@10.32.1 --filter @tekanakoin/web exec next build"
 }
