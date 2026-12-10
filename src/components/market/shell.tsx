@@ -1,10 +1,11 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, MessageSquare, Plus, Search, User } from "lucide-react";
+import { ChevronDown, Heart, MessageSquare, Plus, Search, User } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { BROWSE } from "@/components/market/cards";
 import { LISTINGS, PROVINCES, categoryLabel, type SearchFilters } from "@/lib/market/data";
 import { searchListings } from "@/lib/market/find";
 import { hydrateMarket, useMarket } from "@/lib/market/store";
+import { hydrateLang, useI18n, type Key } from "@/lib/market/i18n";
 
 const emptySearch: SearchFilters = { q: "", cat: "", prov: "", max: "", etat: "", qui: "", tri: "recent" };
 const inboxSearch = { t: "", d: "" };
@@ -25,9 +26,11 @@ export function AppShell({
   const threads = useMarket((s) => s.threads.length);
   const nav = useNavigate();
   const home = path === "/";
+  const { tr, lang, setLang } = useI18n();
 
   useEffect(() => {
     hydrateMarket();
+    hydrateLang();
   }, []);
 
   function onSearch(e: FormEvent<HTMLFormElement>) {
@@ -50,6 +53,18 @@ export function AppShell({
           <SearchForm onSearch={onSearch} query={query} className="hidden min-w-0 flex-1 md:flex" idPrefix="desk" />
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <div className="flex rounded-full bg-soft p-0.5 text-[11px] font-bold" role="group" aria-label="Langue">
+              {(["fr", "en", "ln"] as const).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLang(code)}
+                  className={`h-7 rounded-full px-2 uppercase ${lang === code ? "bg-primary text-on-primary" : "text-primary"}`}
+                >
+                  {code}
+                </button>
+              ))}
+            </div>
             <Link
               to="/messages"
               search={inboxSearch}
@@ -68,7 +83,7 @@ export function AppShell({
               search={freshListing}
               className="inline-flex h-11 items-center rounded-xl bg-primary px-3 text-sm font-semibold text-on-primary"
             >
-              Déposer
+              {tr("post")}
             </Link>
           </div>
         </div>
@@ -81,7 +96,7 @@ export function AppShell({
               to="/"
               className="shrink-0 rounded-full bg-primary px-3.5 py-1.5 text-sm font-medium text-on-primary"
             >
-              Toutes
+              {tr("all")}
             </Link>
             {BROWSE.map((item) => (
               <Link
@@ -90,7 +105,7 @@ export function AppShell({
                 search={{ ...emptySearch, cat: item.id }}
                 className="shrink-0 rounded-full bg-mist px-3.5 py-1.5 text-sm font-medium text-ink"
               >
-                {item.chip}
+                {tr(`chip_${item.id}` as Key)}
               </Link>
             ))}
           </div>
@@ -101,14 +116,14 @@ export function AppShell({
         {children}
         <footer className="mt-10 border-t border-line pt-5 text-sm text-muted">
           <p className="font-semibold text-ink">Tekanakoin</p>
-          <p className="mt-1">Annonces dans les 26 provinces. Développé par MabeleGroup.</p>
+          <p className="mt-1">{tr("footerLine")}</p>
           <nav className="mt-3 flex flex-wrap gap-x-4 gap-y-2 font-semibold">
-            <Link to="/a-propos" className="text-primary">À propos</Link>
-            <Link to="/aide" className="text-primary">Aide</Link>
-            <Link to="/conditions" className="text-primary">Conditions</Link>
-            <Link to="/confidentialite" className="text-primary">Confidentialité</Link>
-            <Link to="/favoris" className="text-primary">Favoris</Link>
-            <Link to="/alertes" className="text-primary">Notifications</Link>
+            <Link to="/a-propos" className="text-primary">{tr("about")}</Link>
+            <Link to="/aide" className="text-primary">{tr("help")}</Link>
+            <Link to="/conditions" className="text-primary">{tr("terms")}</Link>
+            <Link to="/confidentialite" className="text-primary">{tr("privacy")}</Link>
+            <Link to="/favoris" className="text-primary">{tr("navFav")}</Link>
+            <Link to="/alertes" className="text-primary">{tr("alerts")}</Link>
           </nav>
         </footer>
       </div>
@@ -117,21 +132,22 @@ export function AppShell({
         className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="mx-auto grid h-16 max-w-lg grid-cols-4 items-end px-2 pb-1">
-          <Tab to="/recherche" label="Recherche" active={path.startsWith("/recherche")} icon={<Search size={20} />} search={emptySearch} />
-          <Tab to="/messages" label="Messages" active={path.startsWith("/messages")} icon={<MessageSquare size={20} />} search={inboxSearch} count={threads} />
+        <div className="mx-auto grid h-16 max-w-lg grid-cols-5 items-end px-1 pb-1">
+          <Tab to="/recherche" label={tr("navSearch")} active={path.startsWith("/recherche")} icon={<Search size={20} />} search={emptySearch} />
+          <Tab to="/messages" label={tr("navMessages")} active={path.startsWith("/messages")} icon={<MessageSquare size={20} />} search={inboxSearch} count={threads} />
           <Link
             to="/publier"
             search={freshListing}
-            aria-label="Déposer une annonce"
+            aria-label={tr("postAd")}
             className="-mt-6 flex flex-col items-center gap-0.5 text-xs font-semibold text-primary"
           >
-            <span className="flex size-14 items-center justify-center rounded-full bg-price text-on-primary shadow-md ring-4 ring-paper">
-              <Plus size={26} strokeWidth={2.4} />
+            <span className="flex size-12 items-center justify-center rounded-full bg-price text-on-primary shadow-md ring-4 ring-paper sm:size-14">
+              <Plus size={24} strokeWidth={2.4} />
             </span>
-            Déposer
+            {tr("navDeposit")}
           </Link>
-          <Tab to="/compte" label="Compte" active={path === "/compte"} icon={<User size={20} />} />
+          <Tab to="/favoris" label={tr("navFav")} active={path.startsWith("/favoris")} icon={<Heart size={20} />} />
+          <Tab to="/compte" label={tr("navAccount")} active={path === "/compte"} icon={<User size={20} />} />
         </div>
       </nav>
     </div>
@@ -149,6 +165,7 @@ function SearchForm({
   className: string;
   idPrefix: string;
 }) {
+  const { tr } = useI18n();
   const mine = useMarket((s) => s.mine);
   const hidden = useMarket((s) => s.hidden);
   const [text, setText] = useState(query);
@@ -177,7 +194,7 @@ function SearchForm({
           name="q"
           type="search"
           value={text}
-          placeholder="Que recherchez-vous ?"
+          placeholder={tr("searchPh")}
           autoComplete="off"
           onChange={(e) => {
             setText(e.target.value);
@@ -192,7 +209,7 @@ function SearchForm({
         {open && text.trim().length >= 2 ? (
           <ul className="absolute top-full right-0 left-0 z-40 mt-1 overflow-hidden rounded-xl border border-line bg-paper shadow-md">
             {hits.length === 0 ? (
-              <li className="px-3 py-3 text-sm text-muted">Rien pour « {text.trim()} ».</li>
+              <li className="px-3 py-3 text-sm text-muted">{tr("nothingFor")} « {text.trim()} ».</li>
             ) : (
               hits.map((listing) => (
                 <li key={listing.id}>
@@ -222,7 +239,7 @@ function SearchForm({
       </div>
       <div className="relative w-[34%] shrink-0 md:w-40">
         <label className="sr-only" htmlFor={`${idPrefix}-prov`}>
-          Province
+          {tr("province")}
         </label>
         <ChevronDown className="pointer-events-none absolute top-1/2 right-2 size-4 -translate-y-1/2 text-muted" />
         <select
@@ -232,7 +249,7 @@ function SearchForm({
           onChange={(e) => setProv(e.target.value)}
           className="h-12 w-full appearance-none rounded-xl border border-line bg-paper pr-7 pl-3 text-sm font-semibold"
         >
-          <option value="">RDC</option>
+          <option value="">{tr("rdc")}</option>
           {PROVINCES.map((name) => (
             <option key={name} value={name}>
               {name}
@@ -252,7 +269,7 @@ function Tab({
   count = 0,
   search,
 }: {
-  to: "/recherche" | "/messages" | "/compte";
+  to: "/recherche" | "/messages" | "/compte" | "/favoris";
   label: string;
   active: boolean;
   icon: ReactNode;
@@ -278,6 +295,15 @@ function Tab({
   if (to === "/recherche") {
     return (
       <Link to="/recherche" search={search as SearchFilters} className={className}>
+        {icon}
+        {label}
+        {badge}
+      </Link>
+    );
+  }
+  if (to === "/favoris") {
+    return (
+      <Link to="/favoris" className={className}>
         {icon}
         {label}
         {badge}

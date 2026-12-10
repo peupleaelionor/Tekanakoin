@@ -6,6 +6,7 @@ import { ListingCard } from "@/components/market/cards";
 import { LISTINGS } from "@/lib/market/data";
 import { ago, formatMoney, isReachablePhone } from "@/lib/market/format";
 import { removeMine, renewListing, setProfile, unhideListing, useMarket } from "@/lib/market/store";
+import { useI18n } from "@/lib/market/i18n";
 
 export const Route = createFileRoute("/compte")({ component: ComptePage });
 
@@ -18,6 +19,7 @@ function ComptePage() {
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [renewed, setRenewed] = useState<string | null>(null);
   const [savedProfile, setSavedProfile] = useState(false);
+  const { tr } = useI18n();
   const mine = useMarket((s) => s.mine);
   const threads = useMarket((s) => s.threads);
   const saved = useMarket((s) => s.saved);
@@ -78,19 +80,19 @@ function ComptePage() {
       <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar">
         {(
           [
-            ["apercu", "Aperçu"],
-            ["annonces", "Vos annonces"],
-            ["stats", "Statistiques"],
-            ["suivis", "Suivis"],
+            ["apercu", "overview"],
+            ["annonces", "yourAds"],
+            ["stats", "stats"],
+            ["suivis", "following"],
           ] as const
-        ).map(([id, label]) => (
+        ).map(([id, key]) => (
           <button
             key={id}
             type="button"
             onClick={() => setTab(id)}
-            className={`h-10 shrink-0 rounded-full px-4 text-sm font-semibold ${tab === id ? "bg-ink text-on-primary" : "bg-paper text-ink"}`}
+            className={`h-10 shrink-0 rounded-full px-4 text-sm font-semibold ${tab === id ? "bg-primary text-on-primary" : "bg-paper text-ink"}`}
           >
-            {label}
+            {tr(key)}
           </button>
         ))}
       </div>
@@ -100,7 +102,7 @@ function ComptePage() {
         search={fresh}
         className="mt-4 flex h-12 items-center justify-center rounded-xl bg-primary font-semibold text-on-primary"
       >
-        + Créer une annonce
+        {tr("createAd")}
       </Link>
 
       {tab === "apercu" ? (

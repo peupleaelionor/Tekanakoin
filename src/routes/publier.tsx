@@ -6,6 +6,7 @@ import { BROWSE, CategoryPlate } from "@/components/market/cards";
 import { CATEGORIES, KINSHASA_AREAS, PROVINCES, categoryChecks } from "@/lib/market/data";
 import { isReachablePhone } from "@/lib/market/format";
 import { isMarketReady, publishListing, setProfile, useMarket } from "@/lib/market/store";
+import { useI18n, type Key } from "@/lib/market/i18n";
 import type { Condition, Currency, Listing, PayMethod, Profile, SellerKind } from "@/lib/market/types";
 
 function str(v: unknown) {
@@ -85,6 +86,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
   const [error, setError] = useState("");
   const [pay, setPay] = useState<PayMethod[]>(existing?.pay?.length ? existing.pay : ["place"]);
   const fileRef = useRef<HTMLInputElement>(null);
+  const { tr } = useI18n();
 
   function addPhotos(list: FileList | null) {
     const room = 4 - photos.length;
@@ -100,10 +102,8 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
 
   return (
     <AppShell>
-      <h1 className="mt-4 text-2xl font-semibold">{existing ? "Modifier l’annonce" : "Déposer une annonce"}</h1>
-      <p className="mt-1 text-sm text-muted">
-        Photo, prix dans une seule monnaie, commune. Le numéro WhatsApp, le vrai, s’ouvre en un tap depuis l’annonce.
-      </p>
+      <h1 className="mt-4 text-2xl font-semibold">{existing ? tr("editAd") : tr("newAd")}</h1>
+      <p className="mt-1 text-sm text-muted">{tr("postLead")}</p>
       <form
         className="mt-5 flex w-full min-w-0 max-w-full flex-col gap-4"
         onSubmit={(e) => {
@@ -152,8 +152,8 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
         }}
       >
         <div className="w-full min-w-0">
-          <p className="text-sm font-semibold">Photos</p>
-          <p className="mt-1 text-sm text-muted">Jusqu’à 4. La première est la photo principale.</p>
+          <p className="text-sm font-semibold">{tr("photos")}</p>
+          <p className="mt-1 text-sm text-muted">{tr("photosHint")}</p>
           <input
             ref={fileRef}
             type="file"
@@ -176,7 +176,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
                       type="button"
                       aria-label="Retirer la photo"
                       onClick={() => setPhotos(photos.filter((_, i) => i !== slot))}
-                      className="absolute top-1 right-1 flex size-7 items-center justify-center rounded-full bg-ink text-on-primary"
+                      className="absolute top-1 right-1 flex size-7 items-center justify-center rounded-full bg-primary text-on-primary"
                     >
                       <X size={14} />
                     </button>
@@ -199,9 +199,9 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           {busy ? <p className="mt-2 text-sm font-semibold text-primary">Préparation des photos…</p> : null}
         </div>
 
-        <Field label="Titre" name="title" placeholder="Toyota Ractis, clim, Ngaliema" required defaultValue={existing?.title} />
+        <Field label={tr("title")} name="title" placeholder={tr("titlePh")} required defaultValue={existing?.title} />
         <div>
-          <p className="text-sm font-semibold">Catégorie</p>
+          <p className="text-sm font-semibold">{tr("category")}</p>
           <div className="mt-2 flex w-full min-w-0 gap-2 overflow-x-auto no-scrollbar pb-1">
             {BROWSE.map((cat) => (
               <button
@@ -210,7 +210,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
                 onClick={() => setCategory(cat.id)}
                 className="w-[4.6rem] shrink-0"
               >
-                <CategoryPlate id={cat.id} label={cat.short} active={category === cat.id} />
+                <CategoryPlate id={cat.id} label={tr(`cat_${cat.id}` as Key)} active={category === cat.id} />
               </button>
             ))}
           </div>
@@ -222,7 +222,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
         </ul>
         <div className="grid grid-cols-2 gap-3">
           <Field
-            label="Prix"
+            label={tr("price")}
             name="price"
             inputMode="numeric"
             placeholder="15"
@@ -230,53 +230,62 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
             defaultValue={existing?.price != null ? String(existing.price) : ""}
           />
           <label className="text-sm font-semibold">
-            Monnaie
+            {tr("currency")}
             <select
               name="currency"
               defaultValue={existing?.currency ?? "USD"}
               className="mt-1 h-12 w-full rounded-xl border border-line bg-paper px-3"
             >
-              <option value="USD">Dollar ($)</option>
-              <option value="CDF">Franc (FC)</option>
+              <option value="USD">{tr("dollar")}</option>
+              <option value="CDF">{tr("franc")}</option>
             </select>
           </label>
         </div>
-        <p className="text-xs text-muted">Une seule monnaie. L’autre s’affiche toute seule, au taux indicatif.</p>
+        <p className="text-xs text-muted">{tr("oneMoney")}</p>
         <div>
-          <p className="text-sm font-semibold">Le prix</p>
+          <p className="text-sm font-semibold">{tr("thePrice")}</p>
           <div className="mt-2 grid grid-cols-3 gap-2">
             {(
               [
-                ["ferme", "Ferme"],
-                ["souple", "Discutable"],
-                ["place", "Sur place"],
+                ["ferme", "firm"],
+                ["souple", "flexible"],
+                ["place", "onSite"],
               ] as const
-            ).map(([id, label]) => (
+            ).map(([id, key]) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => setPriceMode(id)}
                 className={`h-11 rounded-full text-sm font-semibold ${priceMode === id ? "bg-primary text-on-primary" : "bg-paper text-ink ring-1 ring-line"}`}
               >
-                {label}
+                {tr(key)}
               </button>
             ))}
           </div>
         </div>
         <label className="text-sm font-semibold">
-          État
+          {tr("condition")}
           <select
             name="condition"
             defaultValue={existing?.condition ?? "Bon état"}
             className="mt-1 h-12 w-full rounded-xl border border-line bg-paper px-3"
           >
-            {["Neuf", "Comme neuf", "Bon état", "À réviser"].map((c) => (
-              <option key={c}>{c}</option>
+            {(
+              [
+                ["Neuf", "stateNew"],
+                ["Comme neuf", "stateLike"],
+                ["Bon état", "stateGood"],
+                ["À réviser", "stateFix"],
+              ] as const
+            ).map(([value, key]) => (
+              <option key={value} value={value}>
+                {tr(key)}
+              </option>
             ))}
           </select>
         </label>
         <label className="text-sm font-semibold">
-          Province
+          {tr("province")}
           <select
             className="mt-1 h-12 w-full rounded-xl border border-line bg-paper px-3"
             value={province}
@@ -288,7 +297,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           </select>
         </label>
         <label className="text-sm font-semibold">
-          Commune ou ville
+          {tr("area")}
           {province === "Kinshasa" ? (
             <select
               name="area"
@@ -313,53 +322,53 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           )}
         </label>
         <label className="text-sm font-semibold">
-          Description
+          {tr("description")}
           <textarea
             name="description"
             rows={4}
             defaultValue={existing?.description ?? ""}
             className="mt-1 w-full rounded-xl border border-line p-3"
-            placeholder="Ce qui est inclus, ce qui ne l’est pas, où se voir."
+            placeholder={tr("descPh")}
           />
         </label>
         <div className="grid grid-cols-2 gap-3">
           <Field
-            label="Votre nom"
+            label={tr("yourName")}
             name="name"
             placeholder="Prénom"
             required
             defaultValue={existing?.seller.name ?? profile.name}
           />
           <label className="text-sm font-semibold">
-            Vous êtes
+            {tr("youAre")}
             <select
               name="kind"
               defaultValue={existing?.seller.kind ?? "particulier"}
               className="mt-1 h-12 w-full rounded-xl border border-line bg-paper px-3"
             >
-              <option value="particulier">Particulier</option>
-              <option value="professionnel">Professionnel</option>
+              <option value="particulier">{tr("individual")}</option>
+              <option value="professionnel">{tr("pro")}</option>
             </select>
           </label>
         </div>
         <Field
-          label="WhatsApp"
+          label={tr("whatsapp")}
           name="phone"
           placeholder="+243 81 000 00 00"
           required
           defaultValue={existing?.seller.phone ?? profile.phone}
         />
         <div>
-          <p className="text-sm font-semibold">Règlement accepté</p>
+          <p className="text-sm font-semibold">{tr("payTitle")}</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {(
               [
-                ["place", "Sur place"],
-                ["airtel", "Airtel Money"],
-                ["orange", "Orange Money"],
-                ["mpesa", "M-Pesa"],
+                ["place", "payPlace"],
+                ["airtel", "payAirtel"],
+                ["orange", "payOrange"],
+                ["mpesa", "payMpesa"],
               ] as const
-            ).map(([value, label]) => {
+            ).map(([value, key]) => {
               const on = pay.includes(value);
               return (
                 <button
@@ -372,7 +381,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
                   }
                   className={`h-11 rounded-full text-sm font-semibold ${on ? "bg-primary text-on-primary" : "bg-paper text-ink ring-1 ring-line"}`}
                 >
-                  {label}
+                  {tr(key)}
                 </button>
               );
             })}
@@ -384,11 +393,9 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           disabled={busy}
           className="h-12 rounded-xl bg-price font-semibold text-on-primary disabled:opacity-60"
         >
-          {busy ? "Photos…" : existing ? "Enregistrer" : "Publier"}
+          {busy ? tr("preparing") : existing ? tr("save") : tr("publish")}
         </button>
-        <p className="text-xs text-muted">
-          L’annonce reste sur cet appareil. Ne demandez jamais un acompte avant que l’acheteur ait vu le bien.
-        </p>
+        <p className="text-xs text-muted">{tr("deviceNote")}</p>
       </form>
     </AppShell>
   );

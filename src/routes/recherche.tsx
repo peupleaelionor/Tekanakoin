@@ -3,10 +3,11 @@ import { useState } from "react";
 import { AppShell } from "@/components/market/shell";
 import { BROWSE, CategoryIcon, CategoryPlate, ListingCard } from "@/components/market/cards";
 import { PlaceMap } from "@/components/market/place-map";
-import { LISTINGS, PROVINCES, categoryHint, filterListings, type SearchFilters } from "@/lib/market/data";
+import { LISTINGS, PROVINCES, filterListings, type SearchFilters } from "@/lib/market/data";
 import { formatMoney } from "@/lib/market/format";
 import { placeFor, placeLabel } from "@/lib/market/places";
 import { useMarket } from "@/lib/market/store";
+import { useI18n, type Key } from "@/lib/market/i18n";
 
 function str(v: unknown) {
   return typeof v === "string" ? v : "";
@@ -40,8 +41,9 @@ function RecherchePage() {
   const hidden = useMarket((s) => s.hidden);
   const all = [...mine, ...LISTINGS].filter((l) => !hidden.includes(l.id));
   const hits = filterListings(all, f);
-  const hint = f.cat ? categoryHint(f.cat) : "26 provinces. Le filtre suit la commune, pas une distance inventée.";
   const [vue, setVue] = useState<"liste" | "carte">("liste");
+  const { tr } = useI18n();
+  const hint = f.cat ? tr(`hint_${f.cat}` as Key) : tr("filterHint");
 
   function set(partial: Partial<SearchFilters>) {
     void navigate({ to: "/recherche", search: { ...f, ...partial } });
@@ -61,14 +63,14 @@ function RecherchePage() {
                 f.cat === "" ? "bg-primary text-on-primary" : "bg-soft text-primary"
               }`}
             >
-              Tout
+              {tr("allShort")}
             </span>
-            <span className={`text-xs font-medium leading-tight ${f.cat === "" ? "text-primary" : "text-ink"}`}>Toutes</span>
+            <span className={`text-xs font-medium leading-tight ${f.cat === "" ? "text-primary" : "text-ink"}`}>{tr("all")}</span>
           </span>
         </button>
         {BROWSE.map((cat) => (
           <button key={cat.id} type="button" onClick={() => set({ cat: cat.id })} className="w-[4.6rem] shrink-0">
-            <CategoryPlate id={cat.id} label={cat.short} active={f.cat === cat.id} />
+            <CategoryPlate id={cat.id} label={tr(`cat_${cat.id}` as Key)} active={f.cat === cat.id} />
           </button>
         ))}
       </div>
@@ -81,38 +83,38 @@ function RecherchePage() {
             onClick={() => set({ max: m.id })}
             className={`h-10 shrink-0 rounded-full px-3 text-sm font-semibold ${f.max === m.id ? "bg-primary text-on-primary" : "bg-paper text-ink ring-1 ring-line"}`}
           >
-            {m.label}
+            {m.id === "" ? tr("anyPrice") : m.label}
           </button>
         ))}
       </div>
       <div className="mt-2 flex gap-2 overflow-x-auto no-scrollbar">
         {(
           [
-            ["", "Tout état"],
-            ["Neuf", "Neuf"],
-            ["Comme neuf", "Comme neuf"],
-            ["Bon état", "Bon état"],
-            ["À réviser", "À réviser"],
+            ["", "anyState"],
+            ["Neuf", "stateNew"],
+            ["Comme neuf", "stateLike"],
+            ["Bon état", "stateGood"],
+            ["À réviser", "stateFix"],
           ] as const
-        ).map(([id, label]) => (
+        ).map(([id, key]) => (
           <button
-            key={label}
+            key={id || "all"}
             type="button"
             onClick={() => set({ etat: id })}
-            className={`h-10 shrink-0 rounded-full px-3 text-sm font-semibold ${f.etat === id ? "bg-ink text-on-primary" : "bg-paper text-ink ring-1 ring-line"}`}
+            className={`h-10 shrink-0 rounded-full px-3 text-sm font-semibold ${f.etat === id ? "bg-primary text-on-primary" : "bg-paper text-ink ring-1 ring-line"}`}
           >
-            {label}
+            {tr(key)}
           </button>
         ))}
       </div>
       <div className="mt-2 grid grid-cols-2 gap-2">
         <select
-          aria-label="Province"
+          aria-label={tr("province")}
           value={f.prov}
           onChange={(e) => set({ prov: e.target.value })}
           className="h-11 rounded-xl border border-line bg-paper px-3 text-sm font-semibold"
         >
-          <option value="">Toute la RDC</option>
+          <option value="">{tr("allDrc")}</option>
           {PROVINCES.map((p) => (
             <option key={p} value={p}>
               {p}
@@ -125,26 +127,26 @@ function RecherchePage() {
           onChange={(e) => set({ tri: e.target.value })}
           className="h-11 rounded-xl border border-line bg-paper px-3 text-sm font-semibold"
         >
-          <option value="recent">Plus récentes</option>
-          <option value="prix-asc">Prix croissant</option>
-          <option value="prix-desc">Prix décroissant</option>
+          <option value="recent">{tr("newest")}</option>
+          <option value="prix-asc">{tr("priceAsc")}</option>
+          <option value="prix-desc">{tr("priceDesc")}</option>
         </select>
       </div>
       <div className="mt-2 flex gap-2">
         {(
           [
-            ["", "Tous"],
-            ["particulier", "Particulier"],
-            ["professionnel", "Pro"],
+            ["", "allSellers"],
+            ["particulier", "individual"],
+            ["professionnel", "pro"],
           ] as const
-        ).map(([id, label]) => (
+        ).map(([id, key]) => (
           <button
-            key={label}
+            key={id || "all"}
             type="button"
             onClick={() => set({ qui: id })}
             className={`h-10 flex-1 rounded-full text-sm font-semibold ${f.qui === id ? "bg-soft text-primary" : "bg-paper text-ink ring-1 ring-line"}`}
           >
-            {label}
+            {tr(key)}
           </button>
         ))}
         {f.q || f.cat || f.prov || f.max || f.etat || f.qui || (f.tri && f.tri !== "recent") ? (
@@ -156,9 +158,9 @@ function RecherchePage() {
                 search: { q: "", cat: "", prov: "", max: "", etat: "", qui: "", tri: "recent" },
               })
             }
-            className="h-10 shrink-0 rounded-full bg-ink px-4 text-sm font-semibold text-on-primary"
+            className="h-10 shrink-0 rounded-full bg-primary px-4 text-sm font-semibold text-on-primary"
           >
-            Effacer
+            {tr("clear")}
           </button>
         ) : null}
       </div>
@@ -166,8 +168,8 @@ function RecherchePage() {
       <p className="mt-4 text-sm text-muted">{hint}</p>
       <div className="mt-4 flex items-end justify-between gap-3">
         <h1 className="text-xl font-semibold">
-          {hits.length} annonce{hits.length > 1 ? "s" : ""}
-          {f.q ? ` pour « ${f.q} »` : ""}
+          {hits.length} {tr("ads")}
+          {f.q ? ` ${tr("forQuery")} « ${f.q} »` : ""}
         </h1>
         {hits.length > 0 ? (
           <div className="flex rounded-full border border-line bg-paper p-1 text-sm font-semibold">
@@ -176,14 +178,14 @@ function RecherchePage() {
               onClick={() => setVue("liste")}
               className={`h-9 rounded-full px-3 ${vue === "liste" ? "bg-primary text-on-primary" : "text-ink"}`}
             >
-              Liste
+              {tr("list")}
             </button>
             <button
               type="button"
               onClick={() => setVue("carte")}
               className={`h-9 rounded-full px-3 ${vue === "carte" ? "bg-primary text-on-primary" : "text-ink"}`}
             >
-              Carte
+              {tr("map")}
             </button>
           </div>
         ) : null}
@@ -197,15 +199,15 @@ function RecherchePage() {
             </span>
           ) : null}
           <p className="font-display text-lg font-semibold">
-            {f.cat ? `Rien pour l’instant en ${BROWSE.find((c) => c.id === f.cat)?.short ?? "cette rubrique"}` : "Rien pour l’instant dans ce filtre."}
+            {f.cat ? `${tr("nothingIn")} ${tr(`cat_${f.cat}` as Key)}` : tr("nothing")}
           </p>
-            <p className="mt-2 text-sm text-muted">La première annonce de cette rubrique peut être la vôtre. Photo, prix, commune.</p>
+            <p className="mt-2 text-sm text-muted">{tr("emptyHint")}</p>
             <Link
               to="/publier"
               search={{ id: "" }}
               className="mt-4 inline-flex h-12 items-center rounded-xl bg-price px-5 font-semibold text-on-primary"
             >
-              Déposer une annonce
+              {tr("postAd")}
             </Link>
         </div>
       ) : (

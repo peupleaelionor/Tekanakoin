@@ -130,7 +130,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
             </span>
           ) : null}
           {listing.photos.length > 1 ? (
-            <span className="absolute right-2 bottom-2 rounded-md bg-ink/70 px-1.5 py-0.5 text-xs font-medium text-on-primary">
+            <span className="absolute right-2 bottom-2 rounded-md bg-primary/85 px-1.5 py-0.5 text-xs font-medium text-on-primary">
               {listing.photos.length}
             </span>
           ) : null}

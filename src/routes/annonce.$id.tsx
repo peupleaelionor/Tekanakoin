@@ -613,7 +613,7 @@ function Gallery({ photos, title }: { photos: string[]; title: string }) {
           ))}
         </div>
         {photos.length > 1 ? (
-          <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-ink/70 px-2.5 py-1 text-xs font-semibold text-on-primary">
+          <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-primary/85 px-2.5 py-1 text-xs font-semibold text-on-primary">
             {i + 1} / {photos.length}
           </span>
         ) : null}
@@ -653,7 +653,7 @@ function Round({ icon, label, onClick }: { icon: React.ReactNode; label: string;
 
 function Sheet({ title, children, onClose }: { title: string; children: React.ReactNode; onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center bg-ink/40" role="presentation" onClick={onClose}>
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-primary/40" role="presentation" onClick={onClose}>
       <div
         role="dialog"
         aria-modal
