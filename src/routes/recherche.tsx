@@ -1,9 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppShell } from "@/components/market/shell";
-import { ListingCard } from "@/components/market/cards";
+import { BROWSE, ListingCard } from "@/components/market/cards";
 import { PlaceMap } from "@/components/market/place-map";
-import { CATEGORIES, LISTINGS, PROVINCES, categoryChecks, categoryHint, filterListings, type SearchFilters } from "@/lib/market/data";
+import { LISTINGS, PROVINCES, categoryHint, filterListings, type SearchFilters } from "@/lib/market/data";
 import { formatMoney } from "@/lib/market/format";
 import { placeFor, placeLabel } from "@/lib/market/places";
 import { useMarket } from "@/lib/market/store";
@@ -49,27 +49,77 @@ function RecherchePage() {
 
   return (
     <AppShell query={f.q}>
-      <div className="mt-4 flex gap-2 overflow-x-auto no-scrollbar">
-        <select
-          aria-label="Catégorie"
-          value={f.cat}
-          onChange={(e) => set({ cat: e.target.value })}
-          className="h-11 rounded-full border border-line bg-paper px-3 text-sm font-semibold"
+      <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button
+          type="button"
+          onClick={() => set({ cat: "" })}
+          className={`flex w-16 shrink-0 flex-col items-center gap-1 ${f.cat === "" ? "opacity-100" : "opacity-70"}`}
         >
-          <option value="">Toutes</option>
-          {CATEGORIES.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.label}
-            </option>
-          ))}
-        </select>
+          <span className={`flex aspect-square w-full items-center justify-center rounded-2xl text-xs font-bold ${f.cat === "" ? "bg-primary text-on-primary" : "bg-paper text-ink ring-1 ring-line"}`}>
+            Tout
+          </span>
+          <span className="text-xs font-semibold">Toutes</span>
+        </button>
+        {BROWSE.map((cat) => {
+          const on = f.cat === cat.id;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => set({ cat: cat.id })}
+              className="flex w-16 shrink-0 flex-col items-center gap-1"
+            >
+              <img
+                src={cat.cover}
+                alt=""
+                className={`aspect-square w-full rounded-2xl object-cover ${on ? "ring-2 ring-primary" : "ring-1 ring-line"}`}
+              />
+              <span className={`text-xs font-semibold leading-tight ${on ? "text-primary" : "text-ink"}`}>{cat.short}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar">
+        {MAXES.map((m) => (
+          <button
+            key={m.id || "all"}
+            type="button"
+            onClick={() => set({ max: m.id })}
+            className={`h-10 shrink-0 rounded-full px-3 text-sm font-semibold ${f.max === m.id ? "bg-primary text-on-primary" : "bg-paper text-ink ring-1 ring-line"}`}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+      <div className="mt-2 flex gap-2 overflow-x-auto no-scrollbar">
+        {(
+          [
+            ["", "Tout état"],
+            ["Neuf", "Neuf"],
+            ["Comme neuf", "Comme neuf"],
+            ["Bon état", "Bon état"],
+            ["À réviser", "À réviser"],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => set({ etat: id })}
+            className={`h-10 shrink-0 rounded-full px-3 text-sm font-semibold ${f.etat === id ? "bg-ink text-on-primary" : "bg-paper text-ink ring-1 ring-line"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="mt-2 grid grid-cols-2 gap-2">
         <select
           aria-label="Province"
           value={f.prov}
           onChange={(e) => set({ prov: e.target.value })}
-          className="h-11 rounded-full border border-line bg-paper px-3 text-sm font-semibold"
+          className="h-11 rounded-xl border border-line bg-paper px-3 text-sm font-semibold"
         >
-          <option value="">RDC entière</option>
+          <option value="">Toute la RDC</option>
           {PROVINCES.map((p) => (
             <option key={p} value={p}>
               {p}
@@ -77,48 +127,33 @@ function RecherchePage() {
           ))}
         </select>
         <select
-          aria-label="Prix maximum"
-          value={f.max}
-          onChange={(e) => set({ max: e.target.value })}
-          className="h-11 rounded-full border border-line bg-paper px-3 text-sm font-semibold"
-        >
-          {MAXES.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.label}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="État"
-          value={f.etat}
-          onChange={(e) => set({ etat: e.target.value })}
-          className="h-11 rounded-full border border-line bg-paper px-3 text-sm font-semibold"
-        >
-          <option value="">Tout état</option>
-          {["Neuf", "Comme neuf", "Bon état", "À réviser"].map((e) => (
-            <option key={e}>{e}</option>
-          ))}
-        </select>
-        <select
-          aria-label="Vendeur"
-          value={f.qui}
-          onChange={(e) => set({ qui: e.target.value })}
-          className="h-11 rounded-full border border-line bg-paper px-3 text-sm font-semibold"
-        >
-          <option value="">Tous</option>
-          <option value="particulier">Particulier</option>
-          <option value="professionnel">Professionnel</option>
-        </select>
-        <select
           aria-label="Tri"
           value={f.tri}
           onChange={(e) => set({ tri: e.target.value })}
-          className="h-11 rounded-full border border-line bg-paper px-3 text-sm font-semibold"
+          className="h-11 rounded-xl border border-line bg-paper px-3 text-sm font-semibold"
         >
           <option value="recent">Plus récentes</option>
           <option value="prix-asc">Prix croissant</option>
           <option value="prix-desc">Prix décroissant</option>
         </select>
+      </div>
+      <div className="mt-2 flex gap-2">
+        {(
+          [
+            ["", "Tous"],
+            ["particulier", "Particulier"],
+            ["professionnel", "Pro"],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => set({ qui: id })}
+            className={`h-10 flex-1 rounded-full text-sm font-semibold ${f.qui === id ? "bg-soft text-primary" : "bg-paper text-ink ring-1 ring-line"}`}
+          >
+            {label}
+          </button>
+        ))}
         {f.q || f.cat || f.prov || f.max || f.etat || f.qui || (f.tri && f.tri !== "recent") ? (
           <button
             type="button"
@@ -128,7 +163,7 @@ function RecherchePage() {
                 search: { q: "", cat: "", prov: "", max: "", etat: "", qui: "", tri: "recent" },
               })
             }
-            className="h-11 shrink-0 rounded-full bg-ink px-4 text-sm font-semibold text-on-primary"
+            className="h-10 shrink-0 rounded-full bg-ink px-4 text-sm font-semibold text-on-primary"
           >
             Effacer
           </button>
@@ -136,13 +171,6 @@ function RecherchePage() {
       </div>
 
       <p className="mt-4 text-sm text-muted">{hint}</p>
-      {f.cat ? (
-        <ul className="mt-3 space-y-1 rounded-2xl border border-line bg-soft p-4 text-sm">
-          {categoryChecks(f.cat).map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      ) : null}
       <div className="mt-4 flex items-end justify-between gap-3">
         <h1 className="text-xl font-semibold">
           {hits.length} annonce{hits.length > 1 ? "s" : ""}
@@ -169,19 +197,27 @@ function RecherchePage() {
       </div>
 
       {hits.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-line bg-paper p-6">
-          <p className="font-display text-lg font-semibold">Rien pour l’instant dans ce filtre.</p>
-          <p className="mt-2 text-sm text-muted">
-            Sur Facebook, une catégorie vide renvoie vers le fil d’à côté. Ici, la première annonce
-            est la vôtre : photo, prix clair, commune.
-          </p>
-          <Link
-            to="/publier"
-            search={{ id: "" }}
-            className="mt-4 inline-flex h-12 items-center rounded-xl bg-primary px-5 font-semibold text-on-primary"
-          >
-            Déposer une annonce
-          </Link>
+        <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-paper">
+          {f.cat ? (
+            <img
+              src={BROWSE.find((c) => c.id === f.cat)?.cover}
+              alt=""
+              className="h-40 w-full object-cover"
+            />
+          ) : null}
+          <div className="p-5">
+            <p className="font-display text-lg font-semibold">
+              {f.cat ? `Rien pour l’instant en ${BROWSE.find((c) => c.id === f.cat)?.short ?? "cette rubrique"}` : "Rien pour l’instant dans ce filtre."}
+            </p>
+            <p className="mt-2 text-sm text-muted">La première annonce de cette rubrique peut être la vôtre. Photo, prix, commune.</p>
+            <Link
+              to="/publier"
+              search={{ id: "" }}
+              className="mt-4 inline-flex h-12 items-center rounded-xl bg-price px-5 font-semibold text-on-primary"
+            >
+              Déposer une annonce
+            </Link>
+          </div>
         </div>
       ) : (
         <>

@@ -31,16 +31,16 @@ const ICONS = {
 
 /** Ordre et noms courts de l'accueil d'origine. */
 export const BROWSE = [
-  { id: "mode", chip: "Mode & Accessoires", short: "Mode" },
-  { id: "hightech", chip: "Téléphones & High-Tech", short: "High-Tech" },
-  { id: "vehicules", chip: "Véhicules", short: "Véhicules" },
-  { id: "immobilier", chip: "Immobilier", short: "Immo" },
-  { id: "emploi", chip: "Emploi", short: "Emploi" },
-  { id: "services", chip: "Services", short: "Services" },
-  { id: "maison", chip: "Maison & Mobilier", short: "Maison" },
-  { id: "agricole", chip: "Agricole & Alimentation", short: "Agricole" },
-  { id: "loisirs", chip: "Loisirs", short: "Loisirs" },
-  { id: "autres", chip: "Autres", short: "Autres" },
+  { id: "mode", chip: "Mode & Accessoires", short: "Mode", cover: "/cats/mode.jpg" },
+  { id: "hightech", chip: "Téléphones & High-Tech", short: "High-Tech", cover: "/ads/cam-1.jpg" },
+  { id: "vehicules", chip: "Véhicules", short: "Véhicules", cover: "/ads/jeep-1.jpg" },
+  { id: "immobilier", chip: "Immobilier", short: "Immo", cover: "/ads/apt-1.jpg" },
+  { id: "emploi", chip: "Emploi", short: "Emploi", cover: "/cats/emploi.jpg" },
+  { id: "services", chip: "Services", short: "Services", cover: "/ads/portrait.jpg" },
+  { id: "maison", chip: "Maison & Mobilier", short: "Maison", cover: "/ads/singer-1.jpg" },
+  { id: "agricole", chip: "Agricole & Alimentation", short: "Agricole", cover: "/cats/agricole.jpg" },
+  { id: "loisirs", chip: "Loisirs", short: "Loisirs", cover: "/ads/enceinte.jpg" },
+  { id: "autres", chip: "Autres", short: "Autres", cover: "/cats/autres.jpg" },
 ] as const;
 
 export function CategoryIcon({ id, className }: { id: string; className?: string }) {

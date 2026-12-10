@@ -1,6 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { Camera, X } from "lucide-react";
+import { useRef, useState } from "react";
 import { AppShell } from "@/components/market/shell";
+import { BROWSE } from "@/components/market/cards";
 import { CATEGORIES, KINSHASA_AREAS, PROVINCES, categoryChecks } from "@/lib/market/data";
 import { isReachablePhone } from "@/lib/market/format";
 import { isMarketReady, publishListing, setProfile, useMarket } from "@/lib/market/store";
@@ -81,6 +83,20 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
   const [province, setProvince] = useState(existing?.province ?? "Kinshasa");
   const [category, setCategory] = useState(existing?.category ?? CATEGORIES[0]?.id ?? "autres");
   const [error, setError] = useState("");
+  const [pay, setPay] = useState<PayMethod[]>(existing?.pay?.length ? existing.pay : ["place"]);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  function addPhotos(list: FileList | null) {
+    const room = 4 - photos.length;
+    const files = [...(list ?? [])].slice(0, room);
+    if (files.length === 0) return;
+    setBusy(true);
+    setError("");
+    void Promise.all(files.map(compress))
+      .then((urls) => setPhotos((current) => [...current, ...urls.filter(Boolean)].slice(0, 4)))
+      .catch(() => setError("Cette photo n’a pas pu être lue."))
+      .finally(() => setBusy(false));
+  }
 
   return (
     <AppShell>
@@ -89,7 +105,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
         Photo, prix dans une seule monnaie, commune. Le numéro WhatsApp, le vrai, s’ouvre en un tap depuis l’annonce.
       </p>
       <form
-        className="mt-5 grid gap-4"
+        className="mt-5 flex w-full min-w-0 max-w-full flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault();
           setError("");
@@ -108,15 +124,13 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           const name = String(data.get("name") ?? "").trim() || "Moi";
           const currency = (data.get("currency") as Currency) || "USD";
           const kind = (data.get("kind") as SellerKind) || "particulier";
-          const pay = (data.getAll("pay") as PayMethod[]).length
-            ? (data.getAll("pay") as PayMethod[])
-            : (["place"] as PayMethod[]);
+          const payChosen = pay.length ? pay : (["place"] as PayMethod[]);
           const listing: Listing = {
             id: existing?.id ?? `u-${Date.now().toString(36)}`,
             title,
             price,
             currency,
-            category: String(data.get("category")),
+            category: category,
             condition: String(data.get("condition")) as Condition,
             province,
             city: province === "Kinshasa" ? "Kinshasa" : String(data.get("area")),
@@ -124,7 +138,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
             description: String(data.get("description") ?? "").trim(),
             photos,
             seller: { id: "me", name, kind, phone: normalized },
-            pay,
+            pay: payChosen,
             postedAt: existing?.postedAt ?? Date.now(),
             badges: existing?.badges ?? ["Nouveau", ...(kind === "professionnel" ? (["Pro"] as const) : [])],
             similar: existing?.similar ?? title.toLowerCase().split(/\s+/).slice(0, 3),
@@ -137,59 +151,78 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           void navigate({ to: "/annonce/$id", params: { id: listing.id } });
         }}
       >
-        <label className="text-sm font-semibold">
-          Photos
+        <div className="w-full min-w-0">
+          <p className="text-sm font-semibold">Photos</p>
+          <p className="mt-1 text-sm text-muted">Jusqu’à 4. La première est la photo principale.</p>
           <input
+            ref={fileRef}
             type="file"
             accept="image/*"
             multiple
-            className="mt-1 block w-full text-sm"
+            className="sr-only"
             onChange={(e) => {
-              const files = [...(e.target.files ?? [])].slice(0, 4);
-              if (files.length === 0) return;
-              setBusy(true);
-              void Promise.all(files.map(compress))
-                .then((urls) => setPhotos(urls.filter(Boolean)))
-                .catch(() => setError("Cette photo n’a pas pu être lue."))
-                .finally(() => setBusy(false));
+              addPhotos(e.target.files);
+              e.target.value = "";
             }}
           />
-        </label>
-        <p className="text-xs text-muted">Jusqu’à 4. En choisir de nouvelles remplace les précédentes.</p>
-        {photos.length > 0 ? (
-          <div className="flex gap-2">
-            {photos.map((src, idx) => (
-              <div key={`${idx}-${src.slice(0, 24)}`} className="relative">
-                <img src={src} alt="" className="h-20 w-20 rounded-lg object-cover" />
+          <div className="mt-3 grid w-full grid-cols-4 gap-2">
+            {[0, 1, 2, 3].map((slot) => {
+              const src = photos[slot];
+              if (src) {
+                return (
+                  <div key={slot} className="relative aspect-square">
+                    <img src={src} alt="" className="h-full w-full rounded-2xl object-cover" />
+                    <button
+                      type="button"
+                      aria-label="Retirer la photo"
+                      onClick={() => setPhotos(photos.filter((_, i) => i !== slot))}
+                      className="absolute top-1 right-1 flex size-7 items-center justify-center rounded-full bg-ink text-on-primary"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                );
+              }
+              return (
                 <button
+                  key={slot}
                   type="button"
-                  onClick={() => setPhotos(photos.filter((_, i) => i !== idx))}
-                  className="mt-1 text-xs font-semibold text-price"
+                  onClick={() => fileRef.current?.click()}
+                  className="flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-line bg-paper text-primary"
                 >
-                  Retirer
+                  <Camera size={20} />
+                  <span className="text-xs font-semibold">{slot === 0 ? "Ajouter" : slot + 1}</span>
                 </button>
-              </div>
-            ))}
+              );
+            })}
           </div>
-        ) : null}
+          {busy ? <p className="mt-2 text-sm font-semibold text-primary">Préparation des photos…</p> : null}
+        </div>
 
         <Field label="Titre" name="title" placeholder="Toyota Ractis, clim, Ngaliema" required defaultValue={existing?.title} />
-        <label className="text-sm font-semibold">
-          Catégorie
-          <select
-            name="category"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="mt-1 h-12 w-full rounded-xl border border-line bg-paper px-3"
-            required
-          >
-            {CATEGORIES.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div>
+          <p className="text-sm font-semibold">Catégorie</p>
+          <div className="mt-2 flex w-full min-w-0 gap-2 overflow-x-auto no-scrollbar pb-1">
+            {BROWSE.map((cat) => {
+              const on = category === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setCategory(cat.id)}
+                  className="flex w-16 shrink-0 flex-col items-center gap-1"
+                >
+                  <img
+                    src={cat.cover}
+                    alt=""
+                    className={`aspect-square w-full rounded-2xl object-cover ${on ? "ring-2 ring-primary" : "ring-1 ring-line"}`}
+                  />
+                  <span className={`text-xs font-semibold ${on ? "text-primary" : ""}`}>{cat.short}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <ul className="space-y-1 rounded-2xl bg-soft p-3 text-sm">
           {categoryChecks(category).map((line) => (
             <li key={line}>{line}</li>
@@ -217,23 +250,27 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           </label>
         </div>
         <p className="text-xs text-muted">Une seule monnaie. L’autre s’affiche toute seule, au taux indicatif.</p>
-        <fieldset>
-          <legend className="text-sm font-semibold">Le prix</legend>
-          <div className="mt-2 grid gap-2 text-sm">
+        <div>
+          <p className="text-sm font-semibold">Le prix</p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
             {(
               [
-                ["ferme", "Prix ferme"],
-                ["souple", "Un peu discutable"],
-                ["place", "Prix sur place"],
+                ["ferme", "Ferme"],
+                ["souple", "Discutable"],
+                ["place", "Sur place"],
               ] as const
             ).map(([id, label]) => (
-              <label key={id} className="flex min-h-11 items-center gap-2 font-semibold">
-                <input type="radio" name="priceMode" checked={priceMode === id} onChange={() => setPriceMode(id)} />
+              <button
+                key={id}
+                type="button"
+                onClick={() => setPriceMode(id)}
+                className={`h-11 rounded-full text-sm font-semibold ${priceMode === id ? "bg-primary text-on-primary" : "bg-paper text-ink ring-1 ring-line"}`}
+              >
                 {label}
-              </label>
+              </button>
             ))}
           </div>
-        </fieldset>
+        </div>
         <label className="text-sm font-semibold">
           État
           <select
@@ -320,9 +357,9 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           required
           defaultValue={existing?.seller.phone ?? profile.phone}
         />
-        <fieldset>
-          <legend className="text-sm font-semibold">Règlement accepté</legend>
-          <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
+        <div>
+          <p className="text-sm font-semibold">Règlement accepté</p>
+          <div className="mt-2 grid grid-cols-2 gap-2">
             {(
               [
                 ["place", "Sur place"],
@@ -330,24 +367,30 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
                 ["orange", "Orange Money"],
                 ["mpesa", "M-Pesa"],
               ] as const
-            ).map(([value, label]) => (
-              <label key={value} className="flex min-h-11 items-center gap-2">
-                <input
-                  type="checkbox"
-                  name="pay"
-                  value={value}
-                  defaultChecked={existing ? existing.pay.includes(value) : value === "place"}
-                />
-                {label}
-              </label>
-            ))}
+            ).map(([value, label]) => {
+              const on = pay.includes(value);
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() =>
+                    setPay((current) =>
+                      current.includes(value) ? current.filter((item) => item !== value) : [...current, value],
+                    )
+                  }
+                  className={`h-11 rounded-full text-sm font-semibold ${on ? "bg-primary text-on-primary" : "bg-paper text-ink ring-1 ring-line"}`}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
-        </fieldset>
+        </div>
         {error ? <p className="text-sm font-semibold text-price">{error}</p> : null}
         <button
           type="submit"
           disabled={busy}
-          className="h-12 rounded-xl bg-primary font-semibold text-on-primary disabled:opacity-60"
+          className="h-12 rounded-xl bg-price font-semibold text-on-primary disabled:opacity-60"
         >
           {busy ? "Photos…" : existing ? "Enregistrer" : "Publier"}
         </button>

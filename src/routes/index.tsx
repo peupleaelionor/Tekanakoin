@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppShell } from "@/components/market/shell";
-import { BROWSE, CategoryIcon, ListingCard } from "@/components/market/cards";
+import { BROWSE, ListingCard } from "@/components/market/cards";
 import { LISTINGS, filterListings, type SearchFilters } from "@/lib/market/data";
 import { useMarket } from "@/lib/market/store";
 
@@ -48,12 +48,10 @@ function Home() {
               key={cat.id}
               to="/recherche"
               search={searchFor({ cat: cat.id })}
-              className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl border border-line bg-paper px-1 py-2 text-center"
+              className="flex flex-col items-center gap-1 text-center"
             >
-              <span className="flex size-8 items-center justify-center rounded-full bg-soft text-primary">
-                <CategoryIcon id={cat.id} className="size-4" />
-              </span>
-              <span className="text-xs font-medium leading-tight">{cat.short}</span>
+              <img src={cat.cover} alt="" className="aspect-square w-full rounded-2xl object-cover" />
+              <span className="text-xs font-semibold leading-tight">{cat.short}</span>
             </Link>
           ))}
         </div>
