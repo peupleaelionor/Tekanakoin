@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppShell } from "@/components/market/shell";
-import { BROWSE, ListingCard } from "@/components/market/cards";
+import { BROWSE, CategoryIcon, CategoryPlate, ListingCard } from "@/components/market/cards";
 import { PlaceMap } from "@/components/market/place-map";
 import { LISTINGS, PROVINCES, categoryHint, filterListings, type SearchFilters } from "@/lib/market/data";
 import { formatMoney } from "@/lib/market/format";
@@ -50,34 +50,27 @@ function RecherchePage() {
   return (
     <AppShell query={f.q}>
       <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button
-          type="button"
-          onClick={() => set({ cat: "" })}
-          className={`flex w-16 shrink-0 flex-col items-center gap-1 ${f.cat === "" ? "opacity-100" : "opacity-70"}`}
-        >
-          <span className={`flex aspect-square w-full items-center justify-center rounded-2xl text-xs font-bold ${f.cat === "" ? "bg-primary text-on-primary" : "bg-paper text-ink ring-1 ring-line"}`}>
-            Tout
-          </span>
-          <span className="text-xs font-semibold">Toutes</span>
-        </button>
-        {BROWSE.map((cat) => {
-          const on = f.cat === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => set({ cat: cat.id })}
-              className="flex w-16 shrink-0 flex-col items-center gap-1"
+        <button type="button" onClick={() => set({ cat: "" })} className="w-[4.6rem] shrink-0">
+          <span
+            className={`flex min-h-20 w-full flex-col items-center justify-center gap-1.5 rounded-2xl border bg-paper px-1 py-2 text-center ${
+              f.cat === "" ? "border-primary" : "border-line"
+            }`}
+          >
+            <span
+              className={`flex size-8 items-center justify-center rounded-full text-[10px] font-bold ${
+                f.cat === "" ? "bg-primary text-on-primary" : "bg-soft text-primary"
+              }`}
             >
-              <img
-                src={cat.cover}
-                alt=""
-                className={`aspect-square w-full rounded-2xl object-cover ${on ? "ring-2 ring-primary" : "ring-1 ring-line"}`}
-              />
-              <span className={`text-xs font-semibold leading-tight ${on ? "text-primary" : "text-ink"}`}>{cat.short}</span>
-            </button>
-          );
-        })}
+              Tout
+            </span>
+            <span className={`text-xs font-medium leading-tight ${f.cat === "" ? "text-primary" : "text-ink"}`}>Toutes</span>
+          </span>
+        </button>
+        {BROWSE.map((cat) => (
+          <button key={cat.id} type="button" onClick={() => set({ cat: cat.id })} className="w-[4.6rem] shrink-0">
+            <CategoryPlate id={cat.id} label={cat.short} active={f.cat === cat.id} />
+          </button>
+        ))}
       </div>
 
       <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar">
@@ -197,18 +190,15 @@ function RecherchePage() {
       </div>
 
       {hits.length === 0 ? (
-        <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-paper">
+        <div className="mt-6 rounded-2xl border border-line bg-paper p-6">
           {f.cat ? (
-            <img
-              src={BROWSE.find((c) => c.id === f.cat)?.cover}
-              alt=""
-              className="h-40 w-full object-cover"
-            />
+            <span className="mb-3 flex size-12 items-center justify-center rounded-full bg-soft text-primary">
+              <CategoryIcon id={f.cat} className="size-6" />
+            </span>
           ) : null}
-          <div className="p-5">
-            <p className="font-display text-lg font-semibold">
-              {f.cat ? `Rien pour l’instant en ${BROWSE.find((c) => c.id === f.cat)?.short ?? "cette rubrique"}` : "Rien pour l’instant dans ce filtre."}
-            </p>
+          <p className="font-display text-lg font-semibold">
+            {f.cat ? `Rien pour l’instant en ${BROWSE.find((c) => c.id === f.cat)?.short ?? "cette rubrique"}` : "Rien pour l’instant dans ce filtre."}
+          </p>
             <p className="mt-2 text-sm text-muted">La première annonce de cette rubrique peut être la vôtre. Photo, prix, commune.</p>
             <Link
               to="/publier"
@@ -217,7 +207,6 @@ function RecherchePage() {
             >
               Déposer une annonce
             </Link>
-          </div>
         </div>
       ) : (
         <>

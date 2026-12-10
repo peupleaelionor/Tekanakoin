@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Camera, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { AppShell } from "@/components/market/shell";
-import { BROWSE } from "@/components/market/cards";
+import { BROWSE, CategoryPlate } from "@/components/market/cards";
 import { CATEGORIES, KINSHASA_AREAS, PROVINCES, categoryChecks } from "@/lib/market/data";
 import { isReachablePhone } from "@/lib/market/format";
 import { isMarketReady, publishListing, setProfile, useMarket } from "@/lib/market/store";
@@ -203,24 +203,16 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
         <div>
           <p className="text-sm font-semibold">Catégorie</p>
           <div className="mt-2 flex w-full min-w-0 gap-2 overflow-x-auto no-scrollbar pb-1">
-            {BROWSE.map((cat) => {
-              const on = category === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setCategory(cat.id)}
-                  className="flex w-16 shrink-0 flex-col items-center gap-1"
-                >
-                  <img
-                    src={cat.cover}
-                    alt=""
-                    className={`aspect-square w-full rounded-2xl object-cover ${on ? "ring-2 ring-primary" : "ring-1 ring-line"}`}
-                  />
-                  <span className={`text-xs font-semibold ${on ? "text-primary" : ""}`}>{cat.short}</span>
-                </button>
-              );
-            })}
+            {BROWSE.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setCategory(cat.id)}
+                className="w-[4.6rem] shrink-0"
+              >
+                <CategoryPlate id={cat.id} label={cat.short} active={category === cat.id} />
+              </button>
+            ))}
           </div>
         </div>
         <ul className="space-y-1 rounded-2xl bg-soft p-3 text-sm">

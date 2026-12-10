@@ -31,21 +31,41 @@ const ICONS = {
 
 /** Ordre et noms courts de l'accueil d'origine. */
 export const BROWSE = [
-  { id: "mode", chip: "Mode & Accessoires", short: "Mode", cover: "/cats/mode.jpg" },
-  { id: "hightech", chip: "Téléphones & High-Tech", short: "High-Tech", cover: "/ads/cam-1.jpg" },
-  { id: "vehicules", chip: "Véhicules", short: "Véhicules", cover: "/ads/jeep-1.jpg" },
-  { id: "immobilier", chip: "Immobilier", short: "Immo", cover: "/ads/apt-1.jpg" },
-  { id: "emploi", chip: "Emploi", short: "Emploi", cover: "/cats/emploi.jpg" },
-  { id: "services", chip: "Services", short: "Services", cover: "/ads/portrait.jpg" },
-  { id: "maison", chip: "Maison & Mobilier", short: "Maison", cover: "/ads/singer-1.jpg" },
-  { id: "agricole", chip: "Agricole & Alimentation", short: "Agricole", cover: "/cats/agricole.jpg" },
-  { id: "loisirs", chip: "Loisirs", short: "Loisirs", cover: "/ads/enceinte.jpg" },
-  { id: "autres", chip: "Autres", short: "Autres", cover: "/cats/autres.jpg" },
+  { id: "mode", chip: "Mode & Accessoires", short: "Mode" },
+  { id: "hightech", chip: "Téléphones & High-Tech", short: "High-Tech" },
+  { id: "vehicules", chip: "Véhicules", short: "Véhicules" },
+  { id: "immobilier", chip: "Immobilier", short: "Immo" },
+  { id: "emploi", chip: "Emploi", short: "Emploi" },
+  { id: "services", chip: "Services", short: "Services" },
+  { id: "maison", chip: "Maison & Mobilier", short: "Maison" },
+  { id: "agricole", chip: "Agricole & Alimentation", short: "Agricole" },
+  { id: "loisirs", chip: "Loisirs", short: "Loisirs" },
+  { id: "autres", chip: "Autres", short: "Autres" },
 ] as const;
 
 export function CategoryIcon({ id, className }: { id: string; className?: string }) {
   const Icon = ICONS[id as keyof typeof ICONS] ?? LayoutGrid;
   return <Icon className={className} strokeWidth={1.75} aria-hidden />;
+}
+
+/** Pastille de rubrique : fond papier, cercle bleu clair, icône bleue. */
+export function CategoryPlate({ id, label, active = false }: { id: string; label: string; active?: boolean }) {
+  return (
+    <span
+      className={`flex min-h-20 w-full flex-col items-center justify-center gap-1.5 rounded-2xl border bg-paper px-1 py-2 text-center ${
+        active ? "border-primary" : "border-line"
+      }`}
+    >
+      <span
+        className={`flex size-8 items-center justify-center rounded-full ${
+          active ? "bg-primary text-on-primary" : "bg-soft text-primary"
+        }`}
+      >
+        <CategoryIcon id={id} className="size-4" />
+      </span>
+      <span className={`text-xs font-medium leading-tight ${active ? "text-primary" : "text-ink"}`}>{label}</span>
+    </span>
+  );
 }
 
 export function PriceBlock({
