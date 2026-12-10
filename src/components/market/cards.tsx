@@ -1,0 +1,134 @@
+import { Link } from "@tanstack/react-router";
+import {
+  Briefcase,
+  Building2,
+  Car,
+  Heart,
+  House,
+  LayoutGrid,
+  Music,
+  Shirt,
+  Smartphone,
+  Wheat,
+  Wrench,
+} from "lucide-react";
+import type { Listing } from "@/lib/market/types";
+import { ago, formatMoney, formatPhone, otherMoney } from "@/lib/market/format";
+import { isExampleListing } from "@/lib/market/data";
+import { toggleSave, useMarket } from "@/lib/market/store";
+
+const ICONS = {
+  vehicules: Car,
+  hightech: Smartphone,
+  maison: House,
+  mode: Shirt,
+  loisirs: Music,
+  services: Wrench,
+  immobilier: Building2,
+  emploi: Briefcase,
+  agricole: Wheat,
+  autres: LayoutGrid,
+} as const;
+
+export function CategoryIcon({ id, className }: { id: string; className?: string }) {
+  const Icon = ICONS[id as keyof typeof ICONS] ?? LayoutGrid;
+  return <Icon className={className} strokeWidth={1.75} aria-hidden />;
+}
+
+export function PriceBlock({
+  listing,
+  size = "card",
+}: {
+  listing: Listing;
+  size?: "card" | "hero";
+}) {
+  const big = size === "hero" ? "text-3xl" : "text-lg";
+  if (listing.price == null) {
+    return <p className={`${big} font-bold text-price`}>Prix à discuter</p>;
+  }
+  const other = otherMoney(listing.price, listing.currency);
+  const was =
+    listing.was != null && listing.was > listing.price ? (
+      <p className="mb-1 text-sm font-semibold text-muted line-through">{formatMoney(listing.was, listing.currency)}</p>
+    ) : null;
+  return (
+    <div>
+      {was}
+      <p className={`${big} font-bold leading-none text-price`}>
+        {listing.priceNote ? (
+          <>
+            <span className="text-sm font-semibold text-muted">{listing.priceNote}</span>{" "}
+          </>
+        ) : null}
+        {formatMoney(listing.price, listing.currency)}
+      </p>
+      {size === "card" ? (
+        <p className="mt-1 text-xs font-medium text-muted">≈ {formatMoney(other.amount, other.currency)}</p>
+      ) : null}
+    </div>
+  );
+}
+
+export function ListingCard({ listing }: { listing: Listing }) {
+  const saved = useMarket((s) => s.saved.includes(listing.id));
+  const example = isExampleListing(listing.id);
+  return (
+    <article className="relative overflow-hidden rounded-xl border border-line bg-paper">
+      <Link
+        to="/annonce/$id"
+        params={{ id: listing.id }}
+        className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <div className="relative aspect-[4/3] bg-mist">
+          {listing.photos[0] ? (
+            <img
+              src={listing.photos[0]}
+              alt={listing.title}
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+          ) : (
+            <span className="flex h-full items-center justify-center text-primary">
+              <CategoryIcon id={listing.category} className="size-10" />
+            </span>
+          )}
+          {example ? (
+            <span className="absolute top-2 left-2 rounded-md bg-sun px-2 py-0.5 text-xs font-bold text-ink">
+              Exemple
+            </span>
+          ) : listing.badges.length > 0 ? (
+            <span className="absolute top-2 left-2 rounded-md bg-paper/95 px-2 py-0.5 text-xs font-semibold text-ink">
+              {listing.badges[0]}
+            </span>
+          ) : null}
+          {listing.photos.length > 1 ? (
+            <span className="absolute right-2 bottom-2 rounded-md bg-ink/70 px-1.5 py-0.5 text-xs font-medium text-on-primary">
+              {listing.photos.length}
+            </span>
+          ) : null}
+        </div>
+        <div className="space-y-1 p-3">
+          <PriceBlock listing={listing} />
+          <h2 className="line-clamp-2 text-sm font-semibold text-ink">{listing.title}</h2>
+          <p className="truncate text-xs text-muted">
+            {listing.area === listing.province ? listing.area : `${listing.area} · ${listing.province}`}
+          </p>
+          <p className="truncate text-xs font-medium text-ink">{formatPhone(listing.seller.phone)}</p>
+          <p className="text-xs text-muted" suppressHydrationWarning>
+            {ago(listing.postedAt)}
+            {listing.negotiable && listing.price != null ? " · à discuter" : ""}
+          </p>
+        </div>
+      </Link>
+      <button
+        type="button"
+        aria-pressed={saved}
+        aria-label={saved ? "Retirer des favoris" : "Enregistrer"}
+        onClick={() => toggleSave(listing.id)}
+        className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-full bg-paper/95 text-ink shadow-sm"
+      >
+        <Heart className={saved ? "fill-price text-price" : ""} size={18} />
+      </button>
+    </article>
+  );
+}
