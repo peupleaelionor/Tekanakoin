@@ -1,3 +1,4 @@
+import { parsePhoneNumberFromString } from "libphonenumber-js/min";
 import type { Currency, Listing } from "./types";
 
 /** Taux indicatif, pas le cours officiel. Sert seulement à afficher l'autre monnaie. */
@@ -20,21 +21,48 @@ export function usdValue(listing: Listing): number | null {
   return listing.currency === "USD" ? listing.price : listing.price / FX_CDF_PER_USD;
 }
 
+function cdPhone(raw: string) {
+  const phone = parsePhoneNumberFromString(raw.trim(), "CD");
+  return phone?.isValid() ? phone : undefined;
+}
+
+/** Préfixes mobiles RDC (ARPTC) : le portefeuille suit l’opérateur. */
+const LINES: { test: RegExp; label: string; wallet: string }[] = [
+  { test: /^(81|82|83|86)/, label: "Vodacom", wallet: "M-Pesa" },
+  { test: /^(80|84|85|89)/, label: "Orange", wallet: "Orange Money" },
+  { test: /^(96|97|98|99)/, label: "Airtel", wallet: "Airtel Money" },
+  { test: /^(90|91)/, label: "Africell", wallet: "" },
+];
+
 export function formatPhone(raw: string): string {
+  const phone = cdPhone(raw);
+  if (phone) return phone.formatInternational();
   const d = raw.replace(/\D/g, "");
   const n = d.startsWith("243") ? d.slice(3) : d;
   return `+243 ${n.slice(0, 2)} ${n.slice(2, 5)} ${n.slice(5, 7)} ${n.slice(7, 9)}`.trim();
 }
 
 export function waDigits(raw: string): string {
+  const phone = cdPhone(raw);
+  if (phone) return phone.number.replace(/\D/g, "");
   return raw.replace(/\D/g, "");
 }
 
-/** Préfixe 12 : pas une tranche mobile congolaise. L'appel ne joint personne. */
+/** Numéro mobile congolais valide. Un indicatif fixe ou trop court n’ouvre pas WhatsApp. */
 export function isReachablePhone(raw: string): boolean {
-  const n = waDigits(raw);
-  const national = n.startsWith("243") ? n.slice(3) : n;
-  return national.length === 9 && !national.startsWith("12") && !national.startsWith("00");
+  const phone = cdPhone(raw);
+  if (!phone) return false;
+  const national = String(phone.nationalNumber);
+  return national.length === 9 && /^[89]/.test(national);
+}
+
+export function phoneLine(raw: string): { label: string; wallet: string } | null {
+  const phone = cdPhone(raw);
+  if (!phone) return null;
+  const national = String(phone.nationalNumber);
+  const hit = LINES.find((line) => line.test.test(national));
+  if (hit) return { label: hit.label, wallet: hit.wallet };
+  return { label: "Mobile", wallet: "" };
 }
 
 export function ago(ts: number): string {

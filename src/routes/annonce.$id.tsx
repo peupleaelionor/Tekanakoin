@@ -9,12 +9,13 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import QRCode from "qrcode";
 import { AppShell } from "@/components/market/shell";
 import { ListingCard, PriceBlock } from "@/components/market/cards";
 import { PlaceMap } from "@/components/market/place-map";
 import { PromptChips } from "@/components/market/prompts";
 import { LISTINGS, categoryChecks, categoryLabel } from "@/lib/market/data";
-import { PAY_LABEL, ago, formatMoney, formatPhone, isReachablePhone, otherMoney, waDigits } from "@/lib/market/format";
+import { PAY_LABEL, ago, formatMoney, formatPhone, isReachablePhone, otherMoney, phoneLine, waDigits } from "@/lib/market/format";
 import { osmHref, placeFor, placeLabel, sameNeighborhood } from "@/lib/market/places";
 import { draftWarning, messagePrompts, offerNotes } from "@/lib/market/prompts";
 import {
@@ -92,6 +93,9 @@ function Detail({ listing }: { listing: Listing }) {
   const [draft, setDraft] = useState("");
   const [block, setBlock] = useState("");
   const [flash, setFlash] = useState("");
+  const [shareOpen, setShareOpen] = useState(false);
+  const [qr, setQr] = useState("");
+  const line = phoneLine(listing.seller.phone);
   const prompts = messagePrompts(listing);
   const notes = offerNotes(listing);
   const pool = [...useMarket((s) => s.mine), ...LISTINGS].filter((l) => !hidden.includes(l.id));
@@ -102,6 +106,16 @@ function Detail({ listing }: { listing: Listing }) {
   const router = useRouter();
   const other = listing.price != null ? otherMoney(listing.price, listing.currency) : null;
   const reachable = isReachablePhone(listing.seller.phone);
+
+  async function openShare() {
+    const data = await QRCode.toDataURL(window.location.href, {
+      margin: 1,
+      width: 280,
+      color: { dark: "#111827", light: "#ffffff" },
+    });
+    setQr(data);
+    setShareOpen(true);
+  }
 
   async function share() {
     const url = window.location.href;
@@ -232,7 +246,7 @@ function Detail({ listing }: { listing: Listing }) {
       <div className="mt-4 grid grid-cols-4 gap-2 text-center">
         <Round icon={<Bell size={18} />} label="Alerte" onClick={alertMe} />
         <Round icon={<MessageCircle size={18} />} label="Offre" onClick={() => { setBlock(""); setOfferOpen(true); }} />
-        <Round icon={<Share2 size={18} />} label="Partager" onClick={() => void share()} />
+        <Round icon={<Share2 size={18} />} label="Partager" onClick={() => void openShare()} />
         <Round
           icon={<Bookmark size={18} className={saved ? "fill-primary text-primary" : ""} />}
           label={saved ? "Gardée" : "Garder"}
@@ -310,6 +324,11 @@ function Detail({ listing }: { listing: Listing }) {
               <Phone size={14} /> Téléphone
             </p>
             <p className="font-display text-lg font-semibold tracking-wide">{formatPhone(listing.seller.phone)}</p>
+            {line ? (
+              <p className="text-xs font-semibold text-primary">
+                {line.wallet ? `${line.label} · ${line.wallet}` : line.label}
+              </p>
+            ) : null}
             <p className="text-xs text-muted">
               {reachable ? "Appel et WhatsApp." : "Écrivez dans Tekanakoin. Ce numéro n’ouvre pas WhatsApp."}
             </p>
@@ -383,6 +402,33 @@ function Detail({ listing }: { listing: Listing }) {
             ))}
           </ul>
         </section>
+      ) : null}
+
+      {shareOpen ? (
+        <Sheet onClose={() => setShareOpen(false)} title="Partager l’annonce">
+          {qr ? <img src={qr} alt="QR code de l’annonce" className="mx-auto size-52 rounded-xl border border-line bg-paper" /> : null}
+          <p className="mt-3 text-center text-sm text-muted">
+            Montrez le code au marché, ou envoyez le lien. Il ouvre cette annonce.
+          </p>
+          <div className="mt-4 grid gap-2">
+            <button type="button" className="h-12 rounded-xl bg-primary font-semibold text-on-primary" onClick={() => void share()}>
+              Envoyer le lien
+            </button>
+            <button
+              type="button"
+              className="h-12 rounded-xl border border-line font-semibold"
+              onClick={() => {
+                void navigator.clipboard.writeText(window.location.href).then(
+                  () => setFlash("Lien copié."),
+                  () => setFlash(window.location.href),
+                );
+                recordShare(listing.id);
+              }}
+            >
+              Copier le lien
+            </button>
+          </div>
+        </Sheet>
       ) : null}
 
       {contactOpen ? (

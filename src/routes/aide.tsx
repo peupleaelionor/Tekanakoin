@@ -10,8 +10,8 @@ function AidePage() {
       <h1 className="mt-4 text-2xl font-semibold">Aide</h1>
       <div className="mt-4 space-y-4 text-sm">
         <p>
-          Cherchez par mot, catégorie ou province. La recherche est en haut, la carte est dans Recherche.
-          Le cœur garde une annonce. Alerte mémorise une recherche. Offre et message proposent des phrases :
+          Cherchez par mot, catégorie ou province. Une faute ou un accent manquant passe quand même.
+          La carte est dans Recherche. Le cœur garde une annonce. Alerte mémorise une recherche. Offre et message proposent des phrases :
           vous les corrigez, puis vous envoyez. Rien ne part tout seul.
         </p>
         <p>

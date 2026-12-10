@@ -1,4 +1,5 @@
 import type { Listing } from "./types";
+import { searchListings } from "./find";
 import { usdValue } from "./format";
 
 const T0 = Date.UTC(2026, 11, 9, 10, 45, 0);
@@ -758,15 +759,11 @@ export type SearchFilters = {
 };
 
 export function filterListings(list: Listing[], f: SearchFilters): Listing[] {
-  const q = f.q.trim().toLowerCase();
+  const q = f.q.trim();
+  const ranked = q ? searchListings(list, q, categoryLabel) : null;
+  const rankedIds = ranked ? new Set(ranked.map((l) => l.id)) : null;
   let out = list.filter((l) => {
-    if (q) {
-      const blob = [l.title, l.description, l.area, l.city, l.province, l.seller.name, ...l.similar]
-        .join(" ")
-        .toLowerCase();
-      const parts = q.split(/\s+/).filter(Boolean);
-      if (!parts.every((p) => blob.includes(p))) return false;
-    }
+    if (rankedIds && !rankedIds.has(l.id)) return false;
     if (f.cat && l.category !== f.cat) return false;
     if (f.prov && l.province !== f.prov) return false;
     if (f.etat && l.condition !== f.etat) return false;
@@ -782,6 +779,9 @@ export function filterListings(list: Listing[], f: SearchFilters): Listing[] {
     out = [...out].sort((a, b) => (usdValue(a) ?? 1e12) - (usdValue(b) ?? 1e12));
   } else if (f.tri === "prix-desc") {
     out = [...out].sort((a, b) => (usdValue(b) ?? -1) - (usdValue(a) ?? -1));
+  } else if (ranked) {
+    const order = new Map(ranked.map((l, i) => [l.id, i]));
+    out = [...out].sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
   } else {
     out = [...out].sort((a, b) => b.postedAt - a.postedAt);
   }

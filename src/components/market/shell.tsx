@@ -1,8 +1,9 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, MessageSquare, Plus, Search, User } from "lucide-react";
-import { useEffect, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { BROWSE } from "@/components/market/cards";
-import { PROVINCES, type SearchFilters } from "@/lib/market/data";
+import { LISTINGS, PROVINCES, categoryLabel, type SearchFilters } from "@/lib/market/data";
+import { searchListings } from "@/lib/market/find";
 import { hydrateMarket, useMarket } from "@/lib/market/store";
 
 const emptySearch: SearchFilters = { q: "", cat: "", prov: "", max: "", etat: "", qui: "", tri: "recent" };
@@ -155,6 +156,22 @@ function SearchForm({
   className: string;
   idPrefix: string;
 }) {
+  const mine = useMarket((s) => s.mine);
+  const hidden = useMarket((s) => s.hidden);
+  const [text, setText] = useState(query);
+  const [prov, setProv] = useState("");
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setText(query);
+  }, [query]);
+
+  const hits = useMemo(() => {
+    if (text.trim().length < 2) return [];
+    const all = [...mine, ...LISTINGS].filter((l) => !hidden.includes(l.id) && (!prov || l.province === prov));
+    return searchListings(all, text, categoryLabel).slice(0, 5);
+  }, [text, prov, mine, hidden]);
+
   return (
     <form onSubmit={onSearch} className={className}>
       <div className="relative min-w-0 flex-1">
@@ -164,13 +181,51 @@ function SearchForm({
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
         <input
           id={`${idPrefix}-q`}
-          key={`${idPrefix}-${query}`}
           name="q"
           type="search"
-          defaultValue={query}
+          value={text}
           placeholder="Que recherchez-vous ?"
+          autoComplete="off"
+          onChange={(e) => {
+            setText(e.target.value);
+            setOpen(true);
+          }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => {
+            window.setTimeout(() => setOpen(false), 160);
+          }}
           className="h-12 w-full rounded-xl border border-line bg-paper pr-3 pl-10 text-base outline-none focus:border-primary md:bg-mist md:text-sm md:focus:bg-paper"
         />
+        {open && text.trim().length >= 2 ? (
+          <ul className="absolute top-full right-0 left-0 z-40 mt-1 overflow-hidden rounded-xl border border-line bg-paper shadow-md">
+            {hits.length === 0 ? (
+              <li className="px-3 py-3 text-sm text-muted">Rien pour « {text.trim()} ».</li>
+            ) : (
+              hits.map((listing) => (
+                <li key={listing.id}>
+                  <Link
+                    to="/annonce/$id"
+                    params={{ id: listing.id }}
+                    className="flex items-center gap-2 px-2 py-2 hover:bg-mist"
+                    onMouseDown={(e) => e.preventDefault()}
+                  >
+                    {listing.photos[0] ? (
+                      <img src={listing.photos[0]} alt="" className="size-10 rounded-lg object-cover" />
+                    ) : (
+                      <span className="size-10 rounded-lg bg-mist" />
+                    )}
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-semibold">{listing.title}</span>
+                      <span className="block truncate text-xs text-muted">
+                        {listing.area === listing.province ? listing.province : `${listing.area}, ${listing.province}`}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))
+            )}
+          </ul>
+        ) : null}
       </div>
       <div className="relative w-[34%] shrink-0 md:w-40">
         <label className="sr-only" htmlFor={`${idPrefix}-prov`}>
@@ -180,8 +235,9 @@ function SearchForm({
         <select
           id={`${idPrefix}-prov`}
           name="prov"
+          value={prov}
+          onChange={(e) => setProv(e.target.value)}
           className="h-12 w-full appearance-none rounded-xl border border-line bg-paper pr-7 pl-3 text-sm font-semibold"
-          defaultValue=""
         >
           <option value="">RDC</option>
           {PROVINCES.map((name) => (

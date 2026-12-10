@@ -33,6 +33,7 @@ export function PlaceMap({
 
     void (async () => {
       const mod = await import("leaflet");
+      const clustered = await import("leaflet.markercluster");
       const L = mod.default ?? mod;
       if (dead || !ref.current) return;
       const node = ref.current;
@@ -47,23 +48,44 @@ export function PlaceMap({
         },
       ).addTo(map);
 
-      const bounds: [number, number][] = [];
-      for (const pin of pins) {
-        const icon = L.divIcon({
+      const iconFor = () =>
+        L.divIcon({
           className: "tk-pin",
           html: '<span class="tk-pin-dot"></span>',
           iconSize: [22, 22],
           iconAnchor: [11, 11],
         });
-        const marker = L.marker([pin.lat, pin.lng], { icon, title: pin.title });
+      const markers = pins.map((pin) => {
+        const marker = L.marker([pin.lat, pin.lng], { icon: iconFor(), title: pin.title });
         marker.bindTooltip(`${pin.title} — ${pin.subtitle}`, { direction: "top", offset: [0, -8] });
         marker.on("click", () => pick.current?.(pin.id));
-        marker.addTo(map);
-        bounds.push([pin.lat, pin.lng]);
-      }
+        return marker;
+      });
 
-      if (pins.length === 1) map.setView([pins[0].lat, pins[0].lng], pins[0].zoom ?? 14);
-      else map.fitBounds(bounds, { padding: [28, 28], maxZoom: 13 });
+      if (pins.length === 1) {
+        markers[0].addTo(map);
+        map.setView([pins[0].lat, pins[0].lng], pins[0].zoom ?? 14);
+      } else {
+        const group = new clustered.MarkerClusterGroup({
+          maxClusterRadius: 42,
+          showCoverageOnHover: false,
+          spiderfyOnMaxZoom: true,
+          disableClusteringAtZoom: 15,
+          iconCreateFunction: (cluster) =>
+            L.divIcon({
+              className: "tk-cluster-wrap",
+              html: `<span class="tk-cluster">${cluster.getChildCount()}</span>`,
+              iconSize: [36, 36],
+              iconAnchor: [18, 18],
+            }),
+        });
+        group.addLayers(markers);
+        map.addLayer(group as never);
+        map.fitBounds(
+          pins.map((pin) => [pin.lat, pin.lng]),
+          { padding: [28, 28], maxZoom: 13 },
+        );
+      }
       window.setTimeout(() => map?.invalidateSize(), 60);
     })();
 
