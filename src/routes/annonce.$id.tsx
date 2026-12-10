@@ -3,7 +3,6 @@ import {
   Bell,
   Bookmark,
   ChevronLeft,
-  MapPin,
   MessageCircle,
   Phone,
   Share2,
@@ -12,9 +11,11 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { AppShell } from "@/components/market/shell";
 import { ListingCard, PriceBlock } from "@/components/market/cards";
+import { PlaceMap } from "@/components/market/place-map";
 import { PromptChips } from "@/components/market/prompts";
-import { LISTINGS, categoryChecks, categoryLabel, isExampleListing } from "@/lib/market/data";
+import { LISTINGS, categoryChecks, categoryLabel } from "@/lib/market/data";
 import { PAY_LABEL, ago, formatMoney, formatPhone, isReachablePhone, otherMoney, waDigits } from "@/lib/market/format";
+import { osmHref, placeFor, placeLabel, sameNeighborhood } from "@/lib/market/places";
 import { draftWarning, messagePrompts, offerNotes } from "@/lib/market/prompts";
 import {
   addAlert,
@@ -91,16 +92,16 @@ function Detail({ listing }: { listing: Listing }) {
   const [draft, setDraft] = useState("");
   const [block, setBlock] = useState("");
   const [flash, setFlash] = useState("");
-  const example = isExampleListing(listing.id);
   const prompts = messagePrompts(listing);
   const notes = offerNotes(listing);
-  const others = [...useMarket((s) => s.mine), ...LISTINGS].filter(
-    (l) => l.category === listing.category && l.id !== listing.id && !hidden.includes(l.id),
-  );
+  const pool = [...useMarket((s) => s.mine), ...LISTINGS].filter((l) => !hidden.includes(l.id));
+  const others = pool.filter((l) => l.category === listing.category && l.id !== listing.id);
+  const around = pool.filter((l) => sameNeighborhood(listing, l)).slice(0, 4);
+  const spot = placeFor(listing);
   const navigate = useNavigate();
   const router = useRouter();
   const other = listing.price != null ? otherMoney(listing.price, listing.currency) : null;
-  const reachable = isReachablePhone(listing.seller.phone) && !example;
+  const reachable = isReachablePhone(listing.seller.phone);
 
   async function share() {
     const url = window.location.href;
@@ -160,9 +161,6 @@ function Detail({ listing }: { listing: Listing }) {
       <Gallery photos={listing.photos} title={listing.title} />
 
       <div className="mt-4 flex flex-wrap gap-2">
-        {example ? (
-          <span className="rounded-md bg-sun px-2 py-0.5 text-xs font-bold text-ink">Exemple</span>
-        ) : null}
         {listing.badges.map((b) => (
           <span key={b} className="rounded-md bg-sun px-2 py-0.5 text-xs font-bold text-ink">
             {b}
@@ -188,25 +186,34 @@ function Detail({ listing }: { listing: Listing }) {
         ) : null}
       </div>
 
-      <p className="mt-3 flex items-start gap-2 text-sm">
-        <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
-        <span>
-          {listing.area === listing.province ? listing.province : `${listing.area}, ${listing.province}`}
-          <span className="block text-muted">
-            {listing.area === listing.province
-              ? "Commune non précisée dans l’annonce. Le rendez-vous se fixe avec le vendeur."
-              : "Localisation approximative. Le point de rendez-vous se fixe avec le vendeur."}{" "}
-            <a
-              className="font-semibold text-primary"
-              href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(`${listing.area} ${listing.province} RDC`)}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Voir la zone
-            </a>
-          </span>
-        </span>
-      </p>
+      <section className="mt-4">
+        <div className="mb-2 flex items-end justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold">Sur la carte</h2>
+            <p className="text-sm text-muted">{placeLabel(listing)}</p>
+          </div>
+          <a className="shrink-0 text-sm font-semibold text-primary" href={osmHref(spot)} target="_blank" rel="noreferrer">
+            Agrandir
+          </a>
+        </div>
+        <PlaceMap
+          pins={[
+            {
+              id: listing.id,
+              lat: spot.lat,
+              lng: spot.lng,
+              zoom: spot.zoom,
+              title: listing.title,
+              subtitle: placeLabel(listing),
+            },
+          ]}
+        />
+        <p className="mt-2 text-xs text-muted">
+          {spot.precision === "ville"
+            ? "La commune n’est pas précisée. Le point est dans la ville. Le rendez-vous se fixe avec le vendeur."
+            : "Point dans le quartier, pas l’adresse de la porte. Le rendez-vous se fixe avec le vendeur."}
+        </p>
+      </section>
       <p className="mt-1 text-xs text-muted" suppressHydrationWarning>
         {ago(listing.postedAt)} · {listing.condition}
       </p>
@@ -221,11 +228,6 @@ function Detail({ listing }: { listing: Listing }) {
       >
         <MessageCircle size={18} /> Contacter
       </button>
-      {example ? (
-        <p className="mt-2 text-xs text-muted">
-          Fiche d’exemple. Le message reste sur cet appareil : personne ne répond à la place du vendeur.
-        </p>
-      ) : null}
 
       <div className="mt-4 grid grid-cols-4 gap-2 text-center">
         <Round icon={<Bell size={18} />} label="Alerte" onClick={alertMe} />
@@ -309,11 +311,7 @@ function Detail({ listing }: { listing: Listing }) {
             </p>
             <p className="font-display text-lg font-semibold tracking-wide">{formatPhone(listing.seller.phone)}</p>
             <p className="text-xs text-muted">
-              {example
-                ? "Numéro d’habillage. Il se copie, il n’ouvre pas WhatsApp."
-                : reachable
-                  ? "Appel et WhatsApp depuis ce numéro."
-                  : "Ce numéro n’ouvre pas WhatsApp. Écrivez dans Tekanakoin."}
+              {reachable ? "Appel et WhatsApp." : "Écrivez dans Tekanakoin. Ce numéro n’ouvre pas WhatsApp."}
             </p>
           </div>
           <button
@@ -360,6 +358,20 @@ function Detail({ listing }: { listing: Listing }) {
         </div>
       </section>
 
+      {around.length > 0 ? (
+        <section className="mt-6">
+          <h2 className="text-lg font-semibold">Dans le quartier</h2>
+          <p className="mt-1 text-sm text-muted">{placeFor(around[0]).name}</p>
+          <ul className="mt-3 grid grid-cols-2 gap-3">
+            {around.map((l) => (
+              <li key={l.id}>
+                <ListingCard listing={l} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       {others.length > 0 ? (
         <section className="mt-6">
           <h2 className="text-lg font-semibold">Dans la même catégorie</h2>
@@ -376,11 +388,7 @@ function Detail({ listing }: { listing: Listing }) {
       {contactOpen ? (
         <Sheet onClose={() => setContactOpen(false)} title="Contacter">
           <p className="font-display text-lg font-semibold">{formatPhone(listing.seller.phone)}</p>
-          <p className="text-sm text-muted">
-            {example
-              ? `${listing.seller.name} · numéro d’habillage. Choisissez une phrase, corrigez-la, elle reste dans Messages.`
-              : `Écrire à ${listing.seller.name}. La phrase part seulement si vous l’envoyez.`}
-          </p>
+          <p className="text-sm text-muted">Écrire à {listing.seller.name}. Rien ne part avant l’envoi.</p>
           <div className="mt-3">
             <PromptChips prompts={prompts} current={draft} onPick={setDraft} />
           </div>
@@ -410,7 +418,7 @@ function Detail({ listing }: { listing: Listing }) {
             ) : null}
             <button
               type="button"
-              className="h-12 rounded-xl bg-primary font-semibold text-on-primary"
+              className={`h-12 rounded-xl font-semibold ${reachable ? "border border-line bg-paper text-ink" : "bg-primary text-on-primary"}`}
               onClick={() => {
                 const warn = draftWarning(draft);
                 if (warn) {

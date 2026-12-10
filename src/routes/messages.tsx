@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppShell } from "@/components/market/shell";
 import { PromptChips } from "@/components/market/prompts";
-import { LISTINGS, isExampleListing } from "@/lib/market/data";
+import { LISTINGS } from "@/lib/market/data";
 import { ago } from "@/lib/market/format";
 import { draftWarning, messagePrompts } from "@/lib/market/prompts";
 import { sendMessage, useMarket } from "@/lib/market/store";
@@ -42,8 +42,7 @@ function MessagesPage() {
         <div className="mt-6 rounded-2xl border border-line bg-paper p-6">
           <p className="font-semibold">Aucune discussion.</p>
           <p className="mt-1 text-sm text-muted">
-            Ouvrez une annonce, choisissez une phrase, puis envoyez. Sur une annonce exemple, personne ne
-            répond : le texte reste ici pour vous entraîner.
+            Ouvrez une annonce, écrivez au vendeur. La discussion s’ouvre ici.
           </p>
           <Link to="/" className="mt-4 inline-flex h-11 items-center font-semibold text-primary">
             Voir les annonces
@@ -108,7 +107,6 @@ function ThreadView({
   text: string;
   setText: (v: string) => void;
 }) {
-  const example = listing ? isExampleListing(listing.id) : false;
   const prompts = listing ? messagePrompts(listing) : [];
   const warn = draftWarning(text);
   return (
@@ -124,9 +122,7 @@ function ThreadView({
         <p className="mt-2 font-semibold">Annonce retirée</p>
       )}
       <p className="mt-2 text-sm text-muted">
-        {example
-          ? "Annonce exemple. Le numéro sur la fiche est d’habillage : personne ne répond. Votre texte reste sur cet appareil."
-          : "Ce fil reste sur cet appareil. Pour joindre le vendeur tout de suite, WhatsApp s’ouvre depuis l’annonce si le numéro est le sien."}
+        Écrivez ici, ou ouvrez WhatsApp depuis l’annonce.
       </p>
       <ul className="mt-3 space-y-2">
         {messages.length === 0 ? (

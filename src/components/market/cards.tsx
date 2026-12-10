@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import type { Listing } from "@/lib/market/types";
 import { ago, formatMoney, formatPhone, otherMoney } from "@/lib/market/format";
-import { isExampleListing } from "@/lib/market/data";
 import { toggleSave, useMarket } from "@/lib/market/store";
 
 const ICONS = {
@@ -85,7 +84,6 @@ export function PriceBlock({
 
 export function ListingCard({ listing }: { listing: Listing }) {
   const saved = useMarket((s) => s.saved.includes(listing.id));
-  const example = isExampleListing(listing.id);
   return (
     <article className="relative overflow-hidden rounded-xl border border-line bg-paper">
       <Link
@@ -106,12 +104,8 @@ export function ListingCard({ listing }: { listing: Listing }) {
               <CategoryIcon id={listing.category} className="size-10" />
             </span>
           )}
-          {example ? (
+          {listing.badges[0] ? (
             <span className="absolute top-2 left-2 rounded-md bg-sun px-2 py-0.5 text-xs font-bold text-ink">
-              Exemple
-            </span>
-          ) : listing.badges.length > 0 ? (
-            <span className="absolute top-2 left-2 rounded-md bg-paper/95 px-2 py-0.5 text-xs font-semibold text-ink">
               {listing.badges[0]}
             </span>
           ) : null}

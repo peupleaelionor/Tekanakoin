@@ -60,7 +60,7 @@ function PublierPage() {
     return (
       <AppShell>
         <h1 className="mt-4 text-2xl font-semibold">Annonce introuvable</h1>
-        <p className="mt-2 text-sm text-muted">Elle n’est pas sur cet appareil. Les exemples ne se modifient pas.</p>
+        <p className="mt-2 text-sm text-muted">Elle n’est pas sur cet appareil. Seules vos annonces se modifient.</p>
         <Link to="/publier" search={fresh} className="mt-4 inline-flex h-11 items-center font-semibold text-primary">
           Déposer une nouvelle annonce
         </Link>

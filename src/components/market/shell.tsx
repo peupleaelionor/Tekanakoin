@@ -96,7 +96,7 @@ export function AppShell({
         ) : null}
       </header>
 
-      <div className="mx-auto w-full max-w-6xl px-3 pb-28 sm:px-4">
+      <div className="mx-auto w-full max-w-6xl px-3 pb-36 sm:px-4">
         {children}
         <footer className="mt-10 border-t border-line pt-5 text-sm text-muted">
           <p className="font-semibold text-ink">Tekanakoin</p>
@@ -112,7 +112,10 @@ export function AppShell({
         </footer>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper">
+      <nav
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper"
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      >
         <div className="mx-auto grid h-16 max-w-lg grid-cols-4 items-end px-2 pb-1">
           <Tab to="/recherche" label="Recherche" active={path.startsWith("/recherche")} icon={<Search size={20} />} search={emptySearch} />
           <Tab to="/messages" label="Messages" active={path.startsWith("/messages")} icon={<MessageSquare size={20} />} search={inboxSearch} count={threads} />
@@ -122,9 +125,14 @@ export function AppShell({
               Déposer
             </span>
           ) : (
-            <Link to="/publier" search={freshListing} className="-mt-5 flex flex-col items-center gap-0.5 text-xs font-semibold text-primary">
-              <span className="flex size-12 items-center justify-center rounded-full bg-price text-on-primary shadow-md">
-                <Plus size={24} />
+            <Link
+              to="/publier"
+              search={freshListing}
+              aria-label="Déposer une annonce"
+              className="-mt-6 flex flex-col items-center gap-0.5 text-xs font-semibold text-primary"
+            >
+              <span className="flex size-14 items-center justify-center rounded-full bg-price text-on-primary shadow-md ring-4 ring-paper">
+                <Plus size={26} strokeWidth={2.4} />
               </span>
               Déposer
             </Link>

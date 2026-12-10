@@ -1,7 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import { AppShell } from "@/components/market/shell";
 import { ListingCard } from "@/components/market/cards";
+import { PlaceMap } from "@/components/market/place-map";
 import { CATEGORIES, LISTINGS, PROVINCES, categoryChecks, categoryHint, filterListings, type SearchFilters } from "@/lib/market/data";
+import { formatMoney } from "@/lib/market/format";
+import { placeFor, placeLabel } from "@/lib/market/places";
 import { useMarket } from "@/lib/market/store";
 
 function str(v: unknown) {
@@ -37,6 +41,7 @@ function RecherchePage() {
   const all = [...mine, ...LISTINGS].filter((l) => !hidden.includes(l.id));
   const hits = filterListings(all, f);
   const hint = f.cat ? categoryHint(f.cat) : "26 provinces. Le filtre suit la commune, pas une distance inventée.";
+  const [vue, setVue] = useState<"liste" | "carte">("liste");
 
   function set(partial: Partial<SearchFilters>) {
     void navigate({ to: "/recherche", search: { ...f, ...partial } });
@@ -138,10 +143,30 @@ function RecherchePage() {
           ))}
         </ul>
       ) : null}
-      <h1 className="mt-1 text-xl font-semibold">
-        {hits.length} annonce{hits.length > 1 ? "s" : ""}
-        {f.q ? ` pour « ${f.q} »` : ""}
-      </h1>
+      <div className="mt-4 flex items-end justify-between gap-3">
+        <h1 className="text-xl font-semibold">
+          {hits.length} annonce{hits.length > 1 ? "s" : ""}
+          {f.q ? ` pour « ${f.q} »` : ""}
+        </h1>
+        {hits.length > 0 ? (
+          <div className="flex rounded-full border border-line bg-paper p-1 text-sm font-semibold">
+            <button
+              type="button"
+              onClick={() => setVue("liste")}
+              className={`h-9 rounded-full px-3 ${vue === "liste" ? "bg-primary text-on-primary" : "text-ink"}`}
+            >
+              Liste
+            </button>
+            <button
+              type="button"
+              onClick={() => setVue("carte")}
+              className={`h-9 rounded-full px-3 ${vue === "carte" ? "bg-primary text-on-primary" : "text-ink"}`}
+            >
+              Carte
+            </button>
+          </div>
+        ) : null}
+      </div>
 
       {hits.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-line bg-paper p-6">
@@ -159,13 +184,38 @@ function RecherchePage() {
           </Link>
         </div>
       ) : (
-        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {hits.map((l) => (
-            <li key={l.id}>
-              <ListingCard listing={l} />
-            </li>
-          ))}
-        </ul>
+        <>
+          {vue === "carte" ? (
+            <div className="mt-4">
+              <PlaceMap
+                className="h-96"
+                onPick={(id) => void navigate({ to: "/annonce/$id", params: { id } })}
+                pins={hits.map((listing) => {
+                  const spot = placeFor(listing);
+                  return {
+                    id: listing.id,
+                    lat: spot.lat,
+                    lng: spot.lng,
+                    zoom: spot.zoom,
+                    title: listing.title,
+                    subtitle:
+                      listing.price == null
+                        ? placeLabel(listing)
+                        : `${formatMoney(listing.price, listing.currency)} · ${placeLabel(listing)}`,
+                  };
+                })}
+              />
+              <p className="mt-2 text-xs text-muted">Touchez un point pour ouvrir l’annonce. Le point est le quartier, pas la porte.</p>
+            </div>
+          ) : null}
+          <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {hits.map((l) => (
+              <li key={l.id}>
+                <ListingCard listing={l} />
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </AppShell>
   );
