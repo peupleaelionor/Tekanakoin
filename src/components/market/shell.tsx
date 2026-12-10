@@ -1,8 +1,9 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Bell, Heart, House, MessageCircle, Plus } from "lucide-react";
+import { ChevronDown, MessageSquare, Plus, Search, User } from "lucide-react";
 import { useEffect, type FormEvent, type ReactNode } from "react";
+import { BROWSE } from "@/components/market/cards";
+import { PROVINCES, type SearchFilters } from "@/lib/market/data";
 import { hydrateMarket, useMarket } from "@/lib/market/store";
-import type { SearchFilters } from "@/lib/market/data";
 
 const emptySearch: SearchFilters = { q: "", cat: "", prov: "", max: "", etat: "", qui: "", tri: "recent" };
 const inboxSearch = { t: "", d: "" };
@@ -20,13 +21,9 @@ export function AppShell({
   query?: string;
 }) {
   const path = usePath();
-  const saved = useMarket((s) => s.saved.length);
   const threads = useMarket((s) => s.threads.length);
-  const views = useMarket((s) => s.views);
-  const seen = useMarket((s) => s.alertsSeenAt);
-  const latestView = views[0]?.at ?? 0;
-  const bell = latestView > seen;
   const nav = useNavigate();
+  const home = path === "/";
 
   useEffect(() => {
     hydrateMarket();
@@ -36,47 +33,70 @@ export function AppShell({
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const q = String(data.get("q") ?? "").trim();
-    void nav({ to: "/recherche", search: { ...emptySearch, q } });
+    const prov = String(data.get("prov") ?? "");
+    void nav({ to: "/recherche", search: { ...emptySearch, q, prov } });
   }
 
   return (
     <div className="min-h-screen bg-mist text-ink">
       <header className="sticky top-0 z-30 border-b border-line bg-paper">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-3 sm:px-4">
           <Link to="/" className="flex shrink-0 items-center gap-2" aria-label="Tekanakoin, accueil">
-            <img src="/icon.svg" alt="" className="size-9 rounded-lg" />
-            <span className="hidden font-display text-lg font-semibold tracking-tight sm:inline">Tekanakoin</span>
+            <img src="/icon.svg" alt="" className="size-9" />
+            <span className="font-display text-lg font-bold tracking-tight">Tekanakoin</span>
           </Link>
-          <form onSubmit={onSearch} className="relative min-w-0 flex-1">
-            <label className="sr-only" htmlFor="q-header">
-              Rechercher une annonce
-            </label>
-            <input
-              id="q-header"
-              key={query}
-              name="q"
-              defaultValue={query}
-              placeholder="Rechercher"
-              className="h-12 w-full rounded-full border border-line bg-mist pr-20 pl-4 text-sm outline-none focus:border-primary focus:bg-paper"
-            />
-            <button
-              type="submit"
-              className="absolute top-1 right-1 h-10 rounded-full bg-primary px-3 text-sm font-semibold text-on-primary"
+
+          <SearchForm onSearch={onSearch} query={query} className="hidden min-w-0 flex-1 md:flex" idPrefix="desk" />
+
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <Link
+              to="/messages"
+              search={inboxSearch}
+              aria-label="Messages"
+              className="relative flex size-11 items-center justify-center rounded-lg text-muted"
             >
-              Voir
-            </button>
-          </form>
-          <Link
-            to="/alertes"
-            aria-label="Notifications"
-            className="relative flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-mist"
-          >
-            <Bell size={20} />
-            {bell ? <span className="absolute top-2 right-2 size-2 rounded-full bg-price" /> : null}
-          </Link>
+              <MessageSquare size={20} />
+              {threads > 0 ? (
+                <span className="absolute top-1 right-1 min-w-4 rounded-full bg-price px-1 text-center text-xs font-bold text-on-primary">
+                  {threads > 9 ? "9+" : threads}
+                </span>
+              ) : null}
+            </Link>
+            <Link
+              to="/publier"
+              search={freshListing}
+              className="inline-flex h-11 items-center rounded-xl bg-primary px-3 text-sm font-semibold text-on-primary"
+            >
+              Déposer
+            </Link>
+          </div>
         </div>
+
+        <SearchForm onSearch={onSearch} query={query} className="flex gap-2 border-t border-line px-3 py-2 md:hidden" idPrefix="mob" />
+
+        {home ? (
+          <div className="flex gap-2 overflow-x-auto border-t border-line px-4 py-2.5 no-scrollbar">
+            <Link
+              to="/"
+              className="shrink-0 rounded-full bg-primary px-3.5 py-1.5 text-sm font-medium text-on-primary"
+            >
+              Toutes
+            </Link>
+            {BROWSE.map((item) => (
+              <Link
+                key={item.id}
+                to="/recherche"
+                search={{ ...emptySearch, cat: item.id }}
+                className="shrink-0 rounded-full bg-mist px-3.5 py-1.5 text-sm font-medium text-ink"
+              >
+                {item.chip}
+              </Link>
+            ))}
+          </div>
+        ) : null}
       </header>
-      <div className="mx-auto w-full max-w-6xl px-4 pb-36">
+
+      <div className="mx-auto w-full max-w-6xl px-3 pb-28 sm:px-4">
         {children}
         <footer className="mt-10 border-t border-line pt-5 text-sm text-muted">
           <p className="font-semibold text-ink">Tekanakoin</p>
@@ -86,57 +106,84 @@ export function AppShell({
             <Link to="/aide" className="text-primary">Aide</Link>
             <Link to="/conditions" className="text-primary">Conditions</Link>
             <Link to="/confidentialite" className="text-primary">Confidentialité</Link>
+            <Link to="/favoris" className="text-primary">Favoris</Link>
+            <Link to="/alertes" className="text-primary">Notifications</Link>
           </nav>
         </footer>
       </div>
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur">
-        <div className="mx-auto grid max-w-lg grid-cols-5 px-2 py-1">
-          <Tab to="/" label="Accueil" active={path === "/"} icon={<House size={22} />} />
-          <Tab
-            to="/favoris"
-            label="Favoris"
-            active={path === "/favoris"}
-            icon={<Heart size={22} />}
-            count={saved}
-          />
+
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper">
+        <div className="mx-auto grid h-16 max-w-lg grid-cols-4 items-end px-2 pb-1">
+          <Tab to="/recherche" label="Recherche" active={path.startsWith("/recherche")} icon={<Search size={20} />} search={emptySearch} />
+          <Tab to="/messages" label="Messages" active={path.startsWith("/messages")} icon={<MessageSquare size={20} />} search={inboxSearch} count={threads} />
           {path.startsWith("/publier") ? (
-            <span className="flex min-h-12 flex-col items-center justify-center gap-0.5 text-xs font-semibold text-primary">
-              <Plus size={22} />
+            <span className="flex flex-col items-center gap-0.5 pb-1 text-xs font-semibold text-primary">
+              <Plus size={20} />
               Déposer
             </span>
           ) : (
-            <Link
-              to="/publier"
-              search={freshListing}
-              className="-mt-4 flex flex-col items-center gap-0.5"
-              aria-label="Déposer une annonce"
-            >
-              <span className="flex size-12 items-center justify-center rounded-full bg-primary text-on-primary shadow-md">
-                <Plus size={26} />
+            <Link to="/publier" search={freshListing} className="-mt-5 flex flex-col items-center gap-0.5 text-xs font-semibold text-primary">
+              <span className="flex size-12 items-center justify-center rounded-full bg-price text-on-primary shadow-md">
+                <Plus size={24} />
               </span>
-              <span className="text-xs font-semibold text-primary">Déposer</span>
+              Déposer
             </Link>
           )}
-          <Tab
-            to="/messages"
-            label="Messages"
-            active={path.startsWith("/messages")}
-            icon={<MessageCircle size={22} />}
-            count={threads}
-            search={inboxSearch}
-          />
-          <Tab to="/compte" label="Compte" active={path === "/compte"} icon={<UserMark />} />
+          <Tab to="/compte" label="Compte" active={path === "/compte"} icon={<User size={20} />} />
         </div>
       </nav>
     </div>
   );
 }
 
-function UserMark() {
+function SearchForm({
+  onSearch,
+  query,
+  className,
+  idPrefix,
+}: {
+  onSearch: (e: FormEvent<HTMLFormElement>) => void;
+  query: string;
+  className: string;
+  idPrefix: string;
+}) {
   return (
-    <span className="flex size-6 items-center justify-center rounded-full bg-soft text-xs font-bold text-primary">
-      T
-    </span>
+    <form onSubmit={onSearch} className={className}>
+      <div className="relative min-w-0 flex-1">
+        <label className="sr-only" htmlFor={`${idPrefix}-q`}>
+          Que recherchez-vous ?
+        </label>
+        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+        <input
+          id={`${idPrefix}-q`}
+          key={`${idPrefix}-${query}`}
+          name="q"
+          type="search"
+          defaultValue={query}
+          placeholder="Que recherchez-vous ?"
+          className="h-12 w-full rounded-xl border border-line bg-paper pr-3 pl-10 text-base outline-none focus:border-primary md:bg-mist md:text-sm md:focus:bg-paper"
+        />
+      </div>
+      <div className="relative w-[34%] shrink-0 md:w-40">
+        <label className="sr-only" htmlFor={`${idPrefix}-prov`}>
+          Province
+        </label>
+        <ChevronDown className="pointer-events-none absolute top-1/2 right-2 size-4 -translate-y-1/2 text-muted" />
+        <select
+          id={`${idPrefix}-prov`}
+          name="prov"
+          className="h-12 w-full appearance-none rounded-xl border border-line bg-paper pr-7 pl-3 text-sm font-semibold"
+          defaultValue=""
+        >
+          <option value="">RDC</option>
+          {PROVINCES.map((name) => (
+            <option key={name} value={name}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </div>
+    </form>
   );
 }
 
@@ -148,42 +195,43 @@ function Tab({
   count = 0,
   search,
 }: {
-  to: "/" | "/favoris" | "/messages" | "/compte";
+  to: "/recherche" | "/messages" | "/compte";
   label: string;
   active: boolean;
   icon: ReactNode;
   count?: number;
-  search?: { t: string; d: string };
+  search?: SearchFilters | { t: string; d: string };
 }) {
-  if (to === "/messages" && search) {
+  const className = `relative flex flex-col items-center gap-0.5 pb-1 text-xs font-medium ${active ? "text-primary" : "text-muted"}`;
+  const badge =
+    count > 0 ? (
+      <span className="absolute -top-1 right-3 min-w-4 rounded-full bg-price px-1 text-center text-xs font-bold text-on-primary">
+        {count > 9 ? "9+" : count}
+      </span>
+    ) : null;
+  if (to === "/messages") {
     return (
-      <Link
-        to="/messages"
-        search={search}
-        className={`relative flex min-h-12 flex-col items-center justify-center gap-0.5 text-xs font-medium ${active ? "text-primary" : "text-muted"}`}
-      >
+      <Link to="/messages" search={search as { t: string; d: string }} className={className}>
         {icon}
         {label}
-        {count > 0 ? (
-          <span className="absolute top-0 right-2 min-w-4 rounded-full bg-price px-1 text-center text-xs font-bold text-on-primary">
-            {count > 9 ? "9+" : count}
-          </span>
-        ) : null}
+        {badge}
+      </Link>
+    );
+  }
+  if (to === "/recherche") {
+    return (
+      <Link to="/recherche" search={search as SearchFilters} className={className}>
+        {icon}
+        {label}
+        {badge}
       </Link>
     );
   }
   return (
-    <Link
-      to={to === "/messages" ? "/" : to}
-      className={`relative flex min-h-12 flex-col items-center justify-center gap-0.5 text-xs font-medium ${active ? "text-primary" : "text-muted"}`}
-    >
+    <Link to="/compte" className={className}>
       {icon}
       {label}
-      {count > 0 ? (
-        <span className="absolute top-0 right-2 min-w-4 rounded-full bg-price px-1 text-center text-xs font-bold text-on-primary">
-          {count > 9 ? "9+" : count}
-        </span>
-      ) : null}
+      {badge}
     </Link>
   );
 }

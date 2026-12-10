@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import {
   Briefcase,
-  Building2,
   Car,
+  Dumbbell,
   Heart,
   House,
   LayoutGrid,
-  Music,
   Shirt,
   Smartphone,
+  Sofa,
   Wheat,
   Wrench,
 } from "lucide-react";
@@ -20,15 +20,29 @@ import { toggleSave, useMarket } from "@/lib/market/store";
 const ICONS = {
   vehicules: Car,
   hightech: Smartphone,
-  maison: House,
+  maison: Sofa,
   mode: Shirt,
-  loisirs: Music,
+  loisirs: Dumbbell,
   services: Wrench,
-  immobilier: Building2,
+  immobilier: House,
   emploi: Briefcase,
   agricole: Wheat,
   autres: LayoutGrid,
 } as const;
+
+/** Ordre et noms courts de l'accueil d'origine. */
+export const BROWSE = [
+  { id: "mode", chip: "Mode & Accessoires", short: "Mode" },
+  { id: "hightech", chip: "Téléphones & High-Tech", short: "High-Tech" },
+  { id: "vehicules", chip: "Véhicules", short: "Véhicules" },
+  { id: "immobilier", chip: "Immobilier", short: "Immo" },
+  { id: "emploi", chip: "Emploi", short: "Emploi" },
+  { id: "services", chip: "Services", short: "Services" },
+  { id: "maison", chip: "Maison & Mobilier", short: "Maison" },
+  { id: "agricole", chip: "Agricole & Alimentation", short: "Agricole" },
+  { id: "loisirs", chip: "Loisirs", short: "Loisirs" },
+  { id: "autres", chip: "Autres", short: "Autres" },
+] as const;
 
 export function CategoryIcon({ id, className }: { id: string; className?: string }) {
   const Icon = ICONS[id as keyof typeof ICONS] ?? LayoutGrid;
