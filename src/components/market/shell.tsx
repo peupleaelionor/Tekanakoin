@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Heart, MessageSquare, Plus, Search, User } from "lucide-react";
+import { Bell, ChevronDown, Heart, MessageSquare, Plus, Search, User } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { BROWSE } from "@/components/market/cards";
 import { LISTINGS, PROVINCES, categoryLabel, type SearchFilters } from "@/lib/market/data";
@@ -24,6 +24,7 @@ export function AppShell({
 }) {
   const path = usePath();
   const threads = useMarket((s) => s.threads.length);
+  const noteCount = useMarket((s) => s.views.filter((v) => v.at > s.alertsSeenAt).length);
   const nav = useNavigate();
   const home = path === "/";
   const { tr, lang, setLang } = useI18n();
@@ -79,11 +80,16 @@ export function AppShell({
               ) : null}
             </Link>
             <Link
-              to="/publier"
-              search={freshListing}
-              className="inline-flex h-11 items-center rounded-xl bg-primary px-3 text-sm font-semibold text-on-primary"
+              to="/alertes"
+              aria-label={tr("alerts")}
+              className="relative flex size-11 items-center justify-center rounded-lg text-primary"
             >
-              {tr("post")}
+              <Bell size={20} />
+              {noteCount > 0 ? (
+                <span className="absolute top-1 right-1 min-w-4 rounded-full bg-price px-1 text-center text-xs font-bold text-on-primary">
+                  {noteCount > 9 ? "9+" : noteCount}
+                </span>
+              ) : null}
             </Link>
           </div>
         </div>

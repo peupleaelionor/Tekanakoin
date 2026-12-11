@@ -77,7 +77,7 @@ function ComptePage() {
           +
         </Link>
       </div>
-      <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar">
+      <div className="mt-3 grid grid-cols-4 gap-1.5">
         {(
           [
             ["apercu", "overview"],
@@ -90,7 +90,7 @@ function ComptePage() {
             key={id}
             type="button"
             onClick={() => setTab(id)}
-            className={`h-10 shrink-0 rounded-full px-4 text-sm font-semibold ${tab === id ? "bg-primary text-on-primary" : "bg-paper text-ink"}`}
+            className={`flex h-10 items-center justify-center rounded-full px-1 text-center text-[11px] font-semibold leading-tight ${tab === id ? "bg-primary text-on-primary" : "bg-paper text-ink"}`}
           >
             {tr(key)}
           </button>
