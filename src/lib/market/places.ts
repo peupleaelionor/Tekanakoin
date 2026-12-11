@@ -30,7 +30,7 @@ const SEEDS: Seed[] = [
   { test: "kintambo", lat: -4.3308, lng: 15.2672, name: "Kintambo", zoom: 14, precision: "commune" },
   { test: "lingwala", lat: -4.3226, lng: 15.2988, name: "Lingwala", zoom: 14, precision: "commune" },
   { test: "barumbu", lat: -4.3204, lng: 15.3182, name: "Barumbu", zoom: 14, precision: "commune" },
-  { test: "ngaliema", lat: -4.3472, lng: 15.2426, name: "Ngaliema", zoom: 13, precision: "commune" },
+  { test: "binza pigeon", lat: -4.362, lng: 15.232, name: "Binza Pigeon, Ngaliema", zoom: 15, precision: "quartier" },
   { test: "gombe", lat: -4.3036, lng: 15.3134, name: "Gombe", zoom: 14, precision: "commune" },
   { test: "kalamu", lat: -4.3412, lng: 15.3218, name: "Kalamu", zoom: 14, precision: "commune" },
   { test: "limete", lat: -4.3558, lng: 15.3486, name: "Limete", zoom: 13, precision: "commune" },
