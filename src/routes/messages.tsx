@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChevronLeft, MapPin, Send } from "lucide-react";
 import { useState } from "react";
 import { AppShell } from "@/components/market/shell";
 import { PromptChips } from "@/components/market/prompts";
 import { LISTINGS } from "@/lib/market/data";
 import { ago } from "@/lib/market/format";
+import { useI18n } from "@/lib/market/i18n";
 import { draftWarning, messagePrompts } from "@/lib/market/prompts";
 import { sendMessage, useMarket } from "@/lib/market/store";
 import type { Listing } from "@/lib/market/types";
@@ -13,6 +15,7 @@ function str(v: unknown) {
 }
 
 const inbox = { t: "", d: "" };
+const WEEK = 7 * 86400000;
 
 export const Route = createFileRoute("/messages")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -26,71 +29,101 @@ function MessagesPage() {
   const { t, d } = Route.useSearch();
   const threads = useMarket((s) => s.threads);
   const mine = useMarket((s) => s.mine);
+  const { tr, lang } = useI18n();
   const all = [...mine, ...LISTINGS];
   const active = threads.find((th) => th.id === t) ?? null;
   const [text, setText] = useState(d);
   const [bound, setBound] = useState(`${t}\n${d}`);
+  const [scope, setScope] = useState<"all" | "week">("all");
   if (bound !== `${t}\n${d}`) {
     setBound(`${t}\n${d}`);
     setText(d);
   }
+  const shown = threads.filter((th) => {
+    if (scope === "all") return true;
+    const last = th.messages[th.messages.length - 1];
+    return last ? Date.now() - last.at < WEEK : false;
+  });
 
   return (
     <AppShell>
-      <h1 className="mt-4 text-2xl font-semibold">Messages</h1>
-      {threads.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-line bg-paper p-6">
-          <p className="font-semibold">Aucune discussion.</p>
-          <p className="mt-1 text-sm text-muted">
-            Ouvrez une annonce, écrivez au vendeur. La discussion s’ouvre ici.
-          </p>
-          <Link to="/" className="mt-4 inline-flex h-11 items-center font-semibold text-primary">
-            Voir les annonces
-          </Link>
-        </div>
+      {active ? (
+        <ThreadView
+          listing={all.find((l) => l.id === active.listingId) ?? null}
+          messages={active.messages}
+          text={text}
+          setText={setText}
+          lang={lang}
+        />
       ) : (
-        <div className="mt-4 grid items-start gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
-          <ul className={`${active ? "hidden lg:block" : ""} divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper`}>
-            {threads.map((th) => {
-              const listing = all.find((l) => l.id === th.listingId);
-              const last = th.messages[th.messages.length - 1];
-              const on = th.id === active?.id;
-              return (
-                <li key={th.id}>
-                  <Link
-                    to="/messages"
-                    search={{ t: th.id, d: "" }}
-                    className={`flex gap-3 p-3 ${on ? "bg-soft" : ""}`}
+        <>
+          <h1 className="mt-4 text-center text-xl font-semibold">{tr("msgTitle")}</h1>
+          {threads.length === 0 ? (
+            <div className="mt-16 text-center">
+              <p className="text-lg font-semibold">{tr("msgEmpty")}</p>
+              <p className="mx-auto mt-2 max-w-xs text-sm text-muted">{tr("msgEmptyHint")}</p>
+              <Link
+                to="/"
+                className="mt-6 inline-flex h-12 items-center rounded-full bg-price px-6 font-semibold text-on-primary"
+              >
+                {tr("seeAds")}
+              </Link>
+            </div>
+          ) : (
+            <>
+              <div className="mt-4 flex gap-2">
+                {(
+                  [
+                    ["all", "msgAll"],
+                    ["week", "msgWeek"],
+                  ] as const
+                ).map(([id, key]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setScope(id)}
+                    className={`h-10 rounded-full px-4 text-sm font-semibold ring-1 ${
+                      scope === id ? "bg-soft text-primary ring-primary" : "bg-paper text-ink ring-line"
+                    }`}
                   >
-                    {listing?.photos[0] ? (
-                      <img src={listing.photos[0]} alt="" className="size-14 rounded-lg object-cover" />
-                    ) : (
-                      <span className="size-14 rounded-lg bg-mist" />
-                    )}
-                    <span className="min-w-0">
-                      <span className="block truncate font-semibold">{listing?.title ?? "Annonce"}</span>
-                      <span className="line-clamp-2 text-sm text-muted">{last?.text ?? "Aucun message envoyé"}</span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <div className={active ? "" : "hidden lg:block"}>
-            {active ? (
-              <ThreadView
-                listing={all.find((l) => l.id === active.listingId) ?? null}
-                messages={active.messages}
-                text={text}
-                setText={setText}
-              />
-            ) : (
-              <p className="rounded-2xl border border-line bg-paper p-6 text-sm text-muted">
-                Choisissez une discussion.
-              </p>
-            )}
-          </div>
-        </div>
+                    {tr(key)}
+                  </button>
+                ))}
+              </div>
+              {shown.length === 0 ? (
+                <p className="mt-6 text-sm text-muted">{tr("msgPick")}</p>
+              ) : (
+                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper">
+                  {shown.map((th) => {
+                    const listing = all.find((l) => l.id === th.listingId);
+                    const last = th.messages[th.messages.length - 1];
+                    return (
+                      <li key={th.id}>
+                        <Link to="/messages" search={{ t: th.id, d: "" }} className="flex items-center gap-3 px-3 py-3">
+                          {listing?.photos[0] ? (
+                            <img src={listing.photos[0]} alt="" className="size-14 shrink-0 rounded-xl object-cover" />
+                          ) : (
+                            <span className="size-14 shrink-0 rounded-xl bg-mist" />
+                          )}
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate font-semibold">{listing?.title ?? tr("msgRemoved")}</span>
+                            <span className="mt-0.5 block truncate text-sm text-muted">
+                              {last?.text ?? tr("msgEmpty")}
+                            </span>
+                            <span className="mt-0.5 block truncate text-xs text-muted" suppressHydrationWarning>
+                              {listing ? listing.seller.name : ""}
+                              {last ? ` · ${ago(last.at)}` : ""}
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </>
+          )}
+        </>
       )}
     </AppShell>
   );
@@ -101,52 +134,83 @@ function ThreadView({
   messages,
   text,
   setText,
+  lang,
 }: {
   listing: Listing | null;
   messages: { id: string; text: string; at: number }[];
   text: string;
   setText: (v: string) => void;
+  lang: string;
 }) {
+  const { tr } = useI18n();
   const prompts = listing ? messagePrompts(listing) : [];
   const warn = draftWarning(text);
+  const locale = lang === "en" ? "en" : "fr";
   return (
     <div>
-      <Link to="/messages" search={inbox} className="text-sm font-semibold text-primary lg:hidden">
-        Toutes les discussions
+      <Link to="/messages" search={inbox} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+        <ChevronLeft size={18} />
+        {tr("msgBack")}
       </Link>
       {listing ? (
-        <Link to="/annonce/$id" params={{ id: listing.id }} className="mt-2 block font-semibold text-primary">
-          {listing.title}
+        <Link
+          to="/annonce/$id"
+          params={{ id: listing.id }}
+          className="mt-3 flex items-center gap-3 rounded-2xl border border-line bg-paper p-3"
+        >
+          {listing.photos[0] ? (
+            <img src={listing.photos[0]} alt="" className="size-14 rounded-xl object-cover" />
+          ) : (
+            <span className="size-14 rounded-xl bg-mist" />
+          )}
+          <span className="min-w-0">
+            <span className="block truncate font-semibold">{listing.title}</span>
+            <span className="block truncate text-sm text-muted">{listing.area}</span>
+          </span>
         </Link>
       ) : (
-        <p className="mt-2 font-semibold">Annonce retirée</p>
+        <p className="mt-3 font-semibold">{tr("msgRemoved")}</p>
       )}
-      <p className="mt-2 text-sm text-muted">
-        Écrivez ici, ou ouvrez WhatsApp depuis l’annonce.
-      </p>
-      <ul className="mt-3 space-y-2">
-        {messages.length === 0 ? (
-          <li className="text-sm text-muted">Aucune phrase envoyée. Choisissez-en une, corrigez-la, puis envoyez.</li>
-        ) : null}
-        {messages.map((m) => (
-          <li key={m.id} className="ml-8 rounded-2xl rounded-br-md bg-primary px-3 py-2 text-sm text-on-primary">
-            <span className="mb-0.5 block text-xs font-semibold text-on-primary/80">Vous</span>
-            {m.text}
-            <span className="mt-1 block text-xs text-on-primary/70" suppressHydrationWarning>
-              {ago(m.at)}
-            </span>
-          </li>
-        ))}
+      {listing ? (
+        <div className="mt-3 rounded-2xl border border-line bg-paper p-4">
+          <p className="font-semibold">{tr("msgAbout")}</p>
+          <p className="mt-2 flex items-center gap-2 text-sm">
+            <MapPin size={16} className="text-primary" />
+            {listing.area}
+            {listing.area === listing.province ? "" : `, ${listing.province}`}
+          </p>
+          <p className="mt-1 text-sm text-muted">
+            {listing.seller.name} · {listing.seller.kind === "professionnel" ? tr("pro") : tr("individual")}
+          </p>
+        </div>
+      ) : null}
+      <ul className="mt-4 space-y-3">
+        {messages.map((m, i) => {
+          const prev = messages[i - 1];
+          const day = new Date(m.at).toDateString();
+          const showDay = !prev || new Date(prev.at).toDateString() !== day;
+          return (
+            <li key={m.id}>
+              {showDay ? (
+                <p className="mb-2 text-center text-xs text-muted" suppressHydrationWarning>
+                  {new Date(m.at).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}
+                </p>
+              ) : null}
+              <div className="ml-10 rounded-2xl rounded-br-md bg-price/10 px-3 py-2 text-sm text-ink">{m.text}</div>
+              <p className="mt-1 text-right text-xs text-muted" suppressHydrationWarning>
+                {ago(m.at)}
+              </p>
+            </li>
+          );
+        })}
       </ul>
       {prompts.length > 0 ? (
-        <div className="mt-4">
-          <p className="mb-2 text-sm font-semibold">Propositions</p>
-          <p className="mb-2 text-sm text-muted">Touchez une phrase, corrigez-la, puis envoyez. Rien ne part tout seul.</p>
+        <div className="mt-4 flex gap-2 overflow-x-auto no-scrollbar">
           <PromptChips prompts={prompts} current={text} onPick={setText} />
         </div>
       ) : null}
       <form
-        className="mt-4 flex gap-2"
+        className="sticky bottom-[4.75rem] z-20 mt-3 flex items-center gap-2 rounded-full border border-line bg-paper p-1"
         onSubmit={(e) => {
           e.preventDefault();
           if (!listing || !text.trim() || warn) return;
@@ -157,20 +221,20 @@ function ThreadView({
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Écrire sans code secret"
-          aria-label="Votre message"
-          className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-paper px-3"
+          placeholder={tr("msgWrite")}
+          aria-label={tr("msgWrite")}
+          className="h-11 min-w-0 flex-1 bg-transparent px-3 outline-none"
         />
         <button
           type="submit"
           disabled={!text.trim() || !listing || Boolean(warn)}
-          className="h-12 rounded-xl bg-primary px-4 font-semibold text-on-primary disabled:opacity-50"
+          aria-label={tr("msgSend")}
+          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-price text-on-primary disabled:opacity-40"
         >
-          Envoyer
+          <Send size={18} />
         </button>
       </form>
       {warn ? <p className="mt-2 text-sm font-semibold text-price">{warn}</p> : null}
-      <p className="mt-2 text-xs text-muted">Pas de code PIN. Pas d’acompte avant d’avoir vu le bien.</p>
     </div>
   );
 }

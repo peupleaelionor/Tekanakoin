@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bookmark, Eye, MessageCircle, Share2, Tag, Users } from "lucide-react";
+import { Bookmark, ChevronRight, Eye, MessageCircle, Share2, Tag, Users } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { AppShell } from "@/components/market/shell";
 import { ListingCard } from "@/components/market/cards";
@@ -137,10 +137,30 @@ function ComptePage() {
               <p className="text-sm text-price">Ce numéro n’ouvrira pas WhatsApp. Il faut +243 et 9 chiffres.</p>
             ) : null}
             <button type="submit" className="h-11 rounded-xl bg-soft font-semibold text-primary">
-              {savedProfile ? "Enregistré" : "Enregistrer le profil"}
+              {savedProfile ? tr("acctSaved") : tr("acctSave")}
             </button>
             <p className="text-xs text-muted">Sert à préremplir vos annonces. Rien n’est envoyé.</p>
           </form>
+
+          <h2 className="mt-6 text-lg font-semibold">{tr("acctSettings")}</h2>
+          <ul className="mt-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper">
+            {(
+              [
+                ["/confidentialite", "privacy"],
+                ["/alertes", "alerts"],
+                ["/aide", "help"],
+                ["/conditions", "terms"],
+                ["/a-propos", "about"],
+              ] as const
+            ).map(([to, key]) => (
+              <li key={to}>
+                <Link to={to} className="flex h-14 items-center justify-between px-4 font-semibold">
+                  {tr(key)}
+                  <ChevronRight size={18} className="text-muted" />
+                </Link>
+              </li>
+            ))}
+          </ul>
 
           <h2 className="mt-6 text-lg font-semibold">Aperçu</h2>
           <div className="mt-3 grid grid-cols-2 gap-3">
@@ -202,7 +222,17 @@ function ComptePage() {
       {tab === "annonces" ? (
         <div className="mt-5">
           {mine.length === 0 ? (
-            <p className="text-sm text-muted">Vous n’avez pas encore publié. La première prend une minute.</p>
+            <div className="mt-8 text-center">
+              <p className="text-lg font-semibold">{tr("acctEmpty")}</p>
+              <p className="mt-2 text-sm text-muted">{tr("acctEmptyHint")}</p>
+              <Link
+                to="/publier"
+                search={fresh}
+                className="mt-6 inline-flex h-12 items-center rounded-full bg-price px-6 font-semibold text-on-primary"
+              >
+                {tr("postAd")}
+              </Link>
+            </div>
           ) : (
             <ul className="grid gap-4">
               {mine.map((l) => (
