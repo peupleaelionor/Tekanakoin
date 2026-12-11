@@ -933,7 +933,7 @@ export const LISTINGS: Listing[] = [
     area: "Lingwala",
     description:
       "Appartements meublés à louer à Lingwala. Annoncés en 1re catégorie, haut standing, au 1er étage, dans un endroit accessible, calme et sécurisé. Le loyer n’est pas écrit : la capture affiche 1 FC, ce n’est pas un prix. Visite avant tout paiement.",
-    photos: ["/ads/lingwala-1.jpg", "/ads/lingwala-2.jpg", "/ads/lingwala-3.jpg"],
+    photos: ["/ads/lingwala-1.jpg", "/ads/lingwala-2.jpg"],
     seller: { id: "s-lingwala", name: "Lingwala", kind: "professionnel", phone: "+243840406402" },
     pay: ["place"],
     postedAt: T0 - 3 * H,
@@ -958,7 +958,7 @@ export const LISTINGS: Listing[] = [
     area: "Kinshasa",
     description:
       "Mercedes-Benz G63 AMG, année 2016 annoncée. Volant à gauche, full option, automatique, essence V8 4x4, bi-turbo, climatisation, environ 55 000 km, intérieur cuir, caméra de recul. Prix 82 000 $, à discuter. La commune n’est pas dans l’annonce. Papiers sur la table, essai de jour, aucun acompte avant.",
-    photos: ["/ads/g63-1.jpg", "/ads/g63-2.jpg", "/ads/g63-3.jpg"],
+    photos: ["/ads/g63-2.jpg", "/ads/g63-3.jpg"],
     seller: { id: "s-michigan", name: "Michigan P.", kind: "particulier", phone: "+243895610981" },
     pay: ["place"],
     postedAt: T0 - 4 * H,
@@ -987,7 +987,7 @@ export const LISTINGS: Listing[] = [
     area: "Kinshasa",
     description:
       "Land Rover Defender, année 2024 annoncée. Sans plaque, volant à droite, automatique. Prix annoncé 80 000 $. La commune n’est pas précisée. Essai de jour, papiers sur la table.",
-    photos: ["/ads/defender-1.jpg", "/ads/defender-2.jpg", "/ads/defender-3.jpg"],
+    photos: ["/ads/defender-1.jpg", "/ads/defender-2.jpg"],
     seller: { id: "s-defender", name: "David K.", kind: "particulier", phone: "+243810667241" },
     pay: ["place"],
     postedAt: T0 - 6 * H,
@@ -1014,7 +1014,7 @@ export const LISTINGS: Listing[] = [
     area: "Ngaliema, Binza Pigeon",
     description:
       "Villa moderne dans une concession à Binza Pigeon, Ngaliema. Loyer annoncé 1 800 $ par mois. Garantie annoncée : 3 mois + 1. Les photos montrent la cour pavée et des pièces encore vides. Le reste se vérifie en visitant. Aucun acompte avant la visite.",
-    photos: ["/ads/villa-1.jpg", "/ads/villa-2.jpg", "/ads/villa-3.jpg"],
+    photos: ["/ads/villa-1.jpg", "/ads/villa-3.jpg"],
     seller: { id: "s-phoenix", name: "Phoenix", kind: "professionnel", phone: "+243974116497" },
     pay: ["place"],
     postedAt: T0 - 2 * H,
@@ -1062,7 +1062,7 @@ export const LISTINGS: Listing[] = [
     area: "Kinshasa",
     description:
       "PS4 Slim et PS4 Fat, chacune complète avec une manette, et 5 jeux au choix. 250 $. La commune n’est pas précisée. Allumez la console avant de payer.",
-    photos: ["/ads/ps4-1.jpg", "/ads/ps4-2.jpg"],
+    photos: ["/ads/ps4-2.jpg"],
     seller: { id: "s-ps4", name: "Jonathan M.", kind: "particulier", phone: "+243840229610" },
     pay: ["place", "mpesa"],
     postedAt: T0 - 14 * H,
@@ -1086,7 +1086,7 @@ export const LISTINGS: Listing[] = [
     area: "Kinshasa",
     description:
       "Brabus modifié, année 2025 annoncée. 118 000 $, à débattre. La commune n’est pas dans l’annonce. Essai de jour, papiers sur la table, aucun acompte avant.",
-    photos: ["/ads/brabus-1.jpg", "/ads/brabus-2.jpg"],
+    photos: ["/ads/brabus-1.jpg"],
     seller: { id: "s-brabus", name: "Hervé N.", kind: "particulier", phone: "+243892268220" },
     pay: ["place"],
     postedAt: T0 - 1 * H,
