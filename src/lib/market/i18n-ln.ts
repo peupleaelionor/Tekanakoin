@@ -387,4 +387,11 @@ export const lnText = {
   heroSubEvening: "Zando ezali, ata butu.",
   heroSubLate: "Koma lobi, na moi.",
   heroSubWeekend: "Poso ya kopema. Ofelé.",
+  misoTitle: "Miso",
+  misoLead: "Ngonga moko ya miso, na esika oyo. Ndambo ya mbongo te.",
+  misoFree: "Soki moto moko te, ngonga oyo elandi, na esika oyo, ezali ofelé.",
+  misoAsk: "Senga ngonga oyo",
+  misoAsked: "Esengami. Caisse ezali naino te.",
+  misoPrice: "{money} · {hour} h · {area}",
+  misoOffered: "Ofelé · {hour} h · {area}",
 };

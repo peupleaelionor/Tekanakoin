@@ -393,6 +393,13 @@ const fr = {
   heroSubEvening: "Le marché reste ouvert, même le soir.",
   heroSubLate: "Écrivez demain, au jour.",
   heroSubWeekend: "Jour de repos. Toujours gratuit.",
+  misoTitle: "Miso",
+  misoLead: "Une heure d'attention, dans ce lieu. Jamais un pourcentage.",
+  misoFree: "S'il n'y a personne, l'heure suivante ici est offerte.",
+  misoAsk: "Demander cette heure",
+  misoAsked: "Demandée. La caisse n'est pas encore ouverte.",
+  misoPrice: "{money} · {hour} h · {area}",
+  misoOffered: "Offerte · {hour} h · {area}",
 } as const;
 
 export type Key = keyof typeof fr;
@@ -786,6 +793,13 @@ const en: Record<Key, string> = {
   heroSubEvening: "The market stays open, even at night.",
   heroSubLate: "Write tomorrow, in the day.",
   heroSubWeekend: "Rest day. Still free.",
+  misoTitle: "Miso",
+  misoLead: "One hour of attention, in this place. Never a percentage.",
+  misoFree: "If nobody writes, the next hour here is free.",
+  misoAsk: "Ask for this hour",
+  misoAsked: "Asked. The till is not open yet.",
+  misoPrice: "{money} · {hour} h · {area}",
+  misoOffered: "Free · {hour} h · {area}",
 };
 
 const ln: Record<Key, string> = lnText;

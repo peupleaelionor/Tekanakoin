@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
-import type { Currency, Listing, MarketData, Profile, ReportReason, Thread } from "./types";
+import type { Currency, Listing, MarketData, MisoAsk, Profile, ReportReason, Thread } from "./types";
+import { hourStart, misoFare, nextIsFree } from "./miso";
 
 const KEY = "tekanakoin-board";
 
@@ -16,6 +17,7 @@ const initial: MarketData = {
   mine: [],
   alertsSeenAt: 0,
   profile: { name: "", phone: "" },
+  miso: [],
 };
 
 let state: MarketData = initial;
@@ -188,6 +190,25 @@ export function sendOffer(listingId: string, amount: number, currency: Currency,
     ? `Offre : ${amount} ${currency === "USD" ? "$" : "FC"}. ${note.trim()}`
     : `Offre : ${amount} ${currency === "USD" ? "$" : "FC"}.`;
   return sendMessage(listingId, line);
+}
+
+export function askMiso(listing: Listing): MisoAsk | null {
+  boot();
+  const miso = state.miso ?? [];
+  const start = hourStart();
+  const already = miso.find((item) => item.listingId === listing.id && item.start === start);
+  if (already) return already;
+  const free = nextIsFree(listing.id, miso, state.threads);
+  const item: MisoAsk = {
+    id: uid("miso"),
+    listingId: listing.id,
+    area: listing.area,
+    start,
+    priceFc: free ? 0 : misoFare(),
+    free,
+  };
+  commit({ ...state, miso: [item, ...miso] });
+  return item;
 }
 
 export function publishListing(listing: Listing) {

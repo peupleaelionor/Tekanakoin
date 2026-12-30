@@ -67,6 +67,15 @@ export type Thread = {
   messages: ChatMessage[];
 };
 
+export type MisoAsk = {
+  id: string;
+  listingId: string;
+  area: string;
+  start: number;
+  priceFc: number;
+  free: boolean;
+};
+
 export type MarketData = {
   saved: string[];
   follows: string[];
@@ -80,4 +89,5 @@ export type MarketData = {
   mine: Listing[];
   alertsSeenAt: number;
   profile: Profile;
+  miso: MisoAsk[];
 };

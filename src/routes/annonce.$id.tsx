@@ -16,11 +16,13 @@ import { PlaceMap } from "@/components/market/place-map";
 import { PromptChips } from "@/components/market/prompts";
 import { LISTINGS } from "@/lib/market/data";
 import { ago, formatMoney, formatPhone, isReachablePhone, otherMoney, phoneLine, waDigits } from "@/lib/market/format";
+import { hourStart, kinHour, misoFare, nextIsFree } from "@/lib/market/miso";
 import { badgeLabel, phrase, safetyLines, useI18n, type Key } from "@/lib/market/i18n";
 import { osmHref, placeFor, placeLabel, sameNeighborhood } from "@/lib/market/places";
 import { draftWarning, messagePrompts, offerNotes } from "@/lib/market/prompts";
 import {
   addAlert,
+  askMiso,
   hideListing,
   openThread,
   recordShare,
@@ -31,7 +33,7 @@ import {
   unhideListing,
   useMarket,
 } from "@/lib/market/store";
-import type { Listing } from "@/lib/market/types";
+import type { Listing, MisoAsk, Thread } from "@/lib/market/types";
 
 export const Route = createFileRoute("/annonce/$id")({ component: AnnoncePage });
 
@@ -87,6 +89,9 @@ function AnnoncePage() {
 function Detail({ listing }: { listing: Listing }) {
   const { tr, lang } = useI18n();
   const saved = useMarket((s) => s.saved.includes(listing.id));
+  const owns = useMarket((s) => s.mine.some((item) => item.id === listing.id));
+  const miso = useMarket((s) => s.miso ?? []);
+  const threads = useMarket((s) => s.threads);
   const followed = useMarket((s) => s.follows.includes(listing.seller.id));
   const hidden = useMarket((s) => s.hidden);
   const [offerOpen, setOfferOpen] = useState(false);
@@ -263,6 +268,16 @@ function Detail({ listing }: { listing: Listing }) {
         <p role="status" className="mt-3 text-sm font-semibold text-primary">
           {flash}
         </p>
+      ) : null}
+
+      {owns ? (
+        <MisoCard
+          listingId={listing.id}
+          area={listing.area}
+          miso={miso}
+          threads={threads}
+          onAsk={() => askMiso(listing)}
+        />
       ) : null}
 
       <section className="mt-5 rounded-2xl border border-line bg-soft p-4">
@@ -599,6 +614,44 @@ function Detail({ listing }: { listing: Listing }) {
         </Sheet>
       ) : null}
     </AppShell>
+  );
+}
+
+function MisoCard({
+  listingId,
+  area,
+  miso,
+  threads,
+  onAsk,
+}: {
+  listingId: string;
+  area: string;
+  miso: MisoAsk[];
+  threads: Thread[];
+  onAsk: () => void;
+}) {
+  const { tr, lang } = useI18n();
+  const start = hourStart();
+  const held = miso.find((item) => item.listingId === listingId && item.start === start);
+  const free = held?.free ?? nextIsFree(listingId, miso, threads);
+  const hour = String(kinHour());
+  const money = formatMoney(held ? held.priceFc : free ? 0 : misoFare(), "CDF");
+  return (
+    <section className="mt-4 rounded-2xl border border-line bg-paper p-4">
+      <h2 className="font-display text-lg font-semibold">{tr("misoTitle")}</h2>
+      <p className="mt-1 text-sm text-muted">{tr("misoLead")}</p>
+      <p className="mt-2 text-sm">{tr("misoFree")}</p>
+      <p className="mt-3 text-lg font-bold text-price">
+        {free ? phrase(lang, "misoOffered", { hour, area }) : phrase(lang, "misoPrice", { money, hour, area })}
+      </p>
+      {held ? (
+        <p className="mt-2 text-sm font-semibold text-primary">{tr("misoAsked")}</p>
+      ) : (
+        <button type="button" onClick={onAsk} className="mt-3 h-11 w-full rounded-xl bg-price font-semibold text-on-primary">
+          {tr("misoAsk")}
+        </button>
+      )}
+    </section>
   );
 }
 
