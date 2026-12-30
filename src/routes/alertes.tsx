@@ -3,11 +3,13 @@ import { useEffect } from "react";
 import { AppShell } from "@/components/market/shell";
 import { LISTINGS, POPULAR_SEARCHES, filterListings } from "@/lib/market/data";
 import { ago } from "@/lib/market/format";
+import { phrase, useI18n } from "@/lib/market/i18n";
 import { markAlertsSeen, removeAlert, useMarket } from "@/lib/market/store";
 
 export const Route = createFileRoute("/alertes")({ component: AlertesPage });
 
 function AlertesPage() {
+  const { tr, lang } = useI18n();
   const views = useMarket((s) => s.views);
   const alerts = useMarket((s) => s.alerts);
   const hidden = useMarket((s) => s.hidden);
@@ -27,15 +29,13 @@ function AlertesPage() {
 
   return (
     <AppShell>
-      <h1 className="mt-4 text-2xl font-semibold">Notifications</h1>
-      <p className="text-sm text-muted">Seulement ce que vous avez vraiment ouvert ou demandé.</p>
+      <h1 className="mt-4 text-2xl font-semibold">{tr("alerts")}</h1>
+      <p className="text-sm text-muted">{tr("notifsLead")}</p>
 
       <section className="mt-5">
-        <h2 className="text-lg font-semibold">Toujours en ligne</h2>
+        <h2 className="text-lg font-semibold">{tr("stillUp")}</h2>
         {seen.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">
-            Ouvrez une annonce : elle reviendra ici tant qu’elle est en ligne. Rien n’est inventé.
-          </p>
+          <p className="mt-2 text-sm text-muted">{tr("stillUpEmpty")}</p>
         ) : (
           <ul className="mt-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper">
             {seen.map(({ listing, at }) => (
@@ -48,7 +48,7 @@ function AlertesPage() {
                   )}
                   <span className="min-w-0">
                     <span className="line-clamp-2 text-sm">
-                      L’annonce <strong>{listing.title}</strong> est toujours en ligne.
+                      {phrase(lang, "stillLine", { title: listing.title })}
                     </span>
                     <span className="mt-1 block text-xs text-muted" suppressHydrationWarning>
                       {ago(at)}
@@ -62,11 +62,9 @@ function AlertesPage() {
       </section>
 
       <section className="mt-6">
-        <h2 className="text-lg font-semibold">Vos alertes</h2>
+        <h2 className="text-lg font-semibold">{tr("yourAlerts")}</h2>
         {alerts.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">
-            Sur une annonce, le bouton Alerte garde la recherche sur cet appareil.
-          </p>
+          <p className="mt-2 text-sm text-muted">{tr("alertEmpty")}</p>
         ) : (
           <ul className="mt-2 space-y-2">
             {alerts.map((a) => {
@@ -87,10 +85,10 @@ function AlertesPage() {
                     className="min-w-0"
                   >
                     <span className="block font-semibold">{a.q}</span>
-                    <span className="text-sm text-muted">{n} annonce{n > 1 ? "s" : ""} · {a.province || "toute la RDC"}</span>
+                    <span className="text-sm text-muted">{phrase(lang, "alertCount", { n })} · {a.province || tr("allCountry")}</span>
                   </Link>
                   <button type="button" className="text-sm font-semibold text-primary" onClick={() => removeAlert(a.id)}>
-                    Retirer
+                    {tr("remove")}
                   </button>
                 </li>
               );
@@ -100,7 +98,7 @@ function AlertesPage() {
       </section>
 
       <section className="mt-6">
-        <h2 className="text-lg font-semibold">Recherches qui marchent à Kinshasa</h2>
+        <h2 className="text-lg font-semibold">{tr("worksInKin")}</h2>
         <div className="mt-2 flex flex-wrap gap-2">
           {POPULAR_SEARCHES.map((q) => (
             <Link

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { Currency, Listing, MarketData, Profile, Thread } from "./types";
+import type { Currency, Listing, MarketData, Profile, ReportReason, Thread } from "./types";
 
 const KEY = "tekanakoin-board";
 
@@ -7,6 +7,7 @@ const initial: MarketData = {
   saved: [],
   follows: [],
   hidden: [],
+  reports: [],
   alerts: [],
   offers: [],
   threads: [],
@@ -92,10 +93,14 @@ export function toggleFollow(id: string) {
   commit({ ...state, follows });
 }
 
-export function hideListing(id: string) {
+export function hideListing(id: string, reason: ReportReason = "photo") {
   boot();
-  if (state.hidden.includes(id)) return;
-  commit({ ...state, hidden: [id, ...state.hidden] });
+  const reports = [{ id, reason, at: Date.now() }, ...(state.reports ?? []).filter((r) => r.id !== id)];
+  if (state.hidden.includes(id)) {
+    commit({ ...state, reports });
+    return;
+  }
+  commit({ ...state, hidden: [id, ...state.hidden], reports });
 }
 
 export function unhideListing(id: string) {

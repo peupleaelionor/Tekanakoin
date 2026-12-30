@@ -65,14 +65,14 @@ function ComptePage() {
     <AppShell>
       <div className="mt-4 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">Compte</h1>
-          <p className="text-sm text-muted">{profile.name || "Sans nom pour l’instant"} · sur cet appareil</p>
+          <h1 className="text-2xl font-semibold">{tr("navAccount")}</h1>
+          <p className="text-sm text-muted">{profile.name || tr("noName")} · {tr("onDevice")}</p>
         </div>
         <Link
           to="/publier"
           search={fresh}
           className="flex size-11 items-center justify-center rounded-full bg-paper text-xl font-semibold"
-          aria-label="Nouvelle annonce"
+          aria-label={tr("newAdShort")}
         >
           +
         </Link>
@@ -107,10 +107,10 @@ function ComptePage() {
 
       {tab === "apercu" ? (
         <div className="mt-5">
-          <h2 className="text-lg font-semibold">Vous</h2>
+          <h2 className="text-lg font-semibold">{tr("you")}</h2>
           <form onSubmit={saveProfile} className="mt-3 grid gap-3 rounded-2xl border border-line bg-paper p-4">
             <label className="text-sm font-semibold">
-              Nom affiché
+              {tr("shownName")}
               <input
                 value={name}
                 onChange={(e) => {
@@ -118,7 +118,7 @@ function ComptePage() {
                   setSavedProfile(false);
                 }}
                 className="mt-1 h-12 w-full rounded-xl border border-line px-3"
-                placeholder="Prénom"
+                placeholder={tr("firstName")}
               />
             </label>
             <label className="text-sm font-semibold">
@@ -134,12 +134,12 @@ function ComptePage() {
               />
             </label>
             {phone && !isReachablePhone(phone) ? (
-              <p className="text-sm text-price">Ce numéro n’ouvrira pas WhatsApp. Il faut +243 et 9 chiffres.</p>
+              <p className="text-sm text-price">{tr("badPhone")}</p>
             ) : null}
             <button type="submit" className="h-11 rounded-xl bg-soft font-semibold text-primary">
               {savedProfile ? tr("acctSaved") : tr("acctSave")}
             </button>
-            <p className="text-xs text-muted">Sert à préremplir vos annonces. Rien n’est envoyé.</p>
+            <p className="text-xs text-muted">{tr("profileHint")}</p>
           </form>
 
           <h2 className="mt-6 text-lg font-semibold">{tr("acctSettings")}</h2>
@@ -162,16 +162,16 @@ function ComptePage() {
             ))}
           </ul>
 
-          <h2 className="mt-6 text-lg font-semibold">Aperçu</h2>
+          <h2 className="mt-6 text-lg font-semibold">{tr("preview")}</h2>
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <Stat n={waiting} label="Discussions en cours" />
-            <Stat n={mine.length} label="Annonces en ligne" />
-            <Stat n={renew.length} label="À renouveler" />
-            <Stat n={offers.length} label="Offres envoyées" />
+            <Stat n={waiting} label={tr("talksNow")} />
+            <Stat n={mine.length} label={tr("adsOnline")} />
+            <Stat n={renew.length} label={tr("toRenew")} />
+            <Stat n={offers.length} label={tr("offersSent")} />
           </div>
-          <h2 className="mt-6 text-lg font-semibold">Discussions</h2>
+          <h2 className="mt-6 text-lg font-semibold">{tr("talks")}</h2>
           {threads.length === 0 ? (
-            <p className="mt-2 text-sm text-muted">Aucune. Ouvrez une annonce, choisissez une phrase, envoyez.</p>
+            <p className="mt-2 text-sm text-muted">{tr("noneTalk")}</p>
           ) : (
             <ul className="mt-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper">
               {threads.map((t) => {
@@ -180,8 +180,8 @@ function ComptePage() {
                 return (
                   <li key={t.id}>
                     <Link to="/messages" search={{ t: t.id, d: "" }} className="block p-3">
-                      <span className="block font-semibold">{listing?.title ?? "Annonce retirée"}</span>
-                      <span className="line-clamp-2 text-sm text-muted">{last?.text ?? "Aucune phrase envoyée"}</span>
+                      <span className="block font-semibold">{listing?.title ?? tr("adRemoved")}</span>
+                      <span className="line-clamp-2 text-sm text-muted">{last?.text ?? tr("noLineSent")}</span>
                     </Link>
                   </li>
                 );
@@ -189,18 +189,18 @@ function ComptePage() {
             </ul>
           )}
           <Link to="/messages" search={inbox} className="mt-3 inline-flex h-11 items-center font-semibold text-primary">
-            Ouvrir Messages
+            {tr("openMessages")}
           </Link>
           {offers.length > 0 ? (
             <>
-              <h2 className="mt-6 text-lg font-semibold">Offres envoyées</h2>
+              <h2 className="mt-6 text-lg font-semibold">{tr("offersSent")}</h2>
               <ul className="mt-2 space-y-2">
                 {offers.slice(0, 5).map((o) => {
                   const listing = all.find((l) => l.id === o.listingId);
                   return (
                     <li key={o.id} className="rounded-xl border border-line bg-paper p-3 text-sm">
                       <span className="font-semibold">{formatMoney(o.amount, o.currency)}</span>
-                      <span className="text-muted"> · {listing?.title ?? "Annonce"}</span>
+                      <span className="text-muted"> · {listing?.title ?? tr("adRemoved")}</span>
                       {o.note ? <span className="mt-1 block text-muted">{o.note}</span> : null}
                     </li>
                   );
@@ -208,13 +208,13 @@ function ComptePage() {
               </ul>
             </>
           ) : null}
-          <h2 className="mt-6 text-lg font-semibold">Performances</h2>
-          <p className="text-sm text-muted">Comptées sur cet appareil. Rien n’est gonflé.</p>
+          <h2 className="mt-6 text-lg font-semibold">{tr("performance")}</h2>
+          <p className="text-sm text-muted">{tr("countedHere")}</p>
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <Stat n={clicks} label="Ouvertures de vos annonces" />
-            <Stat n={keeps} label="Enregistrements" />
-            <Stat n={shared} label="Partages" />
-            <Stat n={fans} label="Abonnés au profil" />
+            <Stat n={clicks} label={tr("opens")} />
+            <Stat n={keeps} label={tr("saves")} />
+            <Stat n={shared} label={tr("sharesN")} />
+            <Stat n={fans} label={tr("followers")} />
           </div>
         </div>
       ) : null}
@@ -240,7 +240,7 @@ function ComptePage() {
                   <ListingCard listing={l} />
                   <p className="mt-2 text-xs text-muted" suppressHydrationWarning>
                     {ago(l.postedAt)}
-                    {Date.now() - l.postedAt > WEEK ? " · à renouveler" : ""}
+                    {Date.now() - l.postedAt > WEEK ? ` · ${tr("toRenew")}` : ""}
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Link
@@ -248,7 +248,7 @@ function ComptePage() {
                       search={{ id: l.id }}
                       className="inline-flex h-10 flex-1 items-center justify-center rounded-xl bg-soft text-sm font-semibold text-primary"
                     >
-                      Modifier
+                      {tr("edit")}
                     </Link>
                     <button
                       type="button"
@@ -258,7 +258,7 @@ function ComptePage() {
                         setRenewed(l.id);
                       }}
                     >
-                      {renewed === l.id ? "Renouvelée" : "Renouveler"}
+                      {renewed === l.id ? tr("renewed") : tr("renew")}
                     </button>
                     {confirmId === l.id ? (
                       <button
@@ -269,7 +269,7 @@ function ComptePage() {
                           setConfirmId(null);
                         }}
                       >
-                        Confirmer
+                        {tr("confirm")}
                       </button>
                     ) : (
                       <button
@@ -277,7 +277,7 @@ function ComptePage() {
                         className="h-10 flex-1 rounded-xl text-sm font-semibold text-price"
                         onClick={() => setConfirmId(l.id)}
                       >
-                        Retirer
+                        {tr("remove")}
                       </button>
                     )}
                   </div>
@@ -290,32 +290,32 @@ function ComptePage() {
 
       {tab === "stats" ? (
         <div className="mt-5">
-          <h2 className="text-lg font-semibold">Statistiques</h2>
+          <h2 className="text-lg font-semibold">{tr("stats")}</h2>
           <ul className="mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper">
-            <Row icon={<Eye size={18} />} n={clicks} label="clics sur l’annonce" />
-            <Row icon={<Bookmark size={18} />} n={keeps} label="enregistrements" />
-            <Row icon={<Share2 size={18} />} n={shared} label="partages" />
-            <Row icon={<Users size={18} />} n={fans} label="abonnés du profil" />
-            <Row icon={<Tag size={18} />} n={mine.length} label="en ligne" />
-            <Row icon={<MessageCircle size={18} />} n={waiting} label="discussions" />
+            <Row icon={<Eye size={18} />} n={clicks} label={tr("opens")} />
+            <Row icon={<Bookmark size={18} />} n={keeps} label={tr("saves")} />
+            <Row icon={<Share2 size={18} />} n={shared} label={tr("sharesN")} />
+            <Row icon={<Users size={18} />} n={fans} label={tr("followers")} />
+            <Row icon={<Tag size={18} />} n={mine.length} label={tr("adsOnline")} />
+            <Row icon={<MessageCircle size={18} />} n={waiting} label={tr("talks")} />
           </ul>
           <Link to="/" className="mt-4 flex h-12 items-center justify-center rounded-xl bg-mist font-semibold">
-            Voir les annonces
+            {tr("seeAds")}
           </Link>
         </div>
       ) : null}
 
       {tab === "suivis" ? (
         <div className="mt-5">
-          <h2 className="text-lg font-semibold">Vendeurs suivis</h2>
+          <h2 className="text-lg font-semibold">{tr("favSellers")}</h2>
           {followedSellers.length === 0 ? (
-            <p className="mt-2 text-sm text-muted">Le bouton Suivre, sur une annonce, range le vendeur ici.</p>
+            <p className="mt-2 text-sm text-muted">{tr("favSellersHint")}</p>
           ) : (
             <ul className="mt-2 space-y-2">
               {followedSellers.map((s) => (
                 <li key={s.id} className="rounded-xl border border-line bg-paper p-3">
                   <p className="font-semibold">{s.name}</p>
-                  <p className="text-sm text-muted">{s.kind === "professionnel" ? "Professionnel" : "Particulier"}</p>
+                  <p className="text-sm text-muted">{s.kind === "professionnel" ? tr("pro") : tr("individual")}</p>
                 </li>
               ))}
             </ul>
@@ -329,9 +329,9 @@ function ComptePage() {
               ))}
             </ul>
           ) : null}
-          <h2 className="mt-6 text-lg font-semibold">Annonces masquées</h2>
+          <h2 className="mt-6 text-lg font-semibold">{tr("hiddenAds")}</h2>
           {masked.length === 0 ? (
-            <p className="mt-2 text-sm text-muted">Plus, sur une annonce, puis Signaler et masquer. Vous pouvez revenir en arrière.</p>
+            <p className="mt-2 text-sm text-muted">{tr("hiddenHint")}</p>
           ) : (
             <ul className="mt-2 space-y-2">
               {masked.map((l) => (
@@ -345,7 +345,7 @@ function ComptePage() {
                     className="h-10 shrink-0 rounded-xl bg-soft px-3 text-sm font-semibold text-primary"
                     onClick={() => unhideListing(l.id)}
                   >
-                    Réafficher
+                    {tr("showAgain")}
                   </button>
                 </li>
               ))}

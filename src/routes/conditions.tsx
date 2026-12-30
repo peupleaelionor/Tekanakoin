@@ -1,19 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/market/shell";
+import { useI18n } from "@/lib/market/i18n";
 
 export const Route = createFileRoute("/conditions")({ component: ConditionsPage });
 
 function ConditionsPage() {
+  const { tr } = useI18n();
   return (
     <AppShell>
-      <h1 className="mt-4 text-2xl font-semibold">Conditions</h1>
+      <h1 className="mt-4 text-2xl font-semibold">{tr("terms")}</h1>
       <ul className="mt-4 space-y-3 text-sm">
-        <li>Vous êtes responsable de ce que vous publiez : le bien, le prix, les photos, le lieu.</li>
-        <li>Tekanakoin n’est pas partie au marché. L’argent va du client au vendeur, pas par ici.</li>
-        <li>Pas d’acompte exigé avant que l’acheteur ait vu le bien, le véhicule ou le lieu.</li>
-        <li>Interdit : arnaque, bien volé, faux papiers, frais pour postuler, demande de code PIN.</li>
-        <li>Une annonce signalée peut être masquée sur l’appareil de celui qui signale.</li>
-        <li>Le taux entre dollar et franc affiché est indicatif. Ce n’est pas le cours de la banque centrale.</li>
+        <li>{tr("terms1")}</li>
+        <li>{tr("terms2")}</li>
+        <li>{tr("terms3")}</li>
+        <li>{tr("terms4")}</li>
+        <li>{tr("terms5")}</li>
+        <li>{tr("terms6")}</li>
       </ul>
     </AppShell>
   );

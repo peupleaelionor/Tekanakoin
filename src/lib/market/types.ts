@@ -3,6 +3,7 @@ export type SellerKind = "particulier" | "professionnel";
 export type Condition = "Neuf" | "Comme neuf" | "Bon état" | "À réviser";
 export type PayMethod = "place" | "airtel" | "orange" | "mpesa";
 export type Badge = "Nouveau" | "Urgent" | "Pro" | "Livraison";
+export type ReportReason = "scam" | "sold" | "photo";
 export type Profile = { name: string; phone: string };
 
 export type Seller = {
@@ -70,6 +71,7 @@ export type MarketData = {
   saved: string[];
   follows: string[];
   hidden: string[];
+  reports: { id: string; reason: ReportReason; at: number }[];
   alerts: AlertItem[];
   offers: Offer[];
   threads: Thread[];

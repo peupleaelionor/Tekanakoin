@@ -5,7 +5,7 @@ import { AppShell } from "@/components/market/shell";
 import { PromptChips } from "@/components/market/prompts";
 import { LISTINGS } from "@/lib/market/data";
 import { ago } from "@/lib/market/format";
-import { useI18n } from "@/lib/market/i18n";
+import { useI18n, type Lang } from "@/lib/market/i18n";
 import { draftWarning, messagePrompts } from "@/lib/market/prompts";
 import { sendMessage, useMarket } from "@/lib/market/store";
 import type { Listing } from "@/lib/market/types";
@@ -140,11 +140,11 @@ function ThreadView({
   messages: { id: string; text: string; at: number }[];
   text: string;
   setText: (v: string) => void;
-  lang: string;
+  lang: Lang;
 }) {
   const { tr } = useI18n();
-  const prompts = listing ? messagePrompts(listing) : [];
-  const warn = draftWarning(text);
+  const prompts = listing ? messagePrompts(listing, lang) : [];
+  const warn = draftWarning(text, lang);
   const locale = lang === "en" ? "en" : "fr";
   return (
     <div>

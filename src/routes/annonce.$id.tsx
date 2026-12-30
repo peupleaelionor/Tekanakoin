@@ -14,8 +14,9 @@ import { AppShell } from "@/components/market/shell";
 import { ListingCard, PriceBlock } from "@/components/market/cards";
 import { PlaceMap } from "@/components/market/place-map";
 import { PromptChips } from "@/components/market/prompts";
-import { LISTINGS, categoryChecks, categoryLabel } from "@/lib/market/data";
-import { PAY_LABEL, ago, formatMoney, formatPhone, isReachablePhone, otherMoney, phoneLine, waDigits } from "@/lib/market/format";
+import { LISTINGS } from "@/lib/market/data";
+import { ago, formatMoney, formatPhone, isReachablePhone, otherMoney, phoneLine, waDigits } from "@/lib/market/format";
+import { badgeLabel, phrase, safetyLines, useI18n, type Key } from "@/lib/market/i18n";
 import { osmHref, placeFor, placeLabel, sameNeighborhood } from "@/lib/market/places";
 import { draftWarning, messagePrompts, offerNotes } from "@/lib/market/prompts";
 import {
@@ -39,8 +40,16 @@ function findListing(id: string, mine: Listing[], hidden: string[]) {
   return [...mine, ...LISTINGS].find((l) => l.id === id);
 }
 
+function stateKey(condition: string): Key {
+  if (condition === "Neuf") return "stateNew";
+  if (condition === "Comme neuf") return "stateLike";
+  if (condition === "À réviser") return "stateFix";
+  return "stateGood";
+}
+
 function AnnoncePage() {
   const { id } = Route.useParams();
+  const { tr } = useI18n();
   const mine = useMarket((s) => s.mine);
   const hidden = useMarket((s) => s.hidden);
   const listing = findListing(id, mine, hidden);
@@ -52,14 +61,8 @@ function AnnoncePage() {
     const masked = hidden.includes(id);
     return (
       <AppShell>
-        <p className="mt-10 text-center font-semibold">
-          {masked ? "Vous avez masqué cette annonce." : "Cette annonce n’est plus en ligne."}
-        </p>
-        <p className="mt-2 text-center text-sm text-muted">
-          {masked
-            ? "Elle a disparu de votre fil, sur cet appareil seulement."
-            : "Elle n’est pas dans le marché, ou elle a été retirée."}
-        </p>
+        <p className="mt-10 text-center font-semibold">{masked ? tr("masked") : tr("gone")}</p>
+        <p className="mt-2 text-center text-sm text-muted">{masked ? tr("maskedHint") : tr("goneHint")}</p>
         <div className="mt-4 flex flex-wrap justify-center gap-3">
           {masked ? (
             <button
@@ -67,11 +70,11 @@ function AnnoncePage() {
               onClick={() => unhideListing(id)}
               className="h-11 rounded-xl bg-primary px-4 font-semibold text-on-primary"
             >
-              Réafficher
+              {tr("showAgain")}
             </button>
           ) : null}
           <Link to="/" className="inline-flex h-11 items-center font-semibold text-primary">
-            Retour aux annonces
+            {tr("backAds")}
           </Link>
         </div>
       </AppShell>
@@ -82,12 +85,14 @@ function AnnoncePage() {
 }
 
 function Detail({ listing }: { listing: Listing }) {
+  const { tr, lang } = useI18n();
   const saved = useMarket((s) => s.saved.includes(listing.id));
   const followed = useMarket((s) => s.follows.includes(listing.seller.id));
   const hidden = useMarket((s) => s.hidden);
   const [offerOpen, setOfferOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [hideAsk, setHideAsk] = useState(false);
+  const [reason, setReason] = useState<"scam" | "sold" | "photo">("scam");
   const [note, setNote] = useState("");
   const [amount, setAmount] = useState(listing.price != null ? String(listing.price) : "");
   const [draft, setDraft] = useState("");
@@ -96,8 +101,8 @@ function Detail({ listing }: { listing: Listing }) {
   const [shareOpen, setShareOpen] = useState(false);
   const [qr, setQr] = useState("");
   const line = phoneLine(listing.seller.phone);
-  const prompts = messagePrompts(listing);
-  const notes = offerNotes(listing);
+  const prompts = messagePrompts(listing, lang);
+  const notes = offerNotes(listing, lang);
   const pool = [...useMarket((s) => s.mine), ...LISTINGS].filter((l) => !hidden.includes(l.id));
   const others = pool.filter((l) => l.category === listing.category && l.id !== listing.id);
   const around = pool.filter((l) => sameNeighborhood(listing, l)).slice(0, 4);
@@ -124,19 +129,19 @@ function Detail({ listing }: { listing: Listing }) {
       try {
         await navigator.share({ title: listing.title, text, url });
         recordShare(listing.id);
-        setFlash("Partage envoyé.");
+        setFlash(tr("shareSent"));
         return;
       } catch {
-        setFlash("Partage annulé.");
+        setFlash(tr("shareCancel"));
         return;
       }
     }
     try {
       await navigator.clipboard.writeText(url);
       recordShare(listing.id);
-      setFlash("Lien copié.");
+      setFlash(tr("linkCopied"));
     } catch {
-      setFlash("Copiez le lien depuis la barre d’adresse.");
+      setFlash(tr("copyBar"));
     }
   }
 
@@ -146,7 +151,7 @@ function Detail({ listing }: { listing: Listing }) {
       category: listing.category,
       province: listing.province,
     });
-    setFlash(added ? "Alerte enregistrée. Elle est dans Notifications." : "Cette alerte est déjà dans Notifications.");
+    setFlash(added ? tr("alertOn") : tr("alertHave"));
   }
 
   return (
@@ -159,7 +164,7 @@ function Detail({ listing }: { listing: Listing }) {
             else void navigate({ to: "/" });
           }}
           className="flex size-11 items-center justify-center rounded-full bg-paper"
-          aria-label="Retour"
+          aria-label={tr("back")}
         >
           <ChevronLeft />
         </button>
@@ -168,7 +173,7 @@ function Detail({ listing }: { listing: Listing }) {
           className="h-11 rounded-full bg-paper px-4 text-sm font-semibold"
           onClick={() => setHideAsk(true)}
         >
-          Plus
+          {tr("more")}
         </button>
       </div>
 
@@ -177,11 +182,11 @@ function Detail({ listing }: { listing: Listing }) {
       <div className="mt-4 flex flex-wrap gap-2">
         {listing.badges.map((b) => (
           <span key={b} className="rounded-md bg-sun px-2 py-0.5 text-xs font-bold text-ink">
-            {b}
+            {badgeLabel(lang, b)}
           </span>
         ))}
         <span className="rounded-md bg-soft px-2 py-0.5 text-xs font-semibold text-primary">
-          {categoryLabel(listing.category)}
+          {tr(`cat_${listing.category}` as Key)}
         </span>
       </div>
 
@@ -190,24 +195,24 @@ function Detail({ listing }: { listing: Listing }) {
         <PriceBlock listing={listing} size="hero" />
         {other ? (
           <p className="mt-1 text-sm text-muted">
-            environ {formatMoney(other.amount, other.currency)} · taux indicatif, pas le cours de la banque
+            {phrase(lang, "approxRate", { money: formatMoney(other.amount, other.currency) })}
           </p>
         ) : (
-          <p className="mt-1 text-sm text-muted">Le vendeur donne le prix après visite.</p>
+          <p className="mt-1 text-sm text-muted">{tr("priceAfter")}</p>
         )}
         {listing.negotiable && listing.price != null ? (
-          <p className="text-sm font-medium text-ink">À discuter légèrement</p>
+          <p className="text-sm font-medium text-ink">{tr("talkABit")}</p>
         ) : null}
       </div>
 
       <section className="mt-4">
         <div className="mb-2 flex items-end justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold">Sur la carte</h2>
+            <h2 className="text-lg font-semibold">{tr("onMap")}</h2>
             <p className="text-sm text-muted">{placeLabel(listing)}</p>
           </div>
           <a className="shrink-0 text-sm font-semibold text-primary" href={osmHref(spot)} target="_blank" rel="noreferrer">
-            Agrandir
+            {tr("enlarge")}
           </a>
         </div>
         <PlaceMap
@@ -223,13 +228,11 @@ function Detail({ listing }: { listing: Listing }) {
           ]}
         />
         <p className="mt-2 text-xs text-muted">
-          {spot.precision === "ville"
-            ? "La commune n’est pas précisée. Le point est dans la ville. Le rendez-vous se fixe avec le vendeur."
-            : "Point dans le quartier, pas l’adresse de la porte. Le rendez-vous se fixe avec le vendeur."}
+          {spot.precision === "ville" ? tr("pinCity") : tr("pinArea")}
         </p>
       </section>
       <p className="mt-1 text-xs text-muted" suppressHydrationWarning>
-        {ago(listing.postedAt)} · {listing.condition}
+        {ago(listing.postedAt)} · {tr(stateKey(listing.condition))}
       </p>
 
       <button
@@ -240,19 +243,19 @@ function Detail({ listing }: { listing: Listing }) {
         }}
         className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary font-semibold text-on-primary"
       >
-        <MessageCircle size={18} /> Contacter
+        <MessageCircle size={18} /> {tr("contact")}
       </button>
 
       <div className="mt-4 grid grid-cols-4 gap-2 text-center">
-        <Round icon={<Bell size={18} />} label="Alerte" onClick={alertMe} />
-        <Round icon={<MessageCircle size={18} />} label="Offre" onClick={() => { setBlock(""); setOfferOpen(true); }} />
-        <Round icon={<Share2 size={18} />} label="Partager" onClick={() => void openShare()} />
+        <Round icon={<Bell size={18} />} label={tr("alertBtn")} onClick={alertMe} />
+        <Round icon={<MessageCircle size={18} />} label={tr("offerBtn")} onClick={() => { setBlock(""); setOfferOpen(true); }} />
+        <Round icon={<Share2 size={18} />} label={tr("shareBtn")} onClick={() => void openShare()} />
         <Round
           icon={<Bookmark size={18} className={saved ? "fill-primary text-primary" : ""} />}
-          label={saved ? "Gardée" : "Garder"}
+          label={saved ? tr("kept") : tr("keep")}
           onClick={() => {
             toggleSave(listing.id);
-            setFlash(saved ? "Retirée des favoris." : "Enregistrée dans Favoris.");
+            setFlash(saved ? tr("unsavedFlash") : tr("savedFlash"));
           }}
         />
       </div>
@@ -264,24 +267,24 @@ function Detail({ listing }: { listing: Listing }) {
 
       <section className="mt-5 rounded-2xl border border-line bg-soft p-4">
         <p className="flex items-center gap-2 font-display font-semibold text-primary">
-          <ShieldCheck size={18} /> Avant de payer
+          <ShieldCheck size={18} /> {tr("beforePay")}
         </p>
         <ul className="mt-2 space-y-1 text-sm">
-          {categoryChecks(listing.category).map((line) => (
+          {safetyLines(lang, listing.category).map((line) => (
             <li key={line}>{line}</li>
           ))}
-          <li>Tekanakoin ne prend pas l’argent. Sur place, ou mobile money une fois le bien vu.</li>
+          <li>{tr("siteTakesNone")}</li>
         </ul>
       </section>
 
       <section className="mt-6">
-        <h2 className="text-lg font-semibold">Description</h2>
+        <h2 className="text-lg font-semibold">{tr("description")}</h2>
         <p className="mt-2 whitespace-pre-line text-sm">{listing.description}</p>
       </section>
 
       {listing.details && listing.details.length > 0 ? (
         <section className="mt-6">
-          <h2 className="text-lg font-semibold">Détails</h2>
+          <h2 className="text-lg font-semibold">{tr("details")}</h2>
           <dl className="mt-2 divide-y divide-line rounded-xl border border-line bg-paper">
             {listing.details.map((d) => (
               <div key={d.label} className="flex items-start justify-between gap-4 px-4 py-3 text-sm">
@@ -294,7 +297,7 @@ function Detail({ listing }: { listing: Listing }) {
       ) : null}
 
       <section className="mt-6 rounded-2xl border border-line bg-paper p-4">
-        <h2 className="text-lg font-semibold">Vendeur</h2>
+        <h2 className="text-lg font-semibold">{tr("seller")}</h2>
         <div className="mt-3 flex items-center gap-3">
           <span className="flex size-12 items-center justify-center rounded-full bg-soft font-display text-lg font-bold text-primary">
             {listing.seller.name.slice(0, 1)}
@@ -302,7 +305,7 @@ function Detail({ listing }: { listing: Listing }) {
           <div className="min-w-0 flex-1">
             <p className="font-semibold">{listing.seller.name}</p>
             <p className="text-sm text-muted">
-              {listing.seller.kind === "professionnel" ? "Professionnel" : "Particulier"}
+              {listing.seller.kind === "professionnel" ? tr("pro") : tr("individual")}
               {" · "}
               {listing.area === listing.province ? listing.province : listing.area}
             </p>
@@ -311,17 +314,17 @@ function Detail({ listing }: { listing: Listing }) {
             type="button"
             onClick={() => {
               toggleFollow(listing.seller.id);
-              setFlash(followed ? "Vous ne suivez plus ce vendeur." : "Vendeur suivi. Retrouvez-le dans Compte.");
+              setFlash(followed ? tr("unfollowedFlash") : tr("followedFlash"));
             }}
             className="h-10 rounded-full border border-line px-4 text-sm font-semibold"
           >
-            {followed ? "Suivi" : "Suivre"}
+            {followed ? tr("followedBtn") : tr("followBtn")}
           </button>
         </div>
         <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-mist px-3 py-3">
           <div className="min-w-0">
             <p className="flex items-center gap-1 text-xs text-muted">
-              <Phone size={14} /> Téléphone
+              <Phone size={14} /> {tr("phone")}
             </p>
             <p className="font-display text-lg font-semibold tracking-wide">{formatPhone(listing.seller.phone)}</p>
             {line ? (
@@ -330,7 +333,7 @@ function Detail({ listing }: { listing: Listing }) {
               </p>
             ) : null}
             <p className="text-xs text-muted">
-              {reachable ? "Appel et WhatsApp." : "Écrivez dans Tekanakoin. Ce numéro n’ouvre pas WhatsApp."}
+              {reachable ? tr("callWa") : tr("writeHere")}
             </p>
           </div>
           <button
@@ -339,30 +342,30 @@ function Detail({ listing }: { listing: Listing }) {
             onClick={() => {
               const shown = formatPhone(listing.seller.phone);
               void navigator.clipboard.writeText(shown).then(
-                () => setFlash("Numéro copié."),
+                () => setFlash(tr("copied")),
                 () => setFlash(shown),
               );
             }}
           >
-            Copier
+            {tr("copy")}
           </button>
         </div>
       </section>
 
       <section className="mt-6">
-        <h2 className="text-lg font-semibold">Règlement</h2>
-        <p className="mt-1 text-sm text-muted">Entre vous et le vendeur. Rien ne transite par Tekanakoin.</p>
+        <h2 className="text-lg font-semibold">{tr("paySection")}</h2>
+        <p className="mt-1 text-sm text-muted">{tr("payHint")}</p>
         <div className="mt-2 flex flex-wrap gap-2">
           {listing.pay.map((p) => (
             <span key={p} className="rounded-full border border-line bg-paper px-3 py-1 text-sm font-medium">
-              {PAY_LABEL[p]}
+              {tr(p === "place" ? "payPlace" : p === "airtel" ? "payAirtel" : p === "orange" ? "payOrange" : "payMpesa")}
             </span>
           ))}
         </div>
       </section>
 
       <section className="mt-6">
-        <h2 className="text-lg font-semibold">Recherches proches</h2>
+        <h2 className="text-lg font-semibold">{tr("nearSearch")}</h2>
         <div className="mt-2 flex flex-wrap gap-2">
           {listing.similar.map((s) => (
             <Link
@@ -379,7 +382,7 @@ function Detail({ listing }: { listing: Listing }) {
 
       {around.length > 0 ? (
         <section className="mt-6">
-          <h2 className="text-lg font-semibold">Dans le quartier</h2>
+          <h2 className="text-lg font-semibold">{tr("inArea")}</h2>
           <p className="mt-1 text-sm text-muted">{placeFor(around[0]).name}</p>
           <ul className="mt-3 grid grid-cols-2 gap-3">
             {around.map((l) => (
@@ -393,7 +396,7 @@ function Detail({ listing }: { listing: Listing }) {
 
       {others.length > 0 ? (
         <section className="mt-6">
-          <h2 className="text-lg font-semibold">Dans la même catégorie</h2>
+          <h2 className="text-lg font-semibold">{tr("sameCat")}</h2>
           <ul className="mt-3 grid grid-cols-2 gap-3">
             {others.slice(0, 4).map((l) => (
               <li key={l.id}>
@@ -405,41 +408,41 @@ function Detail({ listing }: { listing: Listing }) {
       ) : null}
 
       {shareOpen ? (
-        <Sheet onClose={() => setShareOpen(false)} title="Partager l’annonce">
-          {qr ? <img src={qr} alt="QR code de l’annonce" className="mx-auto size-52 rounded-xl border border-line bg-paper" /> : null}
-          <p className="mt-3 text-center text-sm text-muted">
-            Montrez le code au marché, ou envoyez le lien. Il ouvre cette annonce.
-          </p>
+        <Sheet onClose={() => setShareOpen(false)} title={tr("shareTitle")}>
+          {qr ? <img src={qr} alt="" className="mx-auto size-52 rounded-xl border border-line bg-paper" /> : null}
+          <p className="mt-3 text-center text-sm text-muted">{tr("shareHint")}</p>
           <div className="mt-4 grid gap-2">
             <button type="button" className="h-12 rounded-xl bg-primary font-semibold text-on-primary" onClick={() => void share()}>
-              Envoyer le lien
+              {tr("sendLink")}
             </button>
             <button
               type="button"
               className="h-12 rounded-xl border border-line font-semibold"
               onClick={() => {
                 void navigator.clipboard.writeText(window.location.href).then(
-                  () => setFlash("Lien copié."),
+                  () => setFlash(tr("linkCopied")),
                   () => setFlash(window.location.href),
                 );
                 recordShare(listing.id);
               }}
             >
-              Copier le lien
+              {tr("copyLink")}
             </button>
           </div>
         </Sheet>
       ) : null}
 
       {contactOpen ? (
-        <Sheet onClose={() => setContactOpen(false)} title="Contacter">
+        <Sheet onClose={() => setContactOpen(false)} title={tr("contact")}>
           <p className="font-display text-lg font-semibold">{formatPhone(listing.seller.phone)}</p>
-          <p className="text-sm text-muted">Écrire à {listing.seller.name}. Rien ne part avant l’envoi.</p>
+          <p className="text-sm text-muted">
+            {phrase(lang, "writeTo", { name: listing.seller.name })} {tr("nothingLeaves")}
+          </p>
           <div className="mt-3">
             <PromptChips prompts={prompts} current={draft} onPick={setDraft} />
           </div>
           <label className="mt-3 block text-sm font-semibold">
-            Votre texte
+            {tr("yourText")}
             <textarea
               value={draft}
               onChange={(e) => {
@@ -448,25 +451,25 @@ function Detail({ listing }: { listing: Listing }) {
               }}
               rows={3}
               className="mt-1 w-full rounded-xl border border-line p-3 text-base"
-              placeholder="Ou écrivez le vôtre."
+              placeholder={tr("orWrite")}
             />
           </label>
           <div className="mt-4 grid gap-2">
             {reachable ? (
               <a
                 className="flex h-12 items-center justify-center rounded-xl bg-primary font-semibold text-on-primary"
-                href={`https://wa.me/${waDigits(listing.seller.phone)}?text=${encodeURIComponent(draft.trim() || `Bonjour, je vous écris depuis Tekanakoin pour : ${listing.title}`)}`}
+                href={`https://wa.me/${waDigits(listing.seller.phone)}?text=${encodeURIComponent(draft.trim() || phrase(lang, "waHello", { title: listing.title }))}`}
                 target="_blank"
                 rel="noreferrer"
               >
-                Ouvrir WhatsApp
+                {tr("openWa")}
               </a>
             ) : null}
             <button
               type="button"
               className={`h-12 rounded-xl font-semibold ${reachable ? "border border-line bg-paper text-ink" : "bg-primary text-on-primary"}`}
               onClick={() => {
-                const warn = draftWarning(draft);
+                const warn = draftWarning(draft, lang);
                 if (warn) {
                   setBlock(warn);
                   return;
@@ -476,52 +479,65 @@ function Detail({ listing }: { listing: Listing }) {
                 void navigate({ to: "/messages", search: { t: tid, d: draft.trim() } });
               }}
             >
-              Continuer dans Messages
+              {tr("stayMessages")}
             </button>
           </div>
           {block ? <p className="mt-3 text-sm font-semibold text-price">{block}</p> : null}
-          <p className="mt-3 text-xs text-muted">
-            Lieu public. Payez quand vous voyez l’article. Jamais de code PIN.
-          </p>
+          <p className="mt-3 text-xs text-muted">{tr("meetSafe")}</p>
         </Sheet>
       ) : null}
 
       {hideAsk ? (
-        <Sheet onClose={() => setHideAsk(false)} title="Signaler et masquer">
-          <p className="text-sm">
-            L’annonce disparaît de votre fil, sur cet appareil. Ce n’est pas un signalement envoyé à un
-            modérateur : il n’y a pas de file d’attente inventée.
-          </p>
+        <Sheet onClose={() => setHideAsk(false)} title={tr("reportTitle")}>
+          <p className="text-sm">{tr("reportLead")}</p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {(
+              [
+                ["scam", "reasonScam"],
+                ["sold", "reasonSold"],
+                ["photo", "reasonPhoto"],
+              ] as const
+            ).map(([id, key]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setReason(id)}
+                className={`h-11 rounded-full px-2 text-xs font-semibold ${reason === id ? "bg-primary text-on-primary" : "bg-mist text-ink"}`}
+              >
+                {tr(key)}
+              </button>
+            ))}
+          </div>
           <div className="mt-4 grid grid-cols-2 gap-2">
             <button type="button" onClick={() => setHideAsk(false)} className="h-12 rounded-xl bg-mist font-semibold">
-              Annuler
+              {tr("cancel")}
             </button>
             <button
               type="button"
               onClick={() => {
-                hideListing(listing.id);
+                hideListing(listing.id, reason);
                 setHideAsk(false);
               }}
               className="h-12 rounded-xl bg-price font-semibold text-on-primary"
             >
-              Masquer
+              {tr("hide")}
             </button>
           </div>
         </Sheet>
       ) : null}
 
       {offerOpen ? (
-        <Sheet onClose={() => setOfferOpen(false)} title="Envoyer une offre">
+        <Sheet onClose={() => setOfferOpen(false)} title={tr("offerTitle")}>
           <form
             className="grid gap-3"
             onSubmit={(e) => {
               e.preventDefault();
               const value = Number(amount);
               if (!Number.isFinite(value) || value <= 0) {
-                setBlock("Indiquez un montant supérieur à zéro.");
+                setBlock(tr("needAmount"));
                 return;
               }
-              const warn = draftWarning(note);
+              const warn = draftWarning(note, lang);
               if (warn) {
                 setBlock(warn);
                 return;
@@ -533,7 +549,7 @@ function Detail({ listing }: { listing: Listing }) {
             }}
           >
             <label className="text-sm font-semibold">
-              Montant ({listing.currency === "USD" ? "$" : "FC"})
+              {tr("amount")} ({listing.currency === "USD" ? "$" : "FC"})
               <input
                 name="amount"
                 inputMode="numeric"
@@ -550,19 +566,19 @@ function Detail({ listing }: { listing: Listing }) {
                   className="h-10 rounded-full bg-mist px-3 text-sm font-semibold"
                   onClick={() => setAmount(String(listing.price))}
                 >
-                  Prix affiché
+                  {tr("shownPrice")}
                 </button>
                 <button
                   type="button"
                   className="h-10 rounded-full bg-mist px-3 text-sm font-semibold"
                   onClick={() => setAmount(String(Math.max(1, Math.round((listing.price ?? 0) * 0.9))))}
                 >
-                  Moins 10 %
+                  {tr("less10")}
                 </button>
               </div>
             ) : null}
             <label className="text-sm font-semibold">
-              Message
+              {tr("message")}
               <textarea
                 value={note}
                 onChange={(e) => {
@@ -571,13 +587,13 @@ function Detail({ listing }: { listing: Listing }) {
                 }}
                 rows={3}
                 className="mt-1 w-full rounded-xl border border-line p-3 text-base"
-                placeholder="Je peux passer aujourd’hui."
+                placeholder={tr("passToday")}
               />
             </label>
             <PromptChips prompts={notes} current={note} onPick={setNote} />
             {block ? <p className="text-sm font-semibold text-price">{block}</p> : null}
             <button type="submit" className="h-12 rounded-xl bg-primary font-semibold text-on-primary">
-              Envoyer l’offre
+              {tr("sendOffer")}
             </button>
           </form>
         </Sheet>
@@ -587,10 +603,11 @@ function Detail({ listing }: { listing: Listing }) {
 }
 
 function Gallery({ photos, title }: { photos: string[]; title: string }) {
+  const { tr } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   if (photos.length === 0) {
-    return <div className="mt-3 flex h-80 items-center justify-center rounded-2xl bg-mist text-sm text-muted">Pas de photo</div>;
+    return <div className="mt-3 flex h-80 items-center justify-center rounded-2xl bg-mist text-sm text-muted">{tr("noPhoto")}</div>;
   }
   return (
     <div className="mt-3">
@@ -652,6 +669,7 @@ function Round({ icon, label, onClick }: { icon: React.ReactNode; label: string;
 }
 
 function Sheet({ title, children, onClose }: { title: string; children: React.ReactNode; onClose: () => void }) {
+  const { tr } = useI18n();
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-primary/40" role="presentation" onClick={onClose}>
       <div
@@ -664,7 +682,7 @@ function Sheet({ title, children, onClose }: { title: string; children: React.Re
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-lg font-semibold">{title}</h2>
           <button type="button" onClick={onClose} className="h-10 px-2 text-sm font-semibold text-muted">
-            Fermer
+            {tr("close")}
           </button>
         </div>
         {children}

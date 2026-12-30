@@ -1,23 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/market/shell";
+import { useI18n } from "@/lib/market/i18n";
 
 export const Route = createFileRoute("/confidentialite")({ component: PrivacyPage });
 
 function PrivacyPage() {
+  const { tr } = useI18n();
   return (
     <AppShell>
-      <h1 className="mt-4 text-2xl font-semibold">Confidentialité</h1>
+      <h1 className="mt-4 text-2xl font-semibold">{tr("privacy")}</h1>
       <div className="mt-4 space-y-3 text-sm">
+        <p>{tr("priv1")}</p>
+        <p>{tr("priv2")}</p>
         <p>
-          Les annonces que vous déposez, vos favoris, vos alertes et vos messages restent sur cet appareil.
-          Ils ne partent pas vers un compte tant que vous n’en ouvrez pas un.
-        </p>
-        <p>
-          Le fil que tout le monde voit est le marché publié par Tekanakoin. Le numéro d’un vendeur sert à
-          le joindre. Ce n’est pas un numéro de MabeleGroup.
-        </p>
-        <p>
-          Pour une question sur vos données : <a className="font-semibold text-primary" href="mailto:contact@mabelegroup.com">contact@mabelegroup.com</a>.
+          {tr("priv3").replace("contact@mabelegroup.com", "")}
+          <a className="font-semibold text-primary" href="mailto:contact@mabelegroup.com">contact@mabelegroup.com</a>.
         </p>
       </div>
     </AppShell>

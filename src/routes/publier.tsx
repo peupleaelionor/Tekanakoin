@@ -46,6 +46,7 @@ const fresh = { id: "" };
 
 function PublierPage() {
   const { id } = Route.useSearch();
+  const { tr } = useI18n();
   const ready = useMarket(() => isMarketReady());
   const mine = useMarket((s) => s.mine);
   const profile = useMarket((s) => s.profile);
@@ -54,7 +55,7 @@ function PublierPage() {
   if (!ready) {
     return (
       <AppShell>
-        <h1 className="mt-4 text-2xl font-semibold">{id ? "Modifier l’annonce" : "Déposer une annonce"}</h1>
+        <h1 className="mt-4 text-2xl font-semibold">{id ? tr("editAd") : tr("newAd")}</h1>
       </AppShell>
     );
   }
@@ -96,7 +97,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
     setError("");
     void Promise.all(files.map(compress))
       .then((urls) => setPhotos((current) => [...current, ...urls.filter(Boolean)].slice(0, 4)))
-      .catch(() => setError("Cette photo n’a pas pu être lue."))
+      .catch(() => setError(tr("errPhoto")))
       .finally(() => setBusy(false));
   }
 
@@ -114,12 +115,12 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           const phone = String(data.get("phone") ?? "").replace(/\s/g, "");
           const priceRaw = String(data.get("price") ?? "");
           const price = priceMode === "place" ? null : Number(priceRaw);
-          if (title.length < 4) return setError("Le titre est trop court.");
-          if (priceMode !== "place" && (!price || price <= 0)) return setError("Indiquez un prix, ou choisissez « prix sur place ».");
-          if (photos.length === 0) return setError("Ajoutez au moins une photo.");
+          if (title.length < 4) return setError(tr("errTitle"));
+          if (priceMode !== "place" && (!price || price <= 0)) return setError(tr("errPrice"));
+          if (photos.length === 0) return setError(tr("errPhotos"));
           const normalized = phone.startsWith("+") ? phone : `+${phone}`;
           if (!isReachablePhone(normalized)) {
-            return setError("Numéro WhatsApp invalide. Écrivez +243 puis 9 chiffres, par exemple +243 81 000 00 00.");
+            return setError(tr("errPhone"));
           }
           const name = String(data.get("name") ?? "").trim() || "Moi";
           const currency = (data.get("currency") as Currency) || "USD";
@@ -174,7 +175,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
                     <img src={src} alt="" className="h-full w-full rounded-2xl object-cover" />
                     <button
                       type="button"
-                      aria-label="Retirer la photo"
+                      aria-label={tr("removePhoto")}
                       onClick={() => setPhotos(photos.filter((_, i) => i !== slot))}
                       className="absolute top-1 right-1 flex size-7 items-center justify-center rounded-full bg-primary text-on-primary"
                     >
@@ -191,12 +192,12 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
                   className="flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-line bg-paper text-primary"
                 >
                   <Camera size={20} />
-                  <span className="text-xs font-semibold">{slot === 0 ? "Ajouter" : slot + 1}</span>
+                  <span className="text-xs font-semibold">{slot === 0 ? tr("addPhoto") : slot + 1}</span>
                 </button>
               );
             })}
           </div>
-          {busy ? <p className="mt-2 text-sm font-semibold text-primary">Préparation des photos…</p> : null}
+          {busy ? <p className="mt-2 text-sm font-semibold text-primary">{tr("preparingPhotos")}</p> : null}
         </div>
 
         <Field label={tr("title")} name="title" placeholder={tr("titlePh")} required defaultValue={existing?.title} />
@@ -335,7 +336,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           <Field
             label={tr("yourName")}
             name="name"
-            placeholder="Prénom"
+            placeholder={tr("firstName")}
             required
             defaultValue={existing?.seller.name ?? profile.name}
           />
