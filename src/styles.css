@@ -41,6 +41,49 @@
   }
 }
 
+.place-map {
+  z-index: 0;
+  background: var(--color-mist);
+}
+.place-map .leaflet-pane,
+.place-map .leaflet-top,
+.place-map .leaflet-bottom {
+  z-index: 1;
+}
+.leaflet-div-icon.tk-pin,
+.leaflet-div-icon.tk-cluster-wrap {
+  background: transparent;
+  border: 0;
+}
+.tk-pin-dot {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 2px;
+  border: 2px solid var(--color-paper);
+  border-radius: 999px;
+  background: var(--color-price);
+  box-shadow: 0 1px 4px rgba(17, 24, 39, 0.35);
+}
+.tk-cluster-wrap {
+  background: transparent;
+  border: 0;
+}
+.tk-cluster {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-paper);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(17, 24, 39, 0.35);
+}
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
