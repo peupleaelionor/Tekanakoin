@@ -1,10 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Camera, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 import { AppShell } from "@/components/market/shell";
 import { BROWSE, CategoryPlate } from "@/components/market/cards";
 import { CATEGORIES, KINSHASA_AREAS, PROVINCES, categoryChecks } from "@/lib/market/data";
-import { isReachablePhone } from "@/lib/market/format";
+import { isReachablePhone, formatMoney } from "@/lib/market/format";
 import { isMarketReady, publishListing, setProfile, useMarket } from "@/lib/market/store";
 import { useI18n, type Key } from "@/lib/market/i18n";
 import type { Condition, Currency, Listing, PayMethod, Profile, SellerKind } from "@/lib/market/types";
@@ -63,10 +63,10 @@ function PublierPage() {
   if (id && !existing) {
     return (
       <AppShell>
-        <h1 className="mt-4 text-2xl font-semibold">Annonce introuvable</h1>
-        <p className="mt-2 text-sm text-muted">Elle n’est pas sur cet appareil. Seules vos annonces se modifient.</p>
+        <h1 className="mt-4 text-2xl font-semibold">{tr("gone")}</h1>
+        <p className="mt-2 text-sm text-muted">{tr("goneHint")}</p>
         <Link to="/publier" search={fresh} className="mt-4 inline-flex h-11 items-center font-semibold text-primary">
-          Déposer une nouvelle annonce
+          {tr("newAd")}
         </Link>
       </AppShell>
     );
@@ -79,6 +79,11 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
   const navigate = useNavigate();
   const [photos, setPhotos] = useState<string[]>(existing?.photos ?? []);
   const [busy, setBusy] = useState(false);
+  const [step, setStep] = useState(1);
+  const [title, setTitle] = useState(existing?.title ?? "");
+  const [priceText, setPriceText] = useState(existing?.price != null ? String(existing.price) : "");
+  const [area, setArea] = useState(existing?.area ?? KINSHASA_AREAS[0] ?? "");
+  const [currency, setCurrency] = useState<Currency>(existing?.currency ?? "USD");
   const [priceMode, setPriceMode] = useState<"ferme" | "souple" | "place">(
     existing == null ? "ferme" : existing.price == null ? "place" : existing.negotiable ? "souple" : "ferme",
   );
@@ -101,10 +106,52 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
       .finally(() => setBusy(false));
   }
 
+  function goNext() {
+    setError("");
+    if (step === 1) {
+      if (photos.length === 0) return setError(tr("errPhotos"));
+      if (title.trim().length < 4) return setError(tr("errTitle"));
+    }
+    if (step === 2) {
+      const price = Number(priceText);
+      if (priceMode !== "place" && !(price > 0)) return setError(tr("errPrice"));
+      if (!area.trim()) return setError(tr("errPlace"));
+    }
+    setStep((current) => Math.min(3, current + 1));
+  }
+
+  const amount = Number(priceText);
+  const shownPrice =
+    priceMode === "place" || !(amount > 0) ? tr("priceTalk") : formatMoney(amount, currency);
+
   return (
     <AppShell>
       <h1 className="mt-4 text-2xl font-semibold">{existing ? tr("editAd") : tr("newAd")}</h1>
       <p className="mt-1 text-sm text-muted">{tr("postLead")}</p>
+      <ol className="mt-4 grid grid-cols-3 gap-2">
+        {(
+          [
+            [1, "stepPhoto"],
+            [2, "stepMoney"],
+            [3, "stepYou"],
+          ] as const
+        ).map(([n, key]) => (
+          <li key={n}>
+            <button
+              type="button"
+              onClick={() => {
+                if (n < step) setStep(n);
+              }}
+              className="w-full text-left"
+            >
+              <span className={`block h-1.5 rounded-full ${step >= n ? "bg-price" : "bg-line"}`} />
+              <span className={`mt-1 block text-xs font-semibold ${step === n ? "text-primary" : "text-muted"}`}>
+                {n}. {tr(key)}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
       <form
         className="mt-5 flex w-full min-w-0 max-w-full flex-col gap-4"
         onSubmit={(e) => {
@@ -152,6 +199,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           void navigate({ to: "/annonce/$id", params: { id: listing.id } });
         }}
       >
+        <div className={step === 1 ? "contents" : "hidden"}>
         <div className="w-full min-w-0">
           <p className="text-sm font-semibold">{tr("photos")}</p>
           <p className="mt-1 text-sm text-muted">{tr("photosHint")}</p>
@@ -200,7 +248,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           {busy ? <p className="mt-2 text-sm font-semibold text-primary">{tr("preparingPhotos")}</p> : null}
         </div>
 
-        <Field label={tr("title")} name="title" placeholder={tr("titlePh")} required defaultValue={existing?.title} />
+        <Field label={tr("title")} name="title" placeholder={tr("titlePh")} value={title} onChange={setTitle} />
         <div>
           <p className="text-sm font-semibold">{tr("category")}</p>
           <div className="mt-2 flex w-full min-w-0 gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -221,6 +269,8 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
             <li key={line}>{line}</li>
           ))}
         </ul>
+        </div>
+        <div className={step === 2 ? "contents" : "hidden"}>
         <div className="grid grid-cols-2 gap-3">
           <Field
             label={tr("price")}
@@ -228,13 +278,15 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
             inputMode="numeric"
             placeholder="15"
             disabled={priceMode === "place"}
-            defaultValue={existing?.price != null ? String(existing.price) : ""}
+            value={priceText}
+            onChange={setPriceText}
           />
           <label className="text-sm font-semibold">
             {tr("currency")}
             <select
               name="currency"
-              defaultValue={existing?.currency ?? "USD"}
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value as Currency)}
               className="mt-1 h-12 w-full rounded-xl border border-line bg-paper px-3"
             >
               <option value="USD">{tr("dollar")}</option>
@@ -302,7 +354,8 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           {province === "Kinshasa" ? (
             <select
               name="area"
-              defaultValue={existing?.province === "Kinshasa" ? existing.area : KINSHASA_AREAS[0]}
+              value={KINSHASA_AREAS.includes(area) ? area : KINSHASA_AREAS[0]}
+              onChange={(e) => setArea(e.target.value)}
               className="mt-1 h-12 w-full rounded-xl border border-line bg-paper px-3"
             >
               {(existing && existing.province === "Kinshasa" && !KINSHASA_AREAS.includes(existing.area)
@@ -315,8 +368,8 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           ) : (
             <input
               name="area"
-              required
-              defaultValue={existing && existing.province !== "Kinshasa" ? existing.area : ""}
+              value={area}
+              onChange={(e) => setArea(e.target.value)}
               placeholder="Goma, Lubumbashi, Matadi…"
               className="mt-1 h-12 w-full rounded-xl border border-line px-3"
             />
@@ -332,12 +385,13 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
             placeholder={tr("descPh")}
           />
         </label>
+        </div>
+        <div className={step === 3 ? "contents" : "hidden"}>
         <div className="grid grid-cols-2 gap-3">
           <Field
             label={tr("yourName")}
             name="name"
             placeholder={tr("firstName")}
-            required
             defaultValue={existing?.seller.name ?? profile.name}
           />
           <label className="text-sm font-semibold">
@@ -356,7 +410,6 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           label={tr("whatsapp")}
           name="phone"
           placeholder="+243 81 000 00 00"
-          required
           defaultValue={existing?.seller.phone ?? profile.phone}
         />
         <div>
@@ -388,14 +441,52 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
             })}
           </div>
         </div>
+        </div>
+        <aside className="flex gap-3 rounded-2xl border border-line bg-paper p-3">
+          {photos[0] ? (
+            <img src={photos[0]} alt="" className="size-16 shrink-0 rounded-xl object-cover" />
+          ) : (
+            <span className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-mist text-primary">
+              <Camera size={20} />
+            </span>
+          )}
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-muted">{tr("preview")}</p>
+            <p className="truncate text-lg font-bold text-price">{shownPrice}</p>
+            <p className="truncate text-sm font-semibold">{title.trim() || tr("titlePh")}</p>
+            <p className="truncate text-xs text-muted">{area ? `${area} · ${province}` : province}</p>
+          </div>
+        </aside>
         {error ? <p className="text-sm font-semibold text-price">{error}</p> : null}
-        <button
-          type="submit"
-          disabled={busy}
-          className="h-12 rounded-xl bg-price font-semibold text-on-primary disabled:opacity-60"
-        >
-          {busy ? tr("preparing") : existing ? tr("save") : tr("publish")}
-        </button>
+        <div className="grid grid-cols-2 gap-2">
+          {step > 1 ? (
+            <button
+              type="button"
+              onClick={() => {
+                setError("");
+                setStep((current) => current - 1);
+              }}
+              className="h-12 rounded-xl bg-paper font-semibold text-primary ring-1 ring-line"
+            >
+              {tr("back")}
+            </button>
+          ) : (
+            <span />
+          )}
+          {step < 3 ? (
+            <button type="button" onClick={goNext} className="h-12 rounded-xl bg-primary font-semibold text-on-primary">
+              {tr("obNext")}
+            </button>
+          ) : (
+            <button
+              type="submit"
+              disabled={busy}
+              className="h-12 rounded-xl bg-price font-semibold text-on-primary disabled:opacity-60"
+            >
+              {busy ? tr("preparing") : existing ? tr("save") : tr("publish")}
+            </button>
+          )}
+        </div>
         <p className="text-xs text-muted">{tr("deviceNote")}</p>
       </form>
     </AppShell>
@@ -406,18 +497,20 @@ function Field({
   label,
   name,
   placeholder,
-  required,
   inputMode,
   disabled,
   defaultValue,
+  value,
+  onChange,
 }: {
   label: string;
   name: string;
   placeholder?: string;
-  required?: boolean;
   inputMode?: "numeric";
   disabled?: boolean;
   defaultValue?: string;
+  value?: string;
+  onChange?: (value: string) => void;
 }) {
   return (
     <label className="text-sm font-semibold">
@@ -425,10 +518,11 @@ function Field({
       <input
         name={name}
         placeholder={placeholder}
-        required={required}
         inputMode={inputMode}
         disabled={disabled}
-        defaultValue={defaultValue}
+        {...(onChange
+          ? { value: value ?? "", onChange: (e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value) }
+          : { defaultValue })}
         className="mt-1 h-12 w-full rounded-xl border border-line bg-paper px-3 disabled:bg-mist"
       />
     </label>

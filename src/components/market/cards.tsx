@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { Listing } from "@/lib/market/types";
 import { ago, formatMoney, formatPhone, otherMoney } from "@/lib/market/format";
+import { badgeLabel, useI18n } from "@/lib/market/i18n";
 import { toggleSave, useMarket } from "@/lib/market/store";
 
 const ICONS = {
@@ -76,8 +77,9 @@ export function PriceBlock({
   size?: "card" | "hero";
 }) {
   const big = size === "hero" ? "text-3xl" : "text-lg";
+  const { tr } = useI18n();
   if (listing.price == null) {
-    return <p className={`${big} font-bold text-price`}>Prix à discuter</p>;
+    return <p className={`${big} font-bold text-price`}>{tr("priceTalk")}</p>;
   }
   const other = otherMoney(listing.price, listing.currency);
   const was =
@@ -104,6 +106,8 @@ export function PriceBlock({
 
 export function ListingCard({ listing }: { listing: Listing }) {
   const saved = useMarket((s) => s.saved.includes(listing.id));
+  const { tr, lang } = useI18n();
+  const badge = listing.badges[0] ? badgeLabel(lang, listing.badges[0]) : "";
   return (
     <article className="relative overflow-hidden rounded-xl border border-line bg-paper">
       <Link
@@ -124,9 +128,9 @@ export function ListingCard({ listing }: { listing: Listing }) {
               <CategoryIcon id={listing.category} className="size-10" />
             </span>
           )}
-          {listing.badges[0] ? (
+          {badge ? (
             <span className="absolute top-2 left-2 rounded-md bg-sun px-2 py-0.5 text-xs font-bold text-ink">
-              {listing.badges[0]}
+              {badge}
             </span>
           ) : null}
           {listing.photos.length > 1 ? (
@@ -144,14 +148,14 @@ export function ListingCard({ listing }: { listing: Listing }) {
           <p className="truncate text-xs font-medium text-ink">{formatPhone(listing.seller.phone)}</p>
           <p className="text-xs text-muted" suppressHydrationWarning>
             {ago(listing.postedAt)}
-            {listing.negotiable && listing.price != null ? " · à discuter" : ""}
+            {listing.negotiable && listing.price != null ? ` · ${tr("flexible")}` : ""}
           </p>
         </div>
       </Link>
       <button
         type="button"
         aria-pressed={saved}
-        aria-label={saved ? "Retirer des favoris" : "Enregistrer"}
+        aria-label={saved ? tr("unsavedFlash") : tr("keep")}
         onClick={() => toggleSave(listing.id)}
         className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-full bg-paper/95 text-ink shadow-sm"
       >

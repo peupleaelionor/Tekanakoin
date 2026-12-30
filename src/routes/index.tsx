@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { AppShell } from "@/components/market/shell";
 import { BROWSE, CategoryPlate, ListingCard } from "@/components/market/cards";
 import { LISTINGS, filterListings, type SearchFilters } from "@/lib/market/data";
@@ -11,6 +12,79 @@ function searchFor(partial: Partial<SearchFilters>): SearchFilters {
   return { q: "", cat: "", prov: "", max: "", etat: "", qui: "", tri: "recent", ...partial };
 }
 
+const ARRIVE = [
+  ["ob1t", "ob1b"],
+  ["ob2t", "ob2b"],
+  ["ob3t", "ob3b"],
+] as const;
+
+function Arrive() {
+  const { tr } = useI18n();
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    try {
+      if (!localStorage.getItem("tekanakoin-arrive")) setOpen(true);
+    } catch {
+      /* private mode */
+    }
+  }, []);
+
+  if (!open) return null;
+  const slide = ARRIVE[step] ?? ARRIVE[0];
+
+  function close(post: boolean) {
+    try {
+      localStorage.setItem("tekanakoin-arrive", "1");
+    } catch {
+      /* ignore */
+    }
+    setOpen(false);
+    if (post) void navigate({ to: "/publier", search: { id: "" } });
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-40 flex flex-col bg-paper px-5 pt-8"
+      style={{ paddingBottom: "max(2rem, env(safe-area-inset-bottom))" }}
+    >
+      <button type="button" onClick={() => close(false)} className="ml-auto text-sm font-semibold text-primary">
+        {tr("obSkip")}
+      </button>
+      <p className="mt-8 text-xs font-semibold tracking-wide text-primary uppercase">{step + 1} / 3</p>
+      <h2 className="mt-2 text-3xl font-bold tracking-tight">{tr(slide[0])}</h2>
+      <p className="mt-3 max-w-sm text-base leading-relaxed text-muted">{tr(slide[1])}</p>
+      <div className="mt-6 flex gap-2">
+        {ARRIVE.map((_, i) => (
+          <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-price" : "bg-line"}`} />
+        ))}
+      </div>
+      <div className="mt-auto grid gap-2">
+        {step < 2 ? (
+          <button
+            type="button"
+            onClick={() => setStep((current) => current + 1)}
+            className="h-12 rounded-xl bg-primary font-semibold text-on-primary"
+          >
+            {tr("obNext")}
+          </button>
+        ) : (
+          <>
+            <button type="button" onClick={() => close(true)} className="h-12 rounded-xl bg-price font-semibold text-on-primary">
+              {tr("postAd")}
+            </button>
+            <button type="button" onClick={() => close(false)} className="h-12 rounded-xl font-semibold text-primary">
+              {tr("browse")}
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Home() {
   const mine = useMarket((s) => s.mine);
   const hidden = useMarket((s) => s.hidden);
@@ -21,6 +95,7 @@ function Home() {
 
   return (
     <AppShell>
+      <Arrive />
       <section className="mt-4 rounded-2xl bg-primary px-4 py-5 text-on-primary sm:px-6">
         <p className="text-xs font-semibold tracking-wide text-sun uppercase">{tr("heroKicker")}</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight">{tr("heroTitle")}</h1>

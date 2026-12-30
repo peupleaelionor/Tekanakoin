@@ -1,4 +1,5 @@
 import { parsePhoneNumberFromString } from "libphonenumber-js/min";
+import { getLang, phrase } from "./i18n";
 import type { Currency, Listing } from "./types";
 
 /** Taux indicatif, pas le cours officiel. Sert seulement à afficher l'autre monnaie. */
@@ -66,14 +67,17 @@ export function phoneLine(raw: string): { label: string; wallet: string } | null
 }
 
 export function ago(ts: number): string {
-  const min = Math.round((Date.now() - ts) / 60000);
-  if (min < 1) return "à l'instant";
-  if (min < 60) return `il y a ${min} min`;
+  const lang = getLang();
+  const min = Math.max(0, Math.round((Date.now() - ts) / 60000));
+  if (min < 1) return phrase(lang, "agoNow");
+  if (min < 60) return phrase(lang, "agoMin", { n: min });
   const h = Math.round(min / 60);
-  if (h < 24) return h === 1 ? "il y a 1 h" : `il y a ${h} h`;
+  if (h < 24) return phrase(lang, h === 1 ? "agoHour" : "agoHours", { n: h });
   const d = Math.round(h / 24);
-  if (d < 30) return d === 1 ? "il y a 1 jour" : `il y a ${d} jours`;
-  return new Date(ts).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  if (d < 30) return phrase(lang, d === 1 ? "agoDay" : "agoDays", { n: d });
+  const date = new Date(ts);
+  if (lang === "ln") return `${date.getDate()}/${date.getMonth() + 1}`;
+  return date.toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "short" });
 }
 
 export const PAY_LABEL: Record<string, string> = {
