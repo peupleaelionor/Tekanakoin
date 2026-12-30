@@ -6,7 +6,9 @@ import { BROWSE, CategoryPlate } from "@/components/market/cards";
 import { CATEGORIES, KINSHASA_AREAS, PROVINCES, categoryChecks } from "@/lib/market/data";
 import { isReachablePhone, formatMoney } from "@/lib/market/format";
 import { isMarketReady, publishListing, setProfile, useMarket } from "@/lib/market/store";
+import { flags } from "@/lib/market/flags";
 import { useI18n, type Key } from "@/lib/market/i18n";
+import { tap } from "@/lib/market/theme";
 import type { Condition, Currency, Listing, PayMethod, Profile, SellerKind } from "@/lib/market/types";
 
 function str(v: unknown) {
@@ -196,6 +198,7 @@ function PublishForm({ existing, profile }: { existing: Listing | null; profile:
           };
           setProfile({ name, phone: normalized });
           publishListing(listing);
+          if (flags.haptics) tap("success");
           void navigate({ to: "/annonce/$id", params: { id: listing.id } });
         }}
       >

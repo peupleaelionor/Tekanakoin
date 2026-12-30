@@ -15,6 +15,34 @@
   --color-soft: #e8f0f8;
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #161b22;
+  --color-mist: #0e1217;
+  --color-ink: #f3f4f6;
+  --color-muted: #9ca3af;
+  --color-line: #2a3140;
+  --color-primary: #3a7ca5;
+  --color-on-primary: #f8fafc;
+  --color-price: #ff8a3d;
+  --color-sun: #e0a106;
+  --color-soft: #1c2836;
+}
+
+html[data-theme="night"] {
+  color-scheme: dark;
+  --color-paper: #1a2a3f;
+  --color-mist: #0f1c2e;
+  --color-ink: #e8f0f8;
+  --color-muted: #9bb0c4;
+  --color-line: #2c4158;
+  --color-primary: #3a7ca5;
+  --color-on-primary: #e8f0f8;
+  --color-price: #ff8a3d;
+  --color-sun: #f0b429;
+  --color-soft: #243650;
+}
+
 @layer base {
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -89,6 +117,40 @@
 }
 .no-scrollbar {
   scrollbar-width: none;
+}
+
+@keyframes tk-breath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.tk-breath {
+  animation: tk-breath 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.tk-hot {
+  outline: 6px solid color-mix(in srgb, var(--color-price) 42%, transparent);
+}
+
+@keyframes tk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tk-rise {
+  animation: tk-rise 400ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

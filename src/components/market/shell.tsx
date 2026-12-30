@@ -6,6 +6,8 @@ import { LISTINGS, PROVINCES, categoryLabel, type SearchFilters } from "@/lib/ma
 import { searchListings } from "@/lib/market/find";
 import { hydrateMarket, useMarket } from "@/lib/market/store";
 import { hydrateLang, LANGS, useI18n, type Key } from "@/lib/market/i18n";
+import { flags } from "@/lib/market/flags";
+import { hydrateTheme, tap } from "@/lib/market/theme";
 
 const emptySearch: SearchFilters = { q: "", cat: "", prov: "", max: "", etat: "", qui: "", tri: "recent" };
 const inboxSearch = { t: "", d: "" };
@@ -32,6 +34,7 @@ export function AppShell({
   useEffect(() => {
     hydrateMarket();
     hydrateLang();
+    if (flags.themes) hydrateTheme();
   }, []);
 
   function onSearch(e: FormEvent<HTMLFormElement>) {
@@ -145,9 +148,14 @@ export function AppShell({
             to="/publier"
             search={freshListing}
             aria-label={tr("postAd")}
+            onClick={() => {
+              if (flags.haptics) tap("light");
+            }}
             className="-mt-6 flex flex-col items-center gap-0.5 text-xs font-semibold text-primary"
           >
-            <span className="flex size-12 items-center justify-center rounded-full bg-price text-on-primary shadow-md ring-4 ring-paper sm:size-14">
+            <span
+              className={`flex size-12 items-center justify-center rounded-full bg-price text-on-primary shadow-md ring-4 ring-paper sm:size-14 ${flags.kotyaBreath ? "tk-breath" : ""} ${threads > 0 ? "tk-hot" : ""}`}
+            >
               <Plus size={24} strokeWidth={2.4} />
             </span>
             {tr("navDeposit")}

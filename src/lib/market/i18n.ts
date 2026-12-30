@@ -382,6 +382,17 @@ const fr = {
   stepMoney: "Prix",
   stepYou: "Vous",
   errPlace: "Indiquez le lieu.",
+  themeLook: "Apparence",
+  themeLight: "Clair",
+  themeDark: "Sombre",
+  themeNight: "Nuit Kinshasa",
+  themeSystem: "Système",
+  heroEvening: "Ne dormez pas. Achetez. Entre nous.",
+  heroLate: "La nuit. Regardez bien. Parlez demain.",
+  heroWeekend: "Fin de semaine. Vendez. Achetez.",
+  heroSubEvening: "Le marché reste ouvert, même le soir.",
+  heroSubLate: "Écrivez demain, au jour.",
+  heroSubWeekend: "Jour de repos. Toujours gratuit.",
 } as const;
 
 export type Key = keyof typeof fr;
@@ -764,6 +775,17 @@ const en: Record<Key, string> = {
   stepMoney: "Price",
   stepYou: "You",
   errPlace: "Write the place.",
+  themeLook: "Look",
+  themeLight: "Light",
+  themeDark: "Dark",
+  themeNight: "Kinshasa night",
+  themeSystem: "System",
+  heroEvening: "Don't sleep. Buy. All of us.",
+  heroLate: "Night. Look well. Talk tomorrow.",
+  heroWeekend: "Weekend. Sell. Buy.",
+  heroSubEvening: "The market stays open, even at night.",
+  heroSubLate: "Write tomorrow, in the day.",
+  heroSubWeekend: "Rest day. Still free.",
 };
 
 const ln: Record<Key, string> = lnText;

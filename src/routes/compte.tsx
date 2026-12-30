@@ -6,7 +6,37 @@ import { ListingCard } from "@/components/market/cards";
 import { LISTINGS } from "@/lib/market/data";
 import { ago, formatMoney, isReachablePhone } from "@/lib/market/format";
 import { removeMine, renewListing, setProfile, unhideListing, useMarket } from "@/lib/market/store";
-import { useI18n } from "@/lib/market/i18n";
+import { useI18n, type Key } from "@/lib/market/i18n";
+import { flags } from "@/lib/market/flags";
+import { THEME_CHOICES, useTheme } from "@/lib/market/theme";
+
+function ThemePicker() {
+  const { tr } = useI18n();
+  const { theme, setTheme } = useTheme();
+  const label: Record<(typeof THEME_CHOICES)[number], Key> = {
+    light: "themeLight",
+    dark: "themeDark",
+    night: "themeNight",
+    system: "themeSystem",
+  };
+  return (
+    <div className="mt-3">
+      <p className="text-sm font-semibold">{tr("themeLook")}</p>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        {THEME_CHOICES.map((id) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setTheme(id)}
+            className={`h-11 rounded-full text-sm font-semibold ${theme === id ? "bg-primary text-on-primary" : "bg-paper text-ink ring-1 ring-line"}`}
+          >
+            {tr(label[id])}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/compte")({ component: ComptePage });
 
@@ -143,6 +173,7 @@ function ComptePage() {
           </form>
 
           <h2 className="mt-6 text-lg font-semibold">{tr("acctSettings")}</h2>
+          {flags.themes ? <ThemePicker /> : null}
           <ul className="mt-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper">
             {(
               [

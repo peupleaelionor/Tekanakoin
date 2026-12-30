@@ -5,6 +5,8 @@ import { BROWSE, CategoryPlate, ListingCard } from "@/components/market/cards";
 import { LISTINGS, filterListings, type SearchFilters } from "@/lib/market/data";
 import { useMarket } from "@/lib/market/store";
 import { useI18n, type Key } from "@/lib/market/i18n";
+import { flags } from "@/lib/market/flags";
+import { marketMoment } from "@/lib/market/theme";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -92,14 +94,19 @@ function Home() {
   const fresh = filterListings(all, searchFor({}));
   const kinshasa = all.filter((l) => l.province === "Kinshasa").length;
   const { tr } = useI18n();
+  const moment = flags.heroDynamic ? marketMoment() : "day";
+  const heroTitle =
+    moment === "evening" ? "heroEvening" : moment === "late" ? "heroLate" : moment === "weekend" ? "heroWeekend" : "heroTitle";
+  const heroSub =
+    moment === "evening" ? "heroSubEvening" : moment === "late" ? "heroSubLate" : moment === "weekend" ? "heroSubWeekend" : "heroSub";
 
   return (
     <AppShell>
       <Arrive />
       <section className="mt-4 rounded-2xl bg-primary px-4 py-5 text-on-primary sm:px-6">
         <p className="text-xs font-semibold tracking-wide text-sun uppercase">{tr("heroKicker")}</p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight">{tr("heroTitle")}</h1>
-        <p className="mt-1 text-sm text-soft">{tr("heroSub")}</p>
+        <h1 className="tk-rise mt-1 text-3xl font-bold tracking-tight">{tr(heroTitle)}</h1>
+        <p className="mt-1 text-sm text-soft">{tr(heroSub)}</p>
         <p className="mt-3 text-sm">
           {kinshasa >= 1 ? `${kinshasa} ${tr("adsKin")}` : tr("beFirst")}
         </p>

@@ -15,6 +15,8 @@ import {
 import type { Listing } from "@/lib/market/types";
 import { ago, formatMoney, formatPhone, otherMoney } from "@/lib/market/format";
 import { badgeLabel, useI18n } from "@/lib/market/i18n";
+import { flags } from "@/lib/market/flags";
+import { tap } from "@/lib/market/theme";
 import { toggleSave, useMarket } from "@/lib/market/store";
 
 const ICONS = {
@@ -156,7 +158,10 @@ export function ListingCard({ listing }: { listing: Listing }) {
         type="button"
         aria-pressed={saved}
         aria-label={saved ? tr("unsavedFlash") : tr("keep")}
-        onClick={() => toggleSave(listing.id)}
+        onClick={() => {
+          if (flags.haptics) tap("light");
+          toggleSave(listing.id);
+        }}
         className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-full bg-paper/95 text-ink shadow-sm"
       >
         <Heart className={saved ? "fill-price text-price" : ""} size={18} />
