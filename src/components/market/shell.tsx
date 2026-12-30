@@ -5,7 +5,7 @@ import { BROWSE } from "@/components/market/cards";
 import { LISTINGS, PROVINCES, categoryLabel, type SearchFilters } from "@/lib/market/data";
 import { searchListings } from "@/lib/market/find";
 import { hydrateMarket, useMarket } from "@/lib/market/store";
-import { hydrateLang, useI18n, type Key } from "@/lib/market/i18n";
+import { hydrateLang, LANGS, useI18n, type Key } from "@/lib/market/i18n";
 
 const emptySearch: SearchFilters = { q: "", cat: "", prov: "", max: "", etat: "", qui: "", tri: "recent" };
 const inboxSearch = { t: "", d: "" };
@@ -54,8 +54,8 @@ export function AppShell({
           <SearchForm onSearch={onSearch} query={query} className="hidden min-w-0 flex-1 md:flex" idPrefix="desk" />
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
-            <div className="flex rounded-full bg-soft p-0.5 text-[11px] font-bold" role="group" aria-label="Langue">
-              {(["fr", "en", "ln"] as const).map((code) => (
+            <div className="flex rounded-full bg-soft p-0.5 text-[11px] font-bold" role="group" aria-label="Lokota">
+              {LANGS.map((code) => (
                 <button
                   key={code}
                   type="button"

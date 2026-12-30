@@ -8,11 +8,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Tekanakoin — Annonces en RDC" },
+      { title: "Tekanakoin — Malakisi na Kongo" },
       {
         name: "description",
         content:
-          "Annonces en République démocratique du Congo. Prix en dollars et en francs, commune écrite, contact direct. Véhicules, maison, high-tech, services.",
+          "Zando ya malakisi mpo na Kongo mobimba. Ntalo na dolar to na falanga, esika ekomami, kobenga mbala moko.",
       },
       { name: "theme-color", content: "#0A4D8C" },
     ],
@@ -29,7 +29,7 @@ export const Route = createRootRoute({
     ],
   }),
   component: () => (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="ln" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
